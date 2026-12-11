@@ -368,6 +368,81 @@ textarea.hl-ta{background:transparent!important;color:transparent;caret-color:#0
 .diff-add{color:#15803d;display:block}.diff-del{color:#c0392b;display:block}
 body.dark .diff-add{color:#86efac}body.dark .diff-del{color:#fca5a5}
 
+/* ---------- Correções pós-fase 5 ---------- */
+.modal-box.wide{width:min(880px,94vw)}
+.layout-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-height:58vh;overflow:auto}
+.layout-card{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid rgba(120,140,160,.35);border-radius:12px;background:var(--surface,#fff);color:inherit;cursor:pointer;text-align:left}
+.layout-card:hover{border-color:var(--accent,#0e7c86)}
+.layout-thumb{position:relative;height:84px;border-radius:8px;background:linear-gradient(160deg,#f8fafc,#e2e8f0);overflow:hidden}
+.layout-thumb i{position:absolute;display:block;border-radius:3px;background:#94a3b8}
+.layout-thumb .lt-title{left:10%;top:12%;width:55%;height:14%;background:#0e7c86}
+.layout-thumb .lt-sub{left:10%;top:32%;width:40%;height:9%}
+.layout-thumb .lt-body{left:10%;top:52%;width:80%;height:34%;opacity:.55}
+.layout-thumb .lt-col{top:52%;width:37%;height:34%;opacity:.55}
+.layout-thumb .lt-col.a{left:10%}.layout-thumb .lt-col.b{right:10%}
+.layout-thumb .lt-img{left:8%;top:18%;width:38%;height:64%;background:#f59e0b}
+.layout-thumb .lt-quote{left:16%;top:34%;width:68%;height:20%;background:#7c3aed}
+.layout-thumb .lt-num{left:30%;top:22%;width:40%;height:44%;background:#db2777}
+.layout-thumb .lt-dot{width:9px;height:9px;border-radius:50%;background:#0e7c86}
+.slides-rail-wrap{display:flex;flex-direction:column;min-height:0}
+.thumb-num{font-size:11px;opacity:.7}
+.slide-thumb[draggable="true"]{cursor:grab}
+.sel-el{outline:2px dashed var(--accent,#0e7c86);outline-offset:2px}
+.notice strong{display:block;margin-bottom:4px}
+.builder{display:flex;flex-direction:column;height:100%}
+.builder-head{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid rgba(120,140,160,.3);flex-wrap:wrap}
+.builder-brand{display:flex;align-items:center;gap:8px}
+.builder-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0e7c86,#14b8a6);color:#fff;font-weight:800}
+.builder-brand small{display:block;opacity:.7;font-weight:400}
+.builder-tabs{display:flex;gap:4px;background:rgba(120,140,160,.16);padding:3px;border-radius:10px}
+.builder-tabs button{border:0;background:transparent;padding:6px 14px;border-radius:8px;cursor:pointer;color:inherit;font-weight:600}
+.builder-tabs button.on{background:var(--surface,#fff);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.run-split{display:inline-flex}
+.run-split .btn.primary{background:#0e9488;border-color:#0e9488}
+.run-split .run-chev{padding-left:8px;padding-right:8px;margin-left:1px}
+.builder-main{flex:1;display:grid;grid-template-columns:minmax(320px,1fr) minmax(300px,1fr);min-height:0}
+.builder-main.tabs-mode{grid-template-columns:1fr}
+.builder-main.tabs-mode .builder-right{display:none}
+.builder-left{display:flex;flex-direction:column;min-height:0;border-right:1px solid rgba(120,140,160,.3);overflow:auto}
+.builder-right{display:flex;flex-direction:column;min-height:0;background:rgba(120,140,160,.08)}
+.subtabs{display:flex;align-items:center;gap:4px;padding:6px 10px;border-bottom:1px solid rgba(120,140,160,.25)}
+.subtabs button{border:0;background:transparent;padding:5px 12px;border-radius:8px;cursor:pointer;color:inherit}
+.subtabs button.on{background:rgba(14,124,134,.16);font-weight:700}
+.preview-head{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid rgba(120,140,160,.25);flex-wrap:wrap}
+.seg{display:inline-flex;background:rgba(120,140,160,.16);padding:2px;border-radius:9px}
+.seg button{border:0;background:transparent;padding:4px 10px;border-radius:7px;cursor:pointer;color:inherit}
+.seg button.on{background:var(--surface,#fff);box-shadow:0 1px 3px rgba(0,0,0,.15);font-weight:700}
+.check{font-size:12px;color:#15803d;font-weight:700}
+.check.bad{color:#b91c1c}
+.preview-wrap{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;padding:12px;overflow:auto}
+.device-frame{display:flex;flex:1;min-height:0;background:#fff;border:1px solid rgba(120,140,160,.4);border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(15,23,42,.14)}
+.device-frame iframe{flex:1;border:0;width:100%}
+.device-frame.mobile{flex:none;width:390px;max-width:100%;border-radius:28px}
+.device-frame.tablet{flex:none;width:768px;max-width:100%;border-radius:20px}
+.builder-status{padding:5px 12px;font-size:12px;opacity:.8;border-top:1px solid rgba(120,140,160,.3)}
+.info-form{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.info-form h4{margin:10px 0 2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preset{width:34px;height:34px;border-radius:10px;border:1px solid rgba(120,140,160,.4);cursor:pointer}
+.template-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;max-height:52vh;overflow:auto}
+.template-card{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid rgba(120,140,160,.35);border-radius:12px;background:var(--surface,#fff);color:inherit;cursor:pointer;text-align:left}
+.template-card:hover{border-color:var(--accent,#0e7c86)}
+.template-card small{opacity:.65}
+.ref-thumb{max-width:120px;max-height:80px;border-radius:8px;border:1px solid rgba(120,140,160,.4)}
+.console-box{border-top:1px solid rgba(120,140,160,.3);padding:8px 10px}
+.console-logs{height:130px;overflow:auto;font-family:ui-monospace,monospace;font-size:12px}
+.console-logs .log{padding:2px 0;white-space:pre-wrap;word-break:break-word}
+.console-logs .log.err{color:#b91c1c}
+.console-logs .log.warn{color:#b45309}
+.console-logs .log.in{opacity:.75}
+.app-files{flex:1;overflow:auto;padding:14px}
+.file-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(120,140,160,.2)}
+.code-split{flex:1;display:grid;grid-template-columns:1fr;min-height:0}
+.code-split:has(.html-preview:not(.hidden)){grid-template-columns:minmax(280px,1fr) minmax(280px,1fr)}
+.html-preview{display:flex;flex-direction:column;min-height:0;border-left:1px solid rgba(120,140,160,.3);background:rgba(120,140,160,.08)}
+.pv-console{height:84px;overflow:auto;padding:8px 10px;font-family:ui-monospace,monospace;font-size:12px;border-top:1px solid rgba(120,140,160,.3);white-space:pre-wrap}
+@media(max-width:900px){.builder-main{grid-template-columns:1fr}.builder-right{min-height:320px}}
+
 </style>
 </head>
 <body data-wall="aurora">
@@ -419,7 +494,7 @@ body.dark .diff-add{color:#86efac}body.dark .diff-del{color:#fca5a5}
 </div>
 <script>
 "use strict";
-/* Nexa OS — fase 5 (App Builder e Code avançados) sobre as fases 1-4. Obra original inspirada em sistemas web; sem marca, textos ou código de terceiros. */
+/* Nexa OS — correções pós-fase 5 (Presentation, Browser, App Builder e Code) sobre as fases 1-5. Obra original inspirada em sistemas web; sem marca, textos ou código de terceiros. */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -428,7 +503,9 @@ function save(k,v){try{localStorage.setItem("nexa_"+k,JSON.stringify(v))}catch(e
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function toast(msg){const t=el("div","toast glass",esc(msg));$("#toasts").append(t);setTimeout(()=>t.remove(),3400)}
 function modal(title,bodyHTML,onOk,okLabel="Salvar"){
-  const ov=el("div","overlay");ov.innerHTML=`<div class="modal-box glass"><div class="row between"><h3 style="margin:0">${esc(title)}</h3><button class="icon-btn" data-x>✕</button></div><div class="modal-body">${bodyHTML}</div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" data-x>Cancelar</button>${onOk?`<button class="btn primary" data-ok>${esc(okLabel)}</button>`:""}</div></div>`;
+  const opts=(okLabel&&typeof okLabel==="object")?okLabel:{};
+  if(opts.okLabel)okLabel=opts.okLabel; else if(typeof okLabel!=="string")okLabel="Salvar";
+  const ov=el("div","overlay modal-overlay");ov.innerHTML=`<div class="modal-box glass${opts.wide?" wide":""}"><div class="row between"><h3 style="margin:0">${esc(title)}</h3><button class="icon-btn" data-x>✕</button></div><div class="modal-body">${bodyHTML}</div><div class="row" style="justify-content:flex-end;margin-top:16px">${opts.hideCancel?"":'<button class="btn" data-x>Cancelar</button>'}${onOk?`<button class="btn primary" data-ok>${esc(okLabel)}</button>`:""}</div></div>`;
   $("#modal-root").append(ov);
   const close=()=>ov.remove();
   $$("[data-x]",ov).forEach(b=>b.onclick=close);
@@ -442,6 +519,35 @@ function confirmBox(title,msg,buttons){ // buttons: [{label,cls,fn}]
   const row=$(".row",ov);buttons.forEach(b=>{const btn=el("button","btn "+(b.cls||""),esc(b.label));btn.onclick=()=>{ov.remove();b.fn&&b.fn()};row.append(btn)});
   $("#modal-root").append(ov);
 }
+function confirmModal(msg,fn){
+  confirmBox("Confirmar",msg,[{label:"Cancelar"},{label:"Confirmar",cls:"danger",fn}]);
+}
+function allFolders(){
+  const out=[];
+  const walk=(node,path)=>{
+    (node.children||[]).forEach(c=>{
+      if(c.type!=="folder"||c.name==="Trash"||c.name.startsWith("."))return;
+      const p=[...path,c.name];out.push(p);walk(c,p);
+    });
+  };
+  walk(FS,[]);
+  return out.length?out:[["Documents"]];
+}
+function writeFileAt(path,content){
+  const dirPath=path.slice(0,-1),name=path[path.length-1];
+  let dir=FS;
+  for(const seg of dirPath){
+    let child=(dir.children||[]).find(c=>c.name===seg);
+    if(!child){child=folder(seg);dir.children.push(child)}
+    dir=child;
+  }
+  const ex=dir.children.find(c=>c.name===name&&c.type==="file");
+  if(ex){ex.content=content;ex.modified=Date.now()}
+  else dir.children.push(file(name,content));
+  saveFS();
+  return path;
+}
+function slugify(name){return normText(name).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,32)||"meu-app"}
 function contextMenu(x,y,items){
   const c=$("#ctx");c.innerHTML="";c.classList.remove("hidden");
   items.forEach(it=>{if(it==="-"){c.append(el("hr"));return}const b=el("button","",esc(it.label));b.onclick=()=>{c.classList.add("hidden");it.fn()};c.append(b)});
@@ -546,7 +652,17 @@ const APPS=[
 let installed=load("installed",[]);        // apps criados no App Builder
 let catalogInstalled=load("catalog",[]);  // itens do App Center
 const appById=id=>APPS.find(a=>a.id===id)||installed.find(a=>a.id===id)||catalogInstalled.find(a=>a.id===id);
-function iconHTML(app,sm){return `<span class="app-icon ${sm?"sm":""}" style="background:${app.grad}">${esc(app.icon)}</span>`}
+function iconHTML(app,sm){
+  let bg=app.grad||"linear-gradient(135deg,#0e7c86,#14b8a6)";
+  if(Array.isArray(app.iconGradient)&&app.iconGradient.length>=2){
+    bg=app.iconBgMode==="solid"?app.iconGradient[0]
+      :`linear-gradient(${app.iconAngle??135}deg,${app.iconGradient[0]},${app.iconGradient[1]})`;
+  }
+  if(app.iconBgMode==="css"&&app.iconCss)bg=app.iconCss;
+  else if(!app.iconGradient&&app.iconCss)bg=app.iconCss;
+  if(app.iconImage)return `<span class="app-icon ${sm?"sm":""}" style="background:${bg};overflow:hidden"><img src="${app.iconImage}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>`;
+  return `<span class="app-icon ${sm?"sm":""}" style="background:${bg}">${esc(app.icon||"◆")}</span>`;
+}
 
 /* ---------- Gerenciador de janelas ---------- */
 let zTop=30, cascade=0; const wins=new Map(); // id -> {el,appId,minimized,onCloseCheck}
@@ -562,7 +678,15 @@ function openWindow(appId,title,build,opts={}){
   const win={id:uid(),appId,el:winEl,body:$(".win-body",winEl),minimized:false,maximized:false,onCloseCheck:null,onCleanup:null,pid:1000+Math.floor(Math.random()*8000),openedAt:Date.now(),setTitle:t=>$(".win-title",winEl).textContent=t};
   wins.set(win.id,win);
   winEl.addEventListener("mousedown",()=>focusWin(win));
-  $(".tl.close",winEl).onclick=()=>closeWin(win);
+  $(".tl.close",winEl).onclick=()=>{
+    const owner=appById(appId);
+    if(owner&&owner.custom&&owner.closeBehavior==="minimize"&&!win.forceClose){
+      win.minimized=true;winEl.classList.add("hidden");renderDock();
+      toast("“"+owner.name+"” minimizado (comportamento ao fechar). Encerre pelo Activity Monitor se quiser fechar de vez.");
+      return;
+    }
+    closeWin(win);
+  };
   $(".tl.min",winEl).onclick=()=>{win.minimized=true;winEl.classList.add("hidden");renderDock()};
   $(".tl.maxb",winEl).onclick=()=>{win.maximized=!win.maximized;winEl.classList.toggle("max",win.maximized)};
   dragify(win);resizify(win);
@@ -644,19 +768,22 @@ function renderLauncher(q=""){
   const g=$("#launcher-grid");g.innerHTML="";q=q.toLowerCase();
   const all=[...APPS.filter(a=>a.id!=="apps"),...installed,...catalogInstalled];
   all.filter(a=>a.name.toLowerCase().includes(q)).forEach(a=>{
-    const tag=a.phase>1?`<span class="phase-tag">Fase ${a.phase}</span>`:a.catalog?'<span class="phase-tag">Catálogo</span>':a.custom?'<span class="phase-tag">Seu app</span>':"";
+    const tag=a.catalog?'<span class="phase-tag">Catálogo</span>':a.custom?'<span class="phase-tag">Seu app</span>':"";
     const b=el("button","launch-item",iconHTML(a)+`<span>${esc(a.name)}</span>${tag}`);
     b.onclick=()=>{$("#launcher").classList.add("hidden");openApp(a.id)};g.append(b)});
   if(!g.children.length)g.innerHTML='<p class="muted">Nenhum app encontrado.</p>';
 }
 function openApp(id,arg){
   if(id==="apps")return openLauncher();
-  const app=appById(id);if(!app)return;
-  if(app.phase>1)return openWindow(id,app.name,win=>{
-    win.body.innerHTML=`<div class="start-screen"><div class="g" style="font-size:52px">${iconHTML(app)}</div><h2>${esc(app.name)}</h2>
-    <p class="muted">${esc(app.desc||"")} — previsto para a <strong>fase ${app.phase}</strong> do Nexa OS.</p>
-    <p class="muted small">Esta janela é apenas informativa: o app ainda não foi construído, para não fingir que funciona.</p></div>`},{w:480,h:380});
-  if(app.custom)return openWindow(id,app.name,win=>openCustomApp(win,app),{w:app.width||760,h:app.height||540,multi:false});
+  const app=appById(id);
+  if(!app)return openWindow(String(id||"desconhecido"),"App não encontrado",win=>{
+    win.body.innerHTML=`<div class="start-screen"><h2>App não encontrado</h2>
+    <p class="muted">Não existe um app com o identificador <code>${esc(id)}</code> neste Nexa OS.</p>
+    <p class="muted small">Ele pode ter sido desinstalado. Abra o lançador para ver os apps disponíveis.</p>
+    <button class="btn primary" data-open-launcher>Abrir lançador de apps</button></div>`;
+    const b=$("[data-open-launcher]",win.body);if(b)b.onclick=()=>openLauncher();
+  },{w:480,h:380});
+  if(app.custom)return openWindow(id,app.name,win=>openCustomApp(win,app,arg),{w:app.width||760,h:app.height||540,multi:!!arg});
   if(app.catalog)return openWindow(id,app.name,win=>{
     const webUrl=(typeof CATALOG_WEB!=="undefined"&&CATALOG_WEB[app.name])||"";
     win.body.innerHTML=`<div class="start-screen">${iconHTML(app)}<h2>${esc(app.name)}</h2><p class="muted">${esc(app.desc||"")}</p>
@@ -668,6 +795,11 @@ function openApp(id,arg){
     appcenter:buildAppCenter,settings:buildSettings,data:buildData,activity:buildActivity,draw:buildDraw,photos:buildPhotos,music:buildMusic,video:buildVideo,pdf:buildPDF,browser:buildBrowser,connect:buildConnect,mail:buildMail,pods:buildPods,workspaces:buildWorkspaces,trash:(win)=>buildFiles(win,["Trash"])};
   const sizes={files:[920,600],write:[980,680],presentation:[1040,660],code:[1020,680],appbuilder:[1060,680],appcenter:[960,640],calendar:[920,620],tasks:[900,600],notes:[860,580],settings:[920,640],terminal:[820,540],calculator:[420,640],data:[1040,680],activity:[920,620],draw:[1080,700],photos:[980,660],music:[900,640],video:[980,700],pdf:[1020,680],browser:[1080,700],connect:[980,660],mail:[1040,680],pods:[980,660],workspaces:[1040,680]};
   const [w,h]=sizes[id]||[820,560];
+  if(!builders[id])return openWindow(id,app.name,win=>{
+    win.body.innerHTML=`<div class="start-screen"><h2>${esc(app.name)}</h2>
+    <p class="muted">Este app está no catálogo do sistema, mas o módulo dele não carregou nesta sessão.</p>
+    <p class="muted small">Recarregue a página com Ctrl+Shift+R para buscar a versão mais nova dos arquivos.</p></div>`;
+  },{w:480,h:380});
   return openWindow(id,app.name,win=>builders[id](win,arg),{w,h,multi:!!arg});
 }
 function openFilePath(path){
@@ -675,6 +807,9 @@ function openFilePath(path){
   if(n.type==="folder")return openApp("files",path);
   addRecent(path);
   const ext=(n.name.split(".").pop()||"").toLowerCase();
+  const customApp=installed.find(a=>Array.isArray(a.fileExtensions)&&a.fileExtensions.map(x=>String(x).replace(/^\./,"").toLowerCase()).includes(ext));
+  if(customApp)return openApp(customApp.id,path);
+  if(/\.nexa\.json$/i.test(n.name))return openApp("appbuilder",path);
   const target=(settings.assoc||{})[ext];
   if(target&&["write","code","data","presentation","draw","photos","music","video","pdf","mail","browser"].includes(target))return openApp(target,path);
   if(/\.pres$/i.test(n.name))return openApp("presentation",path);
@@ -927,81 +1062,314 @@ const PRES_THEMES={
   quente:{bg:"#fdf3e3",fg:"#4a2c14",accent:"#ea580c"},frio:{bg:"#e8f2fb",fg:"#12314f",accent:"#2563eb"},
   floresta:{bg:"#eef7ee",fg:"#173d22",accent:"#2e7d4f"},ameixa:{bg:"#2a1836",fg:"#f6ecff",accent:"#c084fc"},
   areia:{bg:"#f7ecd7",fg:"#54401e",accent:"#b7791f"},grafite:{bg:"#26292e",fg:"#f0f0f0",accent:"#f59e0b"}};
+/* ---------- Presentation: layouts, salvar nos Files e PNG ---------- */
+const PRES_LAYOUTS=[
+ {id:"titulo",name:"Título",desc:"Capa com título e subtítulo",make:()=>[
+   {type:"shape",shape:"rect",x:6,y:18,w:10,h:3,color:"#0e7c86",role:"accent"},
+   {type:"text",text:"Apresentado por você",x:8,y:76,size:22,color:"#0e7c86",font:"system-ui",bold:false,role:"extra"}]},
+ {id:"conteudo",name:"Título e conteúdo",desc:"Título e texto principal",make:()=>[
+   {type:"text",text:"Escreva o conteúdo principal aqui.\n• Primeiro ponto\n• Segundo ponto\n• Terceiro ponto",x:8,y:38,size:28,color:"#17202b",font:"system-ui",bold:false,role:"body"}]},
+ {id:"duas-colunas",name:"Duas colunas",desc:"Texto lado a lado",make:()=>[
+   {type:"text",text:"Coluna esquerda\nDetalhes, contexto ou problema.",x:7,y:38,size:25,color:"#17202b",font:"system-ui",bold:false,role:"left"},
+   {type:"text",text:"Coluna direita\nResposta, dados ou próximos passos.",x:54,y:38,size:25,color:"#17202b",font:"system-ui",bold:false,role:"right"},
+   {type:"shape",shape:"rect",x:49,y:36,w:1,h:48,color:"#0e7c86",role:"divider"}]},
+ {id:"imagem-texto",name:"Imagem e texto",desc:"Área visual e explicação",make:()=>[
+   {type:"shape",shape:"rect",x:6,y:34,w:42,h:52,color:"#0e7c86",role:"image"},
+   {type:"text",text:"▦  Área de imagem",x:13,y:55,size:26,color:"#ffffff",font:"system-ui",bold:true,role:"imageLabel"},
+   {type:"text",text:"Explique a imagem aqui.\nDestaque o que ela mostra e por que importa.",x:54,y:40,size:27,color:"#17202b",font:"system-ui",bold:false,role:"body"}]},
+ {id:"citacao",name:"Citação",desc:"Frase em destaque",make:()=>[
+   {type:"text",text:"“Uma frase forte vale um slide inteiro.”",x:12,y:38,size:42,color:"#17202b",font:"Georgia",bold:false,role:"quote"},
+   {type:"text",text:"— Autor da citação",x:58,y:72,size:24,color:"#0e7c86",font:"system-ui",bold:false,role:"author"}]},
+ {id:"secao",name:"Seção",desc:"Divisor de capítulo",make:()=>[
+   {type:"shape",shape:"rect",x:0,y:62,w:100,h:4,color:"#0e7c86",role:"band"},
+   {type:"text",text:"01",x:8,y:18,size:64,color:"#0e7c86",font:"system-ui",bold:true,role:"number"}]},
+ {id:"branco",name:"Em branco",desc:"Slide livre",make:()=>[]},
+ {id:"comparacao",name:"Comparação",desc:"Antes e depois / A e B",make:()=>[
+   {type:"shape",shape:"rect",x:6,y:36,w:40,h:50,color:"#e8f2fb",role:"cardA"},
+   {type:"shape",shape:"rect",x:54,y:36,w:40,h:50,color:"#eef7ee",role:"cardB"},
+   {type:"text",text:"Opção A\n• Vantagem\n• Limite",x:10,y:42,size:26,color:"#17202b",font:"system-ui",bold:false,role:"left"},
+   {type:"text",text:"Opção B\n• Vantagem\n• Limite",x:58,y:42,size:26,color:"#17202b",font:"system-ui",bold:false,role:"right"}]},
+ {id:"linha-tempo",name:"Linha do tempo",desc:"Etapas em sequência",make:()=>[
+   {type:"shape",shape:"rect",x:8,y:58,w:84,h:2,color:"#0e7c86",role:"line"},
+   {type:"shape",shape:"oval",x:12,y:53,w:7,h:12,color:"#0e7c86",role:"dot1"},
+   {type:"shape",shape:"oval",x:45,y:53,w:7,h:12,color:"#db2777",role:"dot2"},
+   {type:"shape",shape:"oval",x:78,y:53,w:7,h:12,color:"#ea580c",role:"dot3"},
+   {type:"text",text:"Início\nDescobrir",x:7,y:38,size:24,color:"#17202b",font:"system-ui",bold:true,role:"step1"},
+   {type:"text",text:"Meio\nConstruir",x:40,y:38,size:24,color:"#17202b",font:"system-ui",bold:true,role:"step2"},
+   {type:"text",text:"Fim\nEntregar",x:73,y:38,size:24,color:"#17202b",font:"system-ui",bold:true,role:"step3"}]},
+ {id:"numero",name:"Número grande",desc:"Métrica em destaque",make:()=>[
+   {type:"text",text:"87%",x:10,y:34,size:96,color:"#0e7c86",font:"system-ui",bold:true,role:"metric"},
+   {type:"text",text:"Explique o que este número significa.",x:12,y:76,size:27,color:"#17202b",font:"system-ui",bold:false,role:"body"}]},
+ {id:"lista-icones",name:"Lista com ícones",desc:"Itens com símbolos",make:()=>[
+   {type:"text",text:"◆  Primeiro item\n✦  Segundo item\n⬢  Terceiro item\n✓  Quarto item",x:10,y:36,size:31,color:"#17202b",font:"system-ui",bold:false,role:"body"}]},
+ {id:"pergunta",name:"Pergunta e resposta",desc:"Pergunta e resposta curta",make:()=>[
+   {type:"text",text:"Qual é a pergunta central?",x:8,y:34,size:40,color:"#17202b",font:"Georgia",bold:true,role:"question"},
+   {type:"text",text:"Resposta curta e direta, com o próximo passo.",x:8,y:64,size:28,color:"#0e7c86",font:"system-ui",bold:false,role:"answer"}]},
+];
+function presLayoutById(id){return PRES_LAYOUTS.find(l=>l.id===id)||PRES_LAYOUTS[1]}
+function makePresSlide(layoutId,title,sub){
+  const layout=presLayoutById(layoutId||"conteudo");
+  return {layout:layout.id,title:title||(layout.id==="titulo"?"Título da apresentação":"Novo slide"),
+    sub:sub||(layout.id==="titulo"?"Seu nome · Data":""),transition:"fade",
+    elements:layout.make()};
+}
+function applyPresLayout(slide,layoutId){
+  const layout=presLayoutById(layoutId);
+  const oldTexts=(slide.elements||[]).filter(e=>e.type==="text").map(e=>e.text);
+  const elements=layout.make();
+  let ti=0;
+  elements.forEach(e=>{
+    if(e.type==="text"&&oldTexts[ti]!=null&&!/^(Escreva|Coluna|Explique|Opção|Primeiro|Início|Meio|Fim|Qual|Resposta|“|—|Apresentado|▦|87%|◆)/.test(oldTexts[ti])){
+      e.text=oldTexts[ti];
+    }
+    if(e.type==="text")ti++;
+  });
+  // textos extras do slide antigo são preservados no fim
+  oldTexts.slice(ti).forEach((text,i)=>{
+    elements.push({type:"text",text,x:8,y:Math.min(86,70+i*8),size:24,color:"#17202b",font:"system-ui",bold:false,role:"preservado"});
+  });
+  return {...slide,layout:layout.id,elements};
+}
+function presSlideTextLines(slide){
+  return [slide.title||"",slide.sub||"",...(slide.elements||[]).filter(e=>e.type==="text").map(e=>e.text)];
+}
+function wrapCanvasText(ctx,text,maxWidth){
+  const out=[];
+  String(text||"").split("\n").forEach(par=>{
+    const words=par.split(/\s+/).filter(Boolean);
+    if(!words.length){out.push("");return}
+    let line=words[0];
+    words.slice(1).forEach(w=>{
+      if(ctx.measureText(line+" "+w).width>maxWidth){out.push(line);line=w}
+      else line+=" "+w;
+    });
+    out.push(line);
+  });
+  return out;
+}
+function slideToPNGDataURL(slide,themeName){
+  const t=PRES_THEMES[themeName]||PRES_THEMES.claro;
+  const canvas=document.createElement("canvas");
+  canvas.width=1280;canvas.height=720;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle=t.bg;ctx.fillRect(0,0,1280,720);
+  ctx.fillStyle=t.accent;ctx.fillRect(0,0,1280,14);
+  const drawText=(text,x,y,size,color,font,bold,maxW)=>{
+    ctx.fillStyle=color||t.fg;
+    ctx.font=`${bold?700:400} ${size}px ${font||"system-ui"},sans-serif`;
+    ctx.textBaseline="top";
+    wrapCanvasText(ctx,text,maxW||1120).forEach((line,i)=>{
+      ctx.fillText(line,x,y+i*size*1.22);
+    });
+  };
+  drawText(slide.title||"",84,64,58,t.accent,"system-ui",true,1110);
+  if(slide.sub)drawText(slide.sub,84,150,30,t.fg,"system-ui",false,1110);
+  (slide.elements||[]).forEach(e=>{
+    const x=(e.x||0)/100*1280,y=(e.y||0)/100*720;
+    if(e.type==="shape"){
+      ctx.fillStyle=e.color||t.accent;
+      const w=(e.w||9)/100*1280,h=(e.h||10)/100*720;
+      if(e.shape==="oval"){ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.fill()}
+      else ctx.fillRect(x,y,w,h);
+    }else{
+      drawText(e.text||"",x,y,Math.max(14,(e.size||28)*1.45),e.color,e.font,e.bold,Math.max(220,1280-x-60));
+    }
+  });
+  ctx.fillStyle=t.accent;ctx.font="700 22px system-ui,sans-serif";
+  ctx.fillText("◆ Nexa OS · Presentation",84,672);
+  return canvas.toDataURL("image/png");
+}
+function deckToHTML(deck){
+  const t=PRES_THEMES[deck.theme]||PRES_THEMES.claro;
+  const slides=deck.slides.map((s,i)=>`<section class="slide" data-i="${i}" style="background:${t.bg};color:${t.fg}">
+    <h1 style="color:${t.accent}">${esc(s.title)}</h1>${s.sub?`<p class="sub">${esc(s.sub)}</p>`:""}
+    ${(s.elements||[]).map(e=>e.type==="shape"
+      ?`<div class="el" style="left:${e.x}%;top:${e.y}%;width:${e.w||9}%;height:${e.h||10}%;background:${esc(e.color||t.accent)};border-radius:${e.shape==="oval"?"50%":"12px"}"></div>`
+      :`<div class="el" style="left:${e.x}%;top:${e.y}%;font-size:${e.size||28}px;color:${esc(e.color||t.fg)};font-family:${esc(e.font||"system-ui")};font-weight:${e.bold?700:400};white-space:pre-wrap">${esc(e.text||"")}</div>`).join("")}
+  </section>`).join("\n");
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(deck.title)}</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#111}.slide{position:relative;aspect-ratio:16/9;max-width:1100px;margin:24px auto;padding:48px 64px;box-sizing:border-box;overflow:hidden;border-radius:14px}.slide h1{font-size:52px;margin:0 0 14px}.sub{font-size:28px}.el{position:absolute;max-width:80%}</style></head>
+<body>${slides}</body></html>`;
+}
 function buildPresentation(win,openPath){
-  let deck=null,cur=0,dirty=false,selEl=null;
+  let deck=null,cur=0,dirty=false,selEl=null,currentPath=null;
   win.onCloseCheck=()=>dirty;
   const blankDeck=()=>({title:"Apresentação sem título",theme:"claro",slides:[
-    {title:"Título da apresentação",sub:"Seu nome · Data",transition:"fade",elements:[]},
-    {title:"Segundo slide",sub:"Clique para editar o texto.",transition:"slide",elements:[]}]});
+    makePresSlide("titulo","Título da apresentação","Seu nome · Data"),
+    makePresSlide("conteudo","Segundo slide","")]});
+  function normalizeDeck(d){
+    if(!d||!Array.isArray(d.slides)||!d.slides.length)return blankDeck();
+    d.title=d.title||"Apresentação sem título";d.theme=d.theme||"claro";
+    d.slides=d.slides.map(s=>({layout:s.layout||"conteudo",title:s.title||"Slide",sub:s.sub||"",
+      transition:s.transition||"fade",elements:Array.isArray(s.elements)?s.elements:[]}));
+    return d;
+  }
   function start(){
-    win.body.innerHTML=`<div class="start-screen"><h2>Presentation</h2><p class="muted">Slides salvos no sistema de arquivos virtual.</p>
+    win.body.innerHTML=`<div class="start-screen"><h2>Presentation</h2><p class="muted">Crie slides, escolha layouts e salve nos Files.</p>
       <div class="cards"><button class="start-card" data-s="blank"><span class="g">▭</span><strong>Apresentação em branco</strong></button>
-      <button class="start-card" data-s="open"><span class="g">▣</span><strong>Abrir salva</strong></button></div></div>`;
-    $("[data-s=blank]",win.body).onclick=()=>{deck=blankDeck();cur=0;editor()};
+      <button class="start-card" data-s="open"><span class="g">▣</span><strong>Abrir dos Files</strong></button>
+      <button class="start-card" data-s="layouts"><span class="g">▦</span><strong>Começar por um layout</strong></button></div>
+      <p class="muted small">${PRES_LAYOUTS.length} layouts · salvar em Documents ou outra pasta · slide como PNG em Pictures</p></div>`;
+    $("[data-s=blank]",win.body).onclick=()=>{deck=blankDeck();cur=0;currentPath=null;editor()};
+    $("[data-s=layouts]",win.body).onclick=()=>layoutGallery(layout=>{
+      deck={title:"Apresentação sem título",theme:"claro",slides:[makePresSlide(layout.id)]};
+      cur=0;currentPath=null;editor();
+    },"Começar com qual layout?");
     $("[data-s=open]",win.body).onclick=()=>{
       const files=allFiles().filter(f=>/\.pres$/i.test(f.node.name));
-      modal("Abrir apresentação",files.length?files.map((f,i)=>`<button class="side-item" data-f="${i}">▭ ${esc(f.path.join("/"))}</button>`).join(""):'<p class="muted">Nenhuma apresentação salva ainda.</p>',null);
-      $$("[data-f]").forEach(b=>b.onclick=()=>{try{deck=JSON.parse(files[+b.dataset.f].node.content)}catch(e){deck=blankDeck()}
+      modal("Abrir apresentação dos Files",files.length?files.map((f,i)=>`<button class="side-item" data-f="${i}">▭ ${esc(f.path.join("/"))}</button>`).join(""):'<p class="muted">Nenhuma apresentação .pres salva ainda. Crie uma e use “Salvar nos Files”.</p>',null);
+      $$("[data-f]").forEach(b=>b.onclick=()=>{
+        const f=files[+b.dataset.f];
+        try{deck=normalizeDeck(JSON.parse(f.node.content));currentPath=f.path}
+        catch(e){deck=blankDeck();currentPath=null;toast("Arquivo .pres inválido; abri uma apresentação em branco.")}
         cur=0;$("#modal-root").innerHTML="";editor()})};
+  }
+  function layoutGallery(onPick,title){
+    const ov=modal(title||"Layouts de slide",
+      `<p class="muted small">Escolha um layout. Os elementos nascem editáveis no slide.</p>
+       <div class="layout-gallery">${PRES_LAYOUTS.map((l,i)=>`
+         <button class="layout-card" data-layout="${i}">
+           <span class="layout-thumb layout-${l.id}"><i></i><i></i><i></i></span>
+           <strong>${esc(l.name)}</strong><span class="muted small">${esc(l.desc)}</span>
+         </button>`).join("")}</div>`,null);
+    $$("[data-layout]",ov).forEach(b=>b.onclick=()=>{
+      const layout=PRES_LAYOUTS[+b.dataset.layout];ov.remove();onPick(layout);
+    });
   }
   function editor(){
     dirty=false;win.setTitle("Presentation — "+deck.title);
     win.body.innerHTML=`<div class="app-col">
-      <div class="toolbar"><input type="text" data-title value="${esc(deck.title)}" style="font-weight:700">
-      <button class="btn small" data-a="add">+ Slide</button><button class="btn small" data-a="dup">Duplicar</button>
-      <button class="btn small" data-a="del">Excluir slide</button><span class="spacer"></span>
+      <div class="toolbar"><input type="text" data-title value="${esc(deck.title)}" style="font-weight:700;min-width:190px">
+      <button class="btn primary small" data-a="add">＋ Novo slide</button>
+      <button class="btn small" data-a="add3">+3 slides</button>
+      <button class="btn small" data-a="add5">+5 slides</button>
+      <button class="btn small" data-a="layouts">Layouts</button>
+      <button class="btn small" data-a="dup">Duplicar</button>
+      <button class="btn small" data-a="up" title="Mover slide para cima">↑</button>
+      <button class="btn small" data-a="down" title="Mover slide para baixo">↓</button>
+      <button class="btn small danger" data-a="del">Excluir</button><span class="spacer"></span>
       <button class="btn small" data-a="textbox">Caixa de texto</button><button class="btn small" data-a="shape">Forma</button>
-      <button class="btn small" data-a="save">Salvar</button><button class="btn small" data-a="json">Exportar JSON</button>
+      <button class="btn small" data-a="savefiles">Salvar nos Files</button>
+      <button class="btn small" data-a="savepng">Slide como PNG</button>
+      <button class="btn small" data-a="html">Exportar HTML</button>
+      <button class="btn small" data-a="json">JSON</button>
       <button class="btn small" data-a="print">Imprimir</button>
       <button class="btn primary small" data-a="play">▶ Apresentar</button></div>
-      <div class="split" style="flex:1"><div class="slides-rail"></div><div class="slide-stage"></div>
-      <aside class="design-panel"><h4 style="margin-top:0">Design</h4>
-        <label>Tema</label><div class="row" style="flex-wrap:wrap" data-themes></div>
-        <label>Transição do slide</label><select data-trans>
-          <option value="none">Nenhuma</option><option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option></select>
-        <label>Fonte do elemento</label><select data-font><option>system-ui</option><option>Georgia</option><option>Arial</option>
-          <option>Trebuchet MS</option><option>Courier New</option><option>Impact</option></select>
-        <label>Tamanho</label><input type="number" data-fsize value="28" min="10" max="128">
-        <label>Cor</label><input type="color" data-fcolor value="#0e7c86">
-        <button class="btn small" data-a="bold" style="margin-top:10px"><b>Negrito</b></button>
-        <button class="btn small danger" data-a="delel" style="margin-top:6px">Excluir elemento</button>
-        <p class="muted small">Clique num texto ou forma para selecionar; arraste para mover.</p>
-      </aside></div>
-      <div class="statusbar"><span data-status></span></div></div>`;
+      <div class="split" style="flex:1;min-height:0">
+        <div class="slides-rail-wrap">
+          <div class="slides-rail"></div>
+          <button class="btn primary" data-a="add" style="margin:8px">＋ Adicionar slide</button>
+        </div>
+        <div class="slide-stage"></div>
+        <aside class="design-panel"><h4 style="margin-top:0">Design</h4>
+          <label>Layout do slide atual</label>
+          <button class="btn small" data-a="applylayout" style="width:100%">Trocar layout…</button>
+          <div class="muted small" data-layoutname style="margin-top:5px"></div>
+          <label>Tema</label><div class="row" style="flex-wrap:wrap" data-themes></div>
+          <label>Transição do slide</label><select data-trans>
+            <option value="none">Nenhuma</option><option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option></select>
+          <label>Fonte do elemento</label><select data-font><option>system-ui</option><option>Georgia</option><option>Arial</option>
+            <option>Trebuchet MS</option><option>Courier New</option><option>Impact</option></select>
+          <label>Tamanho</label><input type="number" data-fsize value="28" min="10" max="128">
+          <label>Cor</label><input type="color" data-fcolor value="#0e7c86">
+          <button class="btn small" data-a="bold" style="margin-top:10px"><b>Negrito</b></button>
+          <button class="btn small danger" data-a="delel" style="margin-top:6px">Excluir elemento</button>
+          <h4>Salvar</h4>
+          <button class="btn primary small" data-a="savefiles" style="width:100%">Salvar nos Files (.pres)</button>
+          <button class="btn small" data-a="savepng" style="width:100%;margin-top:6px">Salvar slide atual como PNG</button>
+          <p class="muted small">Clique num texto ou forma para selecionar; arraste para mover. Arraste as miniaturas para reordenar.</p>
+        </aside></div>
+      <div class="statusbar"><span data-status></span><span class="muted" data-path></span></div></div>`;
     const rail=$(".slides-rail",win.body),stage=$(".slide-stage",win.body);
     const themesBox=$("[data-themes]",win.body);
     Object.entries(PRES_THEMES).forEach(([name,t])=>{const b=el("button","theme-dot");b.title=name;b.style.background=t.bg;
       b.onclick=()=>{deck.theme=name;dirty=true;render()};themesBox.append(b)});
     function slideHTML(s,editable){
       const t=PRES_THEMES[deck.theme]||PRES_THEMES.claro;
-      return `<div class="slide" style="background:${t.bg};color:${t.fg}">
+      return `<div class="slide layout-slide-${esc(s.layout||"conteudo")}" style="background:${t.bg};color:${t.fg}">
         <div class="slide-title" ${editable?'contenteditable="true" data-f="title"':""} style="color:${t.accent}">${esc(s.title)}</div>
         <div class="slide-sub" ${editable?'contenteditable="true" data-f="sub"':""}>${esc(s.sub)}</div>
-        ${s.elements.map((e,i)=>e.type==="shape"
-          ?`<div class="slide-el" data-el="${i}" style="left:${e.x}%;top:${e.y}%;width:110px;height:70px;background:${e.color};border-radius:${e.shape==="oval"?"50%":"12px"}"></div>`
-          :`<div class="slide-el" data-el="${i}" ${editable?'contenteditable="true"':""} style="left:${e.x}%;top:${e.y}%;font-size:${e.size}px;color:${e.color};font-family:${e.font};font-weight:${e.bold?700:400}">${esc(e.text)}</div>`).join("")}
+        ${(s.elements||[]).map((e,i)=>e.type==="shape"
+          ?`<div class="slide-el" data-el="${i}" style="left:${e.x}%;top:${e.y}%;width:${e.w||9}%;height:${e.h||10}%;background:${esc(e.color||t.accent)};border-radius:${e.shape==="oval"?"50%":"12px"}"></div>`
+          :`<div class="slide-el" data-el="${i}" ${editable?'contenteditable="true"':""} style="left:${e.x}%;top:${e.y}%;font-size:${e.size||28}px;color:${esc(e.color||t.fg)};font-family:${esc(e.font||"system-ui")};font-weight:${e.bold?700:400};white-space:pre-wrap;max-width:82%">${esc(e.text||"")}</div>`).join("")}
       </div>`;
     }
     function render(){
       rail.innerHTML="";
-      deck.slides.forEach((s,i)=>{const t=PRES_THEMES[deck.theme];
-        const b=el("button","thumb"+(i===cur?" sel":""),`<strong>${esc(s.title)}</strong><div>${esc(s.sub)}</div>`);
-        b.style.background=t.bg;b.style.color=t.fg;b.onclick=()=>{cur=i;selEl=null;render()};rail.append(b)});
+      deck.slides.forEach((s,i)=>{const t=PRES_THEMES[deck.theme]||PRES_THEMES.claro;
+        const b=el("button","thumb"+(i===cur?" sel":""),
+          `<span class="thumb-num">${i+1}</span><strong>${esc(s.title)}</strong><div>${esc(presLayoutById(s.layout).name)}</div>`);
+        b.style.background=t.bg;b.style.color=t.fg;b.draggable=true;b.title="Arraste para reordenar";
+        b.onclick=()=>{cur=i;selEl=null;render()};
+        b.ondragstart=e=>e.dataTransfer.setData("text/plain",String(i));
+        b.ondragover=e=>e.preventDefault();
+        b.ondrop=e=>{e.preventDefault();const from=+e.dataTransfer.getData("text/plain");
+          if(Number.isNaN(from)||from===i)return;
+          const [moved]=deck.slides.splice(from,1);deck.slides.splice(i,0,moved);
+          cur=i;dirty=true;render();toast("Slide movido para a posição "+(i+1)+".")};
+        rail.append(b)});
       stage.innerHTML=slideHTML(deck.slides[cur],true);
       $("[data-trans]",win.body).value=deck.slides[cur].transition||"none";
-      $("[data-status]",win.body).textContent=`Tema ${deck.theme} · Slide ${cur+1} de ${deck.slides.length}${dirty?" · não salvo":""}`;
+      $("[data-layoutname]",win.body).textContent="Atual: "+presLayoutById(deck.slides[cur].layout).name;
+      $("[data-status]",win.body).textContent=
+        `Tema ${deck.theme} · Slide ${cur+1} de ${deck.slides.length} · layout ${presLayoutById(deck.slides[cur].layout).name}${dirty?" · alterações não salvas":""}`;
+      $("[data-path]",win.body).textContent=currentPath?"Arquivo: "+currentPath.join("/"):"Ainda não salvo nos Files";
       $$("[data-f]",stage).forEach(n=>n.oninput=()=>{deck.slides[cur][n.dataset.f]=n.innerText;dirty=true;
-        $("[data-status]",win.body).textContent="Alterações não salvas"});
+        $("[data-status]",win.body).textContent="Alterações não salvas · slide "+(cur+1)+" de "+deck.slides.length});
       $$("[data-el]",stage).forEach(n=>{
         const idx=+n.dataset.el,e=deck.slides[cur].elements[idx];
-        n.addEventListener("mousedown",ev=>{selEl=idx;if(e.type==="text"&&ev.detail===2)return;
+        n.addEventListener("mousedown",ev=>{selEl=idx;
+          $$("[data-el]",stage).forEach(x=>x.classList.toggle("sel-el",+x.dataset.el===idx));
+          if(e.type==="text"&&ev.detail===2)return;
           const sx=ev.clientX,sy=ev.clientY,ox=e.x,oy=e.y,rect=stage.querySelector(".slide").getBoundingClientRect();
-          const move=m=>{e.x=Math.max(0,Math.min(92,ox+(m.clientX-sx)/rect.width*100));e.y=Math.max(0,Math.min(88,oy+(m.clientY-sy)/rect.height*100));
+          const move=m=>{e.x=Math.max(0,Math.min(94,ox+(m.clientX-sx)/rect.width*100));
+            e.y=Math.max(0,Math.min(90,oy+(m.clientY-sy)/rect.height*100));
             n.style.left=e.x+"%";n.style.top=e.y+"%";dirty=true};
           const up=()=>{removeEventListener("mousemove",move);removeEventListener("mouseup",up)};
           addEventListener("mousemove",move);addEventListener("mouseup",up)});
         if(e.type==="text")n.oninput=()=>{e.text=n.innerText;dirty=true};
       });
+    }
+    function addSlides(layout,count){
+      const made=[];
+      for(let i=0;i<count;i++)made.push(makePresSlide(layout.id,
+        count>1?layout.name+" "+(i+1):undefined));
+      deck.slides.splice(cur+1,0,...made);cur+=1;selEl=null;dirty=true;render();
+      toast(count===1?"Slide adicionado no layout "+layout.name+".":count+" slides adicionados.");
+    }
+    function saveToFiles(){
+      const folders=FS.children.filter(c=>c.type==="folder"&&c.name!=="Trash").map(c=>c.name);
+      const defFolder=currentPath?currentPath[0]:"Documents";
+      const defName=(currentPath?currentPath[currentPath.length-1].replace(/\.pres$/i,""):deck.title)||"Apresentação";
+      modal("Salvar apresentação nos Files",
+        `<label>Nome do arquivo</label><input type="text" data-name value="${esc(defName)}">
+         <label>Pasta</label><select data-folder>${folders.map(f=>
+           `<option ${f===defFolder?"selected":""}>${esc(f)}</option>`).join("")}</select>
+         <p class="muted small">Grava como .pres no sistema de arquivos virtual. Depois é só abrir pelo Files ou por “Abrir dos Files”.</p>`,
+        ov=>{
+          const name=($("[data-name]",ov).value.trim()||"Apresentação").replace(/\.pres$/i,"")+".pres";
+          const folderName=$("[data-folder]",ov).value;
+          const dir=nodeAt([folderName]);if(!dir)return false;
+          const payload=JSON.stringify(deck,null,2);
+          const ex=dir.children.find(c=>c.name===name&&c.type==="file");
+          if(ex){ex.content=payload;ex.modified=Date.now()}
+          else dir.children.push(file(name,payload));
+          saveFS();currentPath=[folderName,name];dirty=false;addRecent(currentPath);
+          logEvent("arquivo","Presentation salvou "+currentPath.join("/"));
+          render();toast("Apresentação salva em "+currentPath.join("/")+".");
+        },"Salvar nos Files");
+    }
+    function saveSlidePNG(){
+      try{
+        const data=slideToPNGDataURL(deck.slides[cur],deck.theme);
+        const name=(deck.title||"apresentacao").replace(/[^\wÀ-ÿ -]/g,"").trim().replace(/\s+/g,"-")+
+          "-slide-"+(cur+1)+".png";
+        const dir=nodeAt(["Pictures"])||nodeAt(["Documents"]);
+        const real=uniqueName(dir,name);
+        dir.children.push(file(real,data));saveFS();
+        logEvent("arquivo","Presentation salvou PNG do slide "+(cur+1)+" em Pictures/"+real);
+        toast("Slide "+(cur+1)+" salvo como imagem em Pictures/"+real+". Abra no Photos.");
+      }catch(e){toast("Não foi possível gerar o PNG: "+e.message)}
     }
     function present(){
       let i=cur;const ov=el("div","presenting");document.body.append(ov);
@@ -1010,8 +1378,10 @@ function buildPresentation(win,openPath){
         const anim={fade:"fadeIn .45s",slide:"slideIn .45s",zoom:"zoomIn .45s"}[deck.slides[i].transition];
         if(anim)ov.firstChild.style.animation=anim;
         hint.textContent=`${i+1}/${deck.slides.length} — clique avança, ←/→ navega, Esc sai`};
-      const end=()=>{ov.remove();hint.remove();removeEventListener("keydown",key);if(document.fullscreenElement)document.exitFullscreen()};
-      const key=e=>{if(e.key==="Escape")end();if(e.key==="ArrowRight"||e.key===" "){i=Math.min(deck.slides.length-1,i+1);show()}
+      const end=()=>{ov.remove();hint.remove();removeEventListener("keydown",key);
+        if(document.fullscreenElement)document.exitFullscreen()};
+      const key=e=>{if(e.key==="Escape")end();
+        if(e.key==="ArrowRight"||e.key===" "){i=Math.min(deck.slides.length-1,i+1);show()}
         if(e.key==="ArrowLeft"){i=Math.max(0,i-1);show()}};
       ov.onclick=()=>{if(i<deck.slides.length-1){i++;show()}else end()};
       ov.oncontextmenu=e=>{e.preventDefault();i=Math.max(0,i-1);show()};
@@ -1020,33 +1390,46 @@ function buildPresentation(win,openPath){
     }
     win.body.addEventListener("click",e=>{
       const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
-      if(a==="add"){deck.slides.splice(cur+1,0,{title:"Novo slide",sub:"Texto do slide",transition:"fade",elements:[]});cur++;dirty=true;render()}
+      if(a==="add")layoutGallery(layout=>addSlides(layout,1),"Adicionar slide — escolha o layout");
+      if(a==="add3")layoutGallery(layout=>addSlides(layout,3),"Adicionar 3 slides — escolha o layout");
+      if(a==="add5")layoutGallery(layout=>addSlides(layout,5),"Adicionar 5 slides — escolha o layout");
+      if(a==="layouts"||a==="applylayout")layoutGallery(layout=>{
+        deck.slides[cur]=applyPresLayout(deck.slides[cur],layout.id);
+        selEl=null;dirty=true;render();toast("Layout aplicado: "+layout.name+".");
+      },"Aplicar layout ao slide "+(cur+1));
       if(a==="dup"){deck.slides.splice(cur+1,0,structuredClone(deck.slides[cur]));cur++;dirty=true;render()}
+      if(a==="up"&&cur>0){[deck.slides[cur-1],deck.slides[cur]]=[deck.slides[cur],deck.slides[cur-1]];cur--;dirty=true;render()}
+      if(a==="down"&&cur<deck.slides.length-1){[deck.slides[cur+1],deck.slides[cur]]=[deck.slides[cur],deck.slides[cur+1]];cur++;dirty=true;render()}
       if(a==="del"&&deck.slides.length>1){deck.slides.splice(cur,1);cur=Math.max(0,cur-1);dirty=true;render()}
+      else if(a==="del")toast("A apresentação precisa de pelo menos 1 slide.");
       if(a==="textbox"){deck.slides[cur].elements.push({type:"text",text:"Novo texto",x:12,y:55,size:28,color:"#0e7c86",font:"system-ui",bold:false});dirty=true;render()}
-      if(a==="shape"){deck.slides[cur].elements.push({type:"shape",shape:Math.random()>.5?"oval":"rect",x:65,y:55,color:"#0e7c86"});dirty=true;render()}
+      if(a==="shape"){deck.slides[cur].elements.push({type:"shape",shape:Math.random()>.5?"oval":"rect",x:65,y:55,w:14,h:18,color:"#0e7c86"});dirty=true;render()}
       if(a==="delel"&&selEl!=null){deck.slides[cur].elements.splice(selEl,1);selEl=null;dirty=true;render()}
       if(a==="bold"&&selEl!=null){const e2=deck.slides[cur].elements[selEl];if(e2.type==="text")e2.bold=!e2.bold;dirty=true;render()}
       if(a==="play")present();
+      if(a==="savefiles")saveToFiles();
+      if(a==="savepng")saveSlidePNG();
+      if(a==="html"){download(deck.title+".html",deckToHTML(deck),"text/html");
+        logEvent("arquivo","Presentation exportou HTML: "+deck.title)}
       if(a==="json")download(deck.title+".json",JSON.stringify(deck,null,2),"application/json");
       if(a==="print"){const w=window.open("","_blank");if(!w)return toast("Permita pop-ups para imprimir.");
-        w.document.write(`<html><head><title>${esc(deck.title)}</title><style>.slide{page-break-after:always;border:1px solid #ccc;padding:40px;margin:20px;font-family:sans-serif}</style></head><body>${deck.slides.map(s=>slideHTML(s,false)).join("")}</body></html>`);
-        w.document.close();w.focus();w.print()}
-      if(a==="save"){const dir=nodeAt(["Documents"]);const name=deck.title.replace(/\.pres$/i,"")+".pres";
-        const ex=dir.children.find(c=>c.name===name);
-        if(ex){ex.content=JSON.stringify(deck);ex.modified=Date.now()}else dir.children.push(file(name,JSON.stringify(deck)));
-        saveFS();dirty=false;render();logEvent("arquivo","Salvou apresentação "+deck.title);toast("Apresentação salva em Documents.")}
+        w.document.write(deckToHTML(deck));w.document.close();w.focus();w.print()}
     });
     $("[data-title]",win.body).oninput=e=>{deck.title=e.target.value;dirty=true;win.setTitle("Presentation — "+deck.title)};
     $("[data-trans]",win.body).onchange=e=>{deck.slides[cur].transition=e.target.value;dirty=true};
     const applyStyle=()=>{if(selEl==null)return;const e2=deck.slides[cur].elements[selEl];if(e2.type!=="text")return;
-      e2.font=$("[data-font]",win.body).value;e2.size=+$("[data-fsize]",win.body).value;e2.color=$("[data-fcolor]",win.body).value;dirty=true;render()};
+      e2.font=$("[data-font]",win.body).value;e2.size=+$("[data-fsize]",win.body).value;
+      e2.color=$("[data-fcolor]",win.body).value;dirty=true;render()};
     ["[data-font]","[data-fsize]","[data-fcolor]"].forEach(s=>$(s,win.body).onchange=applyStyle);
     render();
   }
-  if(openPath){const n=nodeAt(openPath);if(n){try{deck=JSON.parse(n.content)}catch(e){deck=blankDeck()}editor();return}}
+  if(openPath&&Array.isArray(openPath)){const n=nodeAt(openPath);
+    if(n){try{deck=normalizeDeck(JSON.parse(n.content));currentPath=openPath}
+      catch(e){deck=blankDeck();toast("Arquivo .pres inválido; abri uma apresentação em branco.")}
+      editor();return}}
   start();
 }
+
 
 /* ---------- Terminal (motor compartilhado) ---------- */
 function buildTerminal(win){
@@ -1993,7 +2376,7 @@ function buildSettings(win){
           saveSettings();renderQuick();render()};
         list.append(r)});
       const add=$("[data-add]",main);
-      APPS.filter(a=>a.phase===1&&!settings.quick.includes(a.id)).forEach(a=>{
+      APPS.filter(a=>!settings.quick.includes(a.id)).forEach(a=>{
         const b=el("button","chip","+ "+esc(a.name));
         b.onclick=()=>{settings.quick.push(a.id);saveSettings();renderQuick();render()};add.append(b," ")});
       $("[data-act=reset]",main).onclick=()=>{settings.quick=[...SETTINGS_DEFAULT.quick];
@@ -2972,7 +3355,10 @@ function buildBrowser(win,arg){
     if(t.url==="nexa:home"){
       status.textContent="Página inicial do Nexa OS";
       stage.innerHTML=`<div class="browser-home"><div class="splash-logo small">◆</div><h2>Nexa OS</h2>
-        <p class="muted">Busque ou digite um endereço acima. Atalhos:</p>
+        <form data-home-search style="display:flex;gap:8px;justify-content:center;margin:16px auto;max-width:560px">
+          <input type="search" data-home-q placeholder="Buscar na web ou digitar endereço…" style="flex:1;padding:12px 16px;border-radius:999px;border:1px solid rgba(120,140,160,.4)">
+          <button class="btn primary" type="submit">Buscar</button></form>
+        <p class="muted">Atalhos:</p>
         <div class="cards">${[["Wikipedia","https://pt.wikipedia.org"],["DuckDuckGo","https://duckduckgo.com"],
           ["OpenStreetMap","https://www.openstreetmap.org"],["Arquivo da web","https://web.archive.org"],
           ["Excalidraw","https://excalidraw.com"],["Penpot","https://penpot.app"]]
@@ -2981,6 +3367,8 @@ function buildBrowser(win,arg){
           `<button class="chip" data-short="${esc(f.url)}">★ ${esc(f.title)}</button>`).join("")}</div>`:""}
         <p class="muted small">Alguns sites bloqueiam abrir dentro de outro site (iframe). Se ficar em branco, use “Nova guia ↗”.</p></div>`;
       $$("[data-short]",stage).forEach(b=>b.onclick=()=>navigate(b.dataset.short));
+      const hf=$("[data-home-search]",stage);
+      if(hf)hf.onsubmit=e=>{e.preventDefault();const q=$("[data-home-q]",stage).value.trim();if(q)navigate(q)};
       return;
     }
     status.textContent="Carregando "+hostOf(t.url)+"…";
@@ -2990,12 +3378,36 @@ function buildBrowser(win,arg){
     frame.setAttribute("referrerpolicy","no-referrer");
     frame.title=t.title;frame.src=t.url;
     let loaded=false;
-    frame.addEventListener("load",()=>{loaded=true;status.textContent=hostOf(t.url)});
-    loadTimer=setTimeout(()=>{if(!loaded){notice.innerHTML=
-      `Esta página está demorando ou pode ter bloqueado a incorporação em iframe.
-       <button class="btn small primary" data-open-ext>Abrir em nova guia ↗</button>`;
+    const showBlocked=()=>{
+      if(loaded||tab().url!==t.url)return;
+      status.textContent="Não abriu dentro do Browser: "+hostOf(t.url);
+      notice.innerHTML=`<strong>Este site não permite abrir dentro do Browser</strong>
+        <span>Ele bloqueia incorporação em outro site (iframe), então a área abaixo pode ficar em branco.
+        Isso é uma proteção do próprio site — o Nexa OS não contorna esse bloqueio.</span>
+        <span class="row" style="margin-top:8px">
+          <button class="btn small primary" data-open-ext>Abrir em nova guia ↗</button>
+          <button class="btn small" data-retry>Tentar de novo</button>
+          <button class="btn small" data-gohome>Página inicial</button>
+        </span>`;
       notice.classList.remove("hidden");
-      const b=$("[data-open-ext]",notice);if(b)b.onclick=()=>window.open(t.url,"_blank","noopener")}},6000);
+      const b=$("[data-open-ext]",notice);if(b)b.onclick=()=>window.open(t.url,"_blank","noopener");
+      const r=$("[data-retry]",notice);if(r)r.onclick=()=>render();
+      const h=$("[data-gohome]",notice);if(h)h.onclick=()=>navigate(st.home);
+    };
+    frame.addEventListener("load",()=>{
+      // Páginas bloqueadas por X-Frame-Options costumam disparar load com documento vazio;
+      // só confirmamos sucesso se der para ler algo ou após um instante sem erro visível.
+      let blank=false;
+      try{
+        const d=frame.contentDocument;
+        if(d&&(!d.body||!d.body.children.length)&&!d.title)blank=true;
+      }catch(e){/* origem cruzada: carregou de verdade */}
+      if(blank){setTimeout(showBlocked,700);return}
+      loaded=true;status.textContent=hostOf(t.url);
+      notice.classList.add("hidden");clearTimeout(loadTimer);
+    });
+    frame.addEventListener("error",showBlocked);
+    loadTimer=setTimeout(showBlocked,5000);
     stage.append(frame);
   }
   addr.addEventListener("keydown",e=>{if(e.key==="Enter")navigate(addr.value)});
@@ -3838,11 +4250,27 @@ function validateManifest(m){
   const version=String(m.version||"1.0.0");
   if(!/^\d+\.\d+(\.\d+)?$/.test(version))warnings.push("Versão fora do formato x.y.z: "+version);
   const perms=m.permissions&&typeof m.permissions==="object"?m.permissions:{};
+  const origins=Array.isArray(perms.networkOrigins)?perms.networkOrigins.map(x=>String(x).trim()).filter(Boolean):[];
+  if(origins.length>32)errors.push("Origens de rede permitidas: no máximo 32.");
+  origins.forEach(o=>{try{const u=new URL(o);
+    if(u.protocol!=="https:"&&u.hostname!=="localhost")errors.push("Origem de rede precisa ser HTTPS: "+o);
+  }catch(e){errors.push("Origem de rede inválida: "+o)}});
+  const exts=(Array.isArray(m.fileExtensions)?m.fileExtensions:String(m.fileExtensions||"").split(/[\s,;]+/))
+    .map(x=>String(x).trim().replace(/^\./,"").toLowerCase()).filter(Boolean);
+  exts.forEach(x=>{if(!/^[a-z0-9]{1,12}$/.test(x))errors.push("Extensão de arquivo inválida: "+x)});
+  const iconImage=typeof m.iconImage==="string"&&m.iconImage.startsWith("data:image/")?m.iconImage:"";
+  if(iconImage.length>800000)errors.push("Imagem de ícone passa de ~800 KB.");
   const normalized={nexa:1,name:name||"Meu App",description:String(m.description||""),
-    icon:String(m.icon||"◆").slice(0,4),
+    author:String(m.author||""),storeId:String(m.storeId||""),
+    closeBehavior:m.closeBehavior==="minimize"?"minimize":"close",
+    fileExtensions:[...new Set(exts)],
+    icon:String(m.icon||"◆").slice(0,4),iconImage,
+    iconBgMode:["solid","gradient","css"].includes(m.iconBgMode)?m.iconBgMode:"gradient",
+    iconCss:String(m.iconCss||""),iconAngle:Number.isFinite(+m.iconAngle)?+m.iconAngle:135,
     iconGradient:Array.isArray(m.iconGradient)&&m.iconGradient.length>=2?[String(m.iconGradient[0]),String(m.iconGradient[1])]:["#0e7c86","#db2777"],
     version,width:Math.round(width)||760,height:Math.round(height)||540,
-    permissions:{read:perms.read!==false,write:perms.write!==false},html};
+    permissions:{read:perms.read!==false,write:perms.write!==false,
+      networkOrigins:[...new Set(origins)].slice(0,32),assistant:!!perms.assistant},html};
   return{ok:!errors.length,errors,warnings,normalized};
 }
 function splitArgs(line){
@@ -4143,6 +4571,12 @@ function assistantTemplate(kind){
     case "desenho":return{name:"Desenho",html:page("Desenho",`<h1>Desenho</h1><input type="color" id="c" value="#0e7c86"> <button id="limpar">Limpar</button><br><br><canvas id="cv" width="640" height="420" style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;touch-action:none"></canvas>`,`const x=cv.getContext('2d');let desenhando=false;cv.onpointerdown=e=>{desenhando=true;x.beginPath();x.moveTo(e.offsetX,e.offsetY)};cv.onpointermove=e=>{if(!desenhando)return;x.strokeStyle=c.value;x.lineWidth=4;x.lineCap='round';x.lineTo(e.offsetX,e.offsetY);x.stroke()};addEventListener('pointerup',()=>desenhando=false);limpar.onclick=()=>x.clearRect(0,0,cv.width,cv.height)`)};
     case "adivinhar":return{name:"Adivinhe o número",html:page("Adivinhe",`<h1>Adivinhe o número</h1><p>Entre 1 e 100</p><input id="g" type="number"> <button id="b">Chutar</button><p id="m"></p>`,`const alvo=1+Math.floor(Math.random()*100);let n=0;b.onclick=()=>{n++;m.textContent=+g.value===alvo?'Acertou em '+n+' tentativas!':+g.value<alvo?'Maior…':'Menor…'}`)};
     case "cronometro":return{name:"Cronômetro",html:page("Cronômetro",`<h1>Cronômetro</h1><div id="t" style="font-size:64px;font-weight:800">00:00.0</div><button id="b">Iniciar/Pausar</button> <button id="z">Zerar</button>`,`let inicio=0,acumulado=0,id=null;function mostrar(ms){t.textContent=String(Math.floor(ms/60000)).padStart(2,'0')+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')+'.'+Math.floor(ms/100)%10}b.onclick=()=>{if(id){acumulado+=Date.now()-inicio;clearInterval(id);id=null}else{inicio=Date.now();id=setInterval(()=>mostrar(acumulado+Date.now()-inicio),100)}};z.onclick=()=>{acumulado=0;mostrar(0)}`)};
+    case "imc":return{name:"IMC",html:page("IMC",`<h1>Índice de massa corporal</h1><label>Peso (kg) <input id="p" type="number" value="70"></label><br><br><label>Altura (m) <input id="a" type="number" step="0.01" value="1.70"></label><br><br><button id="b">Calcular</button><h2 id="r"></h2>`,`b.onclick=()=>{const imc=p.value/(a.value*a.value);r.textContent='IMC: '+imc.toFixed(1)+' — '+(imc<18.5?'abaixo do peso':imc<25?'faixa saudável':imc<30?'sobrepeso':'obesidade')}`)};
+    case "conversor":return{name:"Conversor de unidades",html:page("Conversor",`<h1>Conversor</h1><input id="v" type="number" value="100"> <select id="u"><option value="cm">cm → m</option><option value="km">km → milhas</option><option value="c">°C → °F</option><option value="kg">kg → libras</option></select> <button id="b">Converter</button><h2 id="r"></h2>`,`b.onclick=()=>{const x=+v.value;r.textContent={cm:(x/100)+' m',km:(x*0.621371).toFixed(2)+' milhas',c:(x*9/5+32).toFixed(1)+' °F',kg:(x*2.20462).toFixed(2)+' lb'}[u.value]}`)};
+    case "senhas":return{name:"Gerador de senhas",html:page("Senhas",`<h1>Gerador de senhas</h1><label>Tamanho <input id="n" type="number" value="16" min="6" max="64"></label> <button id="b">Gerar</button><h2 id="r" style="word-break:break-all"></h2><p>Gerada no aparelho, sem enviar para lugar nenhum.</p>`,`b.onclick=()=>{const cs='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*';const buf=new Uint32Array(+n.value);crypto.getRandomValues(buf);r.textContent=[...buf].map(x=>cs[x%cs.length]).join('')}`)};
+    case "habitos":return{name:"Hábitos",html:page("Hábitos",`<h1>Hábitos de hoje</h1><input id="i" placeholder="Novo hábito"> <button id="a">Adicionar</button><ul id="l"></ul>`,`let itens=[];async function salvar(){await nexa.storage.set('habitos',itens)}function desenhar(){l.innerHTML='';itens.forEach((x,idx)=>{const li=document.createElement('li');li.textContent=(x.ok?'✓ ':'○ ')+x.t;li.onclick=async()=>{x.ok=!x.ok;await salvar();desenhar()};l.append(li)})}(async()=>{itens=await nexa.storage.get('habitos')||[{t:'Beber água',ok:false},{t:'Ler 10 minutos',ok:false}];desenhar()})();a.onclick=async()=>{if(!i.value.trim())return;itens.push({t:i.value.trim(),ok:false});i.value='';await salvar();desenhar()}`)};
+    case "flashcards":return{name:"Flashcards",html:page("Flashcards",`<h1>Flashcards</h1><div id="cartao" style="background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:42px;text-align:center;font-size:28px;cursor:pointer"></div><p><button id="ant">Anterior</button> <button id="prox">Próximo</button></p><p>Clique no cartão para virar.</p>`,`const cartoes=[['Capital do Brasil?','Brasília'],['7 × 8 = ?','56'],['H2O é…','Água']];let i=0,verso=false;function mostrar(){cartao.textContent=verso?cartoes[i][1]:cartoes[i][0]}cartao.onclick=()=>{verso=!verso;mostrar()};prox.onclick=()=>{i=(i+1)%cartoes.length;verso=false;mostrar()};ant.onclick=()=>{i=(i+cartoes.length-1)%cartoes.length;verso=false;mostrar()};mostrar()`)};
+    case "despesas":return{name:"Controle de despesas",html:page("Despesas",`<h1>Despesas</h1><input id="d" placeholder="Descrição"> <input id="v" type="number" placeholder="R$"> <button id="a">Adicionar</button><ul id="l"></ul><h2 id="total"></h2>`,`let itens=[];async function salvar(){await nexa.storage.set('despesas',itens)}function desenhar(){l.innerHTML='';let soma=0;itens.forEach(x=>{soma+=x.v;const li=document.createElement('li');li.textContent=x.d+' — R$ '+x.v.toFixed(2);l.append(li)});total.textContent='Total: R$ '+soma.toFixed(2)}(async()=>{itens=await nexa.storage.get('despesas')||[];desenhar()})();a.onclick=async()=>{if(!d.value.trim()||!v.value)return;itens.push({d:d.value.trim(),v:+v.value});d.value='';v.value='';await salvar();desenhar()}`)};
   }
   return null;
 }
@@ -4182,13 +4616,16 @@ function assistantGenerate(prompt,currentCode){
     ["tarefas",/tarefa|lista|afazeres/],["gorjeta",/gorjeta/],["calculadora",/calculadora|calcular/],
     ["sorteio",/sorteio|sortear|rifa/],["contador",/contador|contar/],["quiz",/quiz|perguntas|trivia/],
     ["desenho",/desenho|desenhar|pintar|canvas/],["adivinhar",/adivinh|numero secreto|jogo/],
-    ["cronometro",/cronometro|temporizador/]];
+    ["cronometro",/cronometro|temporizador/],["imc",/\bimc\b|massa corporal/],
+    ["conversor",/conversor|converter unidade/],["senhas",/senha/],
+    ["habitos",/habito|rotina/],["flashcards",/flashcard|cartao de estudo|memorizar/],
+    ["despesas",/despesa|gasto|orcamento/]];
   for(const[kind,re]of kinds)if(re.test(p)){
     const t=assistantTemplate(kind);
     return{ok:true,kind:"template",name:t.name,html:t.html,
       message:"Gerei “"+t.name+"” a partir de um modelo local por palavra-chave. Edite o código à vontade."};
   }
-  return{ok:false,message:"Não reconheci esse pedido. Sou um assistente local por regras, sem IA em nuvem. Sei criar: pomodoro, relógio, notas que salvam, tarefas, calculadora, gorjeta, sorteio, contador persistente, quiz, desenho, adivinhar número e cronômetro; e editar: modo escuro/claro, título X, cor Y."};
+  return{ok:false,message:"Não reconheci esse pedido. Sou um assistente local por regras, sem IA em nuvem. Sei criar: pomodoro, relógio, notas que salvam, tarefas, calculadora, gorjeta, sorteio, contador persistente, quiz, desenho, adivinhar número, cronômetro, IMC, conversor, senhas, hábitos, flashcards e despesas; e editar: modo escuro/claro, título X, cor Y."};
 }
 function mdToHtml(md){
   const escMd=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -4296,22 +4733,64 @@ function privateAppFolder(appId,create=true){
 function migrateInstalled(){
   let changed=false;
   installed.forEach(a=>{
-    if(!a.permissions){a.permissions={read:true,write:true};changed=true}
+    if(!a.permissions){a.permissions={read:true,write:true,networkOrigins:[],assistant:false};changed=true}
+    if(!Array.isArray(a.permissions.networkOrigins)){a.permissions.networkOrigins=[];changed=true}
+    if(!a.closeBehavior){a.closeBehavior="close";changed=true}
+    if(!Array.isArray(a.fileExtensions)){a.fileExtensions=[];changed=true}
     if(!a.version){a.version="1.0.0";changed=true}
   });
   if(changed)save("installed",installed);
 }
+function appOriginAllowed(appMeta,url){
+  let u;try{u=new URL(String(url))}catch(e){return{ok:false,error:"URL inválida: "+url}}
+  if(u.protocol!=="https:"&&u.hostname!=="localhost")
+    return{ok:false,error:"Rede do app só permite HTTPS (ou localhost): "+u.origin};
+  const allowed=((appMeta.permissions||{}).networkOrigins||[]);
+  const hit=allowed.some(o=>{
+    try{const a=new URL(o);return a.origin===u.origin||a.hostname===u.hostname}catch(e){return false}
+  });
+  if(!hit)return{ok:false,error:"Origem não permitida para este app: "+u.origin+
+    ". Declare em App Builder › Info › Origens de rede permitidas."};
+  return{ok:true,url:u};
+}
+async function appNetFetch(appMeta,url,opts){
+  const chk=appOriginAllowed(appMeta,url);
+  if(!chk.ok)throw new Error(chk.error);
+  const o=opts&&typeof opts==="object"?opts:{};
+  let res;
+  try{
+    res=await fetch(chk.url.href,{method:String(o.method||"GET"),
+      headers:o.headers&&typeof o.headers==="object"?o.headers:undefined,
+      body:o.body==null?undefined:String(o.body)});
+  }catch(e){
+    throw new Error("Falha de rede/CORS ao buscar "+chk.url.origin+
+      ": o servidor pode não permitir leitura a partir do navegador. ("+e.message+")");
+  }
+  const text=await res.text();
+  let json=null;try{json=JSON.parse(text)}catch(e){}
+  return{ok:res.ok,status:res.status,url:res.url,text:text.slice(0,500000),json};
+}
 function appFsHost(appMeta,method,args){
   const perms=appMeta.permissions||{read:true,write:true};
   const opMap={"fs.readFile":"read","fs.list":"list","fs.exists":"exists","fs.writeFile":"write","fs.delete":"write",
-    "storage.get":"storageGet","storage.set":"storageSet","notify":"notify","info":"info"};
+    "storage.get":"storageGet","storage.set":"storageSet","notify":"notify","info":"info",
+    "net.fetch":"net","assistant.ask":"assistant"};
   const op=opMap[method];
   if(!op)throw new Error("Método desconhecido da ponte nexa: "+method);
   if(op==="notify"){toast(String(args[0]||appMeta.name)+": "+String(args[1]||""));
     logEvent("app","Notificação de "+appMeta.name+": "+String(args[1]||""));return true}
   if(op==="info")return{id:appMeta.id,name:appMeta.name,version:appMeta.version||"1.0.0",
-    permissions:{read:perms.read!==false,write:perms.write!==false},
+    author:appMeta.author||"",fileExtensions:appMeta.fileExtensions||[],
+    openFile:appMeta.openFile||null,
+    permissions:{read:perms.read!==false,write:perms.write!==false,
+      networkOrigins:perms.networkOrigins||[],assistant:!!perms.assistant},
     pasta:"Home/.apps/"+appMeta.id};
+  if(op==="net")return appNetFetch(appMeta,args[0],args[1]);
+  if(op==="assistant"){
+    if(!perms.assistant)throw new Error("Assistente local não permitido para este app. Ative em App Builder › Info › Permissões.");
+    const r=assistantGenerate(String(args[0]||""),appMeta.html||"");
+    return{ok:r.ok,message:r.message,name:r.name||null,html:r.html||null};
+  }
   if(op==="storageGet"||op==="storageSet"){
     const chk=checkAppPermission(perms,op,"");
     if(!chk.ok)throw new Error(chk.error);
@@ -4397,6 +4876,16 @@ function nexaClientScript(appMeta){
     if(method==="fs.exists")return Promise.resolve(localStorage.getItem(ns+"fs:"+args[0])!=null);
     if(method==="fs.delete"){localStorage.removeItem(ns+"fs:"+args[0]);return Promise.resolve(true)}
     if(method==="fs.list"){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(ns+"fs:")===0)out.push({name:k.slice((ns+"fs:").length),type:"file",size:(localStorage.getItem(k)||"").length})}return Promise.resolve(out)}
+    if(method==="assistant.ask")return Promise.reject(new Error("Assistente local só funciona dentro do Nexa OS."));
+    if(method==="net.fetch"){
+      var allowed=${JSON.stringify((appMeta.permissions||{}).networkOrigins||[])};
+      var u;try{u=new URL(args[0])}catch(e){return Promise.reject(new Error("URL inválida: "+args[0]))}
+      var hit=allowed.some(function(o){try{var a=new URL(o);return a.origin===u.origin||a.hostname===u.hostname}catch(e){return false}});
+      if(!hit)return Promise.reject(new Error("Origem não permitida para este app: "+u.origin));
+      return fetch(u.href,args[1]||{}).then(function(r){return r.text().then(function(text){
+        var json=null;try{json=JSON.parse(text)}catch(e){}
+        return{ok:r.ok,status:r.status,url:r.url,text:text,json:json}})});
+    }
     return Promise.reject(new Error("Método desconhecido: "+method));
   }
   function call(method,args){
@@ -4427,6 +4916,8 @@ function nexaClientScript(appMeta){
       set:function(k,v){return call("storage.set",[k,v])}
     },
     notify:function(t,txt){return call("notify",[t,txt])},
+    net:{fetch:function(url,opts){return call("net.fetch",[url,opts||{}])}},
+    assistant:{ask:function(prompt){return call("assistant.ask",[prompt])}},
     info:function(){return call("info",[])}
   };
 })();<\/script>`;
@@ -4444,31 +4935,35 @@ function injectNexaBridge(html,appMeta,withConsole){
   return inject+html;
 }
 function attachNexaBridge(frame,appMeta,onWrite){
-  const handler=e=>{
+  const handler=async e=>{
     if(!frame.contentWindow||e.source!==frame.contentWindow)return;
     const call=e.data&&e.data.nexaCall;
     if(!call)return;
     let result;
-    try{result={id:call.id,ok:true,value:appFsHost(appMeta,call.method,call.args||[])}}
+    try{result={id:call.id,ok:true,value:await appFsHost(appMeta,call.method,call.args||[])}}
     catch(err){result={id:call.id,ok:false,error:err.message}}
-    frame.contentWindow.postMessage({nexaResult:result},"*");
+    if(frame.contentWindow)frame.contentWindow.postMessage({nexaResult:result},"*");
     if(result.ok&&/write|delete|storage\.set/.test(call.method)&&onWrite)onWrite(call);
   };
   addEventListener("message",handler);
   return()=>removeEventListener("message",handler);
 }
-function openCustomApp(win,app){
+function openCustomApp(win,app,arg){
   migrateInstalled();
   privateAppFolder(app.id,true);
+  let openFile=null;
+  if(Array.isArray(arg)){const n=nodeAt(arg);
+    if(n&&n.type==="file")openFile={path:arg.join("/"),name:n.name,content:n.content||""};}
+  const meta={...app,openFile};
   const f=el("iframe","preview");f.setAttribute("sandbox","allow-scripts");
-  f.srcdoc=injectNexaBridge(app.html,app,false);
+  f.srcdoc=injectNexaBridge(app.html,meta,false);
   win.body.append(f);
-  const cleanup=attachNexaBridge(f,app);
+  const cleanup=attachNexaBridge(f,meta);
   win.onCleanup=cleanup;
   logEvent("app","Abriu app criado "+app.name+" (pasta privada Home/.apps/"+app.id+")");
 }
 const BUILDER_TEMPLATES_V5=[
-  ...BUILDER_TEMPLATES.filter(t=>!["Notas rápidas","Lista de tarefas"].includes(t.name)),
+  ...BUILDER_TEMPLATES_V5.filter(t=>!["Notas rápidas","Lista de tarefas"].includes(t.name)),
   {name:"Notas que salvam",desc:"Salva na pasta privada (nexa.fs)",kind:"notas"},
   {name:"Lista de tarefas",desc:"Persiste com nexa.storage",kind:"tarefas"},
   {name:"Contador persistente",desc:"Lembra o valor (nexa.storage)",kind:"contador"},
@@ -4477,328 +4972,598 @@ const BUILDER_TEMPLATES_V5=[
   {name:"Desenho",desc:"Canvas para desenhar",kind:"desenho"},
   {name:"Calculadora",desc:"Quatro operações",kind:"calculadora"},
   {name:"Cronômetro",desc:"Iniciar, pausar, zerar",kind:"cronometro"},
-].map(t=>t.kind?{name:t.name,desc:t.desc,html:assistantTemplate(t.kind).html}:t);
+  {name:"IMC",desc:"Índice de massa corporal",kind:"imc"},
+  {name:"Conversor de unidades",desc:"Comprimento, temperatura e peso",kind:"conversor"},
+  {name:"Gerador de senhas",desc:"Senha forte gerada no aparelho",kind:"senhas"},
+  {name:"Hábitos",desc:"Checklist diária que persiste",kind:"habitos"},
+  {name:"Flashcards",desc:"Cartões de estudo",kind:"flashcards"},
+  {name:"Controle de despesas",desc:"Gastos que persistem",kind:"despesas"},
+].map(t=>{
+  const cats={"Relógio":"Utilidades","Pomodoro":"Produtividade","Gorjeta":"Finanças","Adivinhe o número":"Jogos",
+    "Notas que salvam":"Produtividade","Lista de tarefas":"Produtividade","Contador persistente":"Utilidades",
+    "Sorteio":"Utilidades","Quiz simples":"Jogos","Desenho":"Criatividade","Calculadora":"Utilidades",
+    "Cronômetro":"Utilidades","IMC":"Saúde","Conversor de unidades":"Utilidades","Gerador de senhas":"Utilidades",
+    "Hábitos":"Produtividade","Flashcards":"Educação","Controle de despesas":"Finanças"};
+  const base=t.kind?{name:t.name,desc:t.desc,html:assistantTemplate(t.kind).html}:t;
+  return {...base,cat:t.cat||cats[t.name]||"Geral"};
+});
 
-function buildAppBuilder(win){
+function buildAppBuilder(win,arg){
   migrateInstalled();
-  const savedDraft=load("builder_draft",null);
-  let info=savedDraft&&savedDraft.info?savedDraft.info:
-    {name:"Meu App",desc:"Um app criado no Nexa OS",icon:"◆",from:"#0e7c86",to:"#db2777",width:760,height:540,version:"1.0.0",
-     permissions:{read:true,write:true}};
-  if(!info.permissions)info.permissions={read:true,write:true};
-  let code=savedDraft&&savedDraft.code?savedDraft.code:BUILDER_TEMPLATES_V5[0].html;
-  let draftId=savedDraft&&savedDraft.draftId?savedDraft.draftId:"draft-"+uid();
-  let viewport="desktop",autoRun=true,currentTab="editor";
-  let saveTimer=null;
-  const persistDraft=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(()=>
-    save("builder_draft",{info,code,draftId,savedAt:Date.now()}),350)};
-  const draftMeta=()=>({id:draftId,name:info.name||"Meu App",version:info.version||"1.0.0",
-    permissions:{read:info.permissions.read!==false,write:info.permissions.write!==false}});
-  win.body.innerHTML=`<div class="app-col">
-    <div class="toolbar"><strong>App Builder</strong>
-      <button class="btn small" data-a="templates">Modelos (${BUILDER_TEMPLATES_V5.length})</button>
-      <button class="btn small" data-a="assistant">Assistente local</button>
-      <button class="btn small" data-a="newproject">Novo projeto</button>
-      <label class="small"><input type="checkbox" data-auto checked> Auto-executar</label>
+  const st=load("builder",{});
+  const defaults={name:"Meu App",description:"",author:"",storeId:"",icon:"◆",iconImage:"",
+    iconBgMode:"gradient",iconCss:"",iconAngle:135,iconGradient:["#0e7c86","#db2777"],
+    width:760,height:540,version:"1.0.0",closeBehavior:"close",fileExtensions:[],
+    permissions:{read:true,write:true,networkOrigins:[],assistant:false}};
+  let info={...structuredClone(defaults),...(st.builderInfo||{})};
+  info.permissions={...defaults.permissions,...(info.permissions||{})};
+  let code=st.builderCode||"<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head><meta charset=\"utf-8\"><title>Meu App</title>\n<style>body{font-family:sans-serif;padding:32px;background:#f8fafc;color:#17202b}button{padding:10px 18px;border-radius:10px;border:0;background:#0e7c86;color:#fff;font-weight:600;cursor:pointer}</style></head>\n<body>\n<h1>Meu App</h1>\n<p>Edite o código à esquerda; o preview atualiza sozinho.</p>\n<button id=\"b\">Clique</button> <span id=\"n\">0</span>\n<script>\nlet v=0;\nb.onclick=()=>{n.textContent=++v};\n<\/script>\n</body></html>";
+  let currentTab="editor",previewTab="preview",subTab="index.html",device="desktop";
+  let autoRun=true,layoutMode="split",consoleLogs=[],cleanupPreview=null,dirty=false;
+  let savedPath=st.builderPath||null;
+
+  win.body.innerHTML=`
+  <div class="app-col builder">
+    <div class="builder-head">
+      <div class="builder-brand"><span class="builder-logo">⌘</span>
+        <span><strong>App Builder</strong><small data-bname></small></span></div>
+      <nav class="builder-tabs" role="tablist">
+        <button data-tab="editor" class="on">Editor</button>
+        <button data-tab="info">Info</button>
+        <button data-tab="manifest">Manifest</button>
+      </nav>
       <span class="spacer"></span>
-      <button class="btn small" data-a="exportpkg">Baixar pacote</button>
-      <button class="btn small" data-a="exporthtml">Baixar HTML único</button>
-      <button class="btn small" data-a="run">▶ Executar</button>
-      <button class="btn primary small" data-a="install">Instalar no Nexa OS</button></div>
-    <div class="tabs" data-tabs>
-      <button data-tab="editor" class="sel">Editor</button><button data-tab="arquivos">Arquivos do app</button>
-      <button data-tab="info">Info e permissões</button><button data-tab="manifest">Manifest</button></div>
-    <div class="split" style="flex:1;min-height:0">
-      <div class="app-col" style="flex:1;min-width:0" data-left></div>
-      <div class="app-col" style="flex:1;min-width:0;border-left:1px solid rgba(120,140,160,.25)">
-        <div class="toolbar"><strong>Preview</strong><span class="muted small">ponte window.nexa ativa</span><span class="spacer"></span>
-          ${["mobile","tablet","desktop"].map(v=>`<button class="btn small" data-vp="${v}">${{mobile:"Mobile",tablet:"Tablet",desktop:"Desktop"}[v]}</button>`).join("")}
-          <button class="btn small" data-a="reload">Recarregar</button></div>
-        <div data-previewwrap style="flex:1;display:flex;justify-content:center;background:rgba(120,140,160,.15);min-height:0"></div>
-        <div style="height:150px;border-top:1px solid rgba(120,140,160,.3);display:flex;flex-direction:column">
-          <div class="toolbar"><strong>Console</strong><span class="spacer"></span><button class="btn small" data-a="clearconsole">Limpar</button></div>
-          <div data-console style="flex:1;overflow:auto;padding:8px 12px;font-family:monospace;font-size:12.5px;white-space:pre-wrap"></div>
-          <div class="toolbar"><input type="text" data-repl placeholder="JavaScript no preview… (Enter executa)" style="flex:1"></div>
+      <button class="btn small ghost" data-menu="view">Exibir ▾</button>
+      <button class="btn small ghost" data-menu="run">Executar ▾</button>
+      <button class="btn small ghost" data-menu="app">App ▾</button>
+      <button class="btn small" data-save title="Salvar projeto nos Files (Ctrl+S)">Salvar</button>
+      <span class="run-split">
+        <button class="btn primary" data-run>▶ Executar no sistema</button>
+        <button class="btn primary run-chev" data-runmenu aria-label="Opções de execução">▾</button>
+      </span>
+    </div>
+    <div class="builder-main" data-main>
+      <section class="builder-left" data-left></section>
+      <section class="builder-right" data-right>
+        <div class="preview-head">
+          <span class="seg">
+            <button data-ptab="preview" class="on">Preview</button>
+            <button data-ptab="files">Arquivos</button>
+          </span>
+          <span class="spacer"></span>
+          <span class="seg" data-devices>
+            <button data-dev="mobile" title="Mobile">▯</button>
+            <button data-dev="tablet" title="Tablet">▭</button>
+            <button data-dev="desktop" class="on" title="Desktop">▬</button>
+          </span>
+          <button class="btn small" data-reload title="Recarregar preview">⟳</button>
+          <span class="check" data-check title="Verificação do manifesto e do código">✓ Verificado</span>
         </div>
-      </div></div>
-    <div class="statusbar"><span data-status></span><span class="muted">Rascunho salvo automaticamente neste navegador · sem IA em nuvem</span></div></div>`;
-  const left=$("[data-left]",win.body),consoleEl=$("[data-console]",win.body);
-  const log=m=>{consoleEl.textContent+=m+"\n";consoleEl.scrollTop=consoleEl.scrollHeight};
-  let frame=null,detachBridge=null;
-  function runPreview(){
-    const wrap=$("[data-previewwrap]",win.body);wrap.innerHTML="";
-    if(detachBridge)detachBridge();
-    frame=el("iframe","preview");frame.setAttribute("sandbox","allow-scripts");
-    frame.style.width=viewport==="mobile"?"375px":viewport==="tablet"?"768px":"100%";
-    frame.style.maxWidth="100%";
-    frame.srcdoc=injectNexaBridge(code,draftMeta(),true);
-    wrap.append(frame);
-    detachBridge=attachNexaBridge(frame,draftMeta(),()=>{
-      if(currentTab==="arquivos")showTab("arquivos");
-    });
-    $("[data-status]",win.body).textContent=
-      `${code.split("\n").length} linhas · ${code.length} caracteres · pasta privada Home/.apps/${draftId}/ · ${autoRun?"auto-executar ligado":"manual"}`;
+        <div class="preview-wrap" data-pwrap></div>
+      </section>
+    </div>
+    <div class="builder-status" data-status></div>
+  </div>`;
+  const left=$("[data-left]",win.body),right=$("[data-right]",win.body),
+    pwrap=$("[data-pwrap]",win.body),statusBar=$("[data-status]",win.body);
+  const draftMeta=()=>({
+    id:slugify(info.name)||"meu-app",nexa:1,name:info.name,description:info.description,
+    author:info.author,storeId:info.storeId,icon:info.icon,iconImage:info.iconImage,
+    iconBgMode:info.iconBgMode,iconCss:info.iconCss,iconAngle:+info.iconAngle||135,
+    iconGradient:info.iconGradient,version:info.version,
+    width:+info.width||760,height:+info.height||540,closeBehavior:info.closeBehavior,
+    fileExtensions:info.fileExtensions||[],
+    permissions:{read:info.permissions.read!==false,write:info.permissions.write!==false,
+      networkOrigins:info.permissions.networkOrigins||[],assistant:!!info.permissions.assistant},
+    html:code});
+  const persist=()=>{
+    save("builder",{builderInfo:info,builderCode:code,builderPath:savedPath});
+    $("[data-bname]",win.body).textContent=" · "+info.name+(savedPath?" · "+savedPath:"")+(dirty?" •":"");
+    const lines=code.split("\n").length;
+    statusBar.textContent=`${lines} linhas · ${code.length} caracteres · ${autoRun?"execução automática":"execução manual"} · ${layoutMode==="split"?"lado a lado":"por abas"}`;
+    const v=validateManifest(draftMeta());
+    const chk=$("[data-check]",win.body);
+    chk.textContent=v.ok?"✓ Verificado":"⚠ "+v.errors[0];
+    chk.classList.toggle("bad",!v.ok);
+  };
+  const logConsole=(kind,text)=>{
+    consoleLogs.push({kind,text:String(text),at:new Date().toLocaleTimeString("pt-BR")});
+    if(consoleLogs.length>300)consoleLogs.shift();
+    const box=$("[data-console]",win.body);
+    if(box){box.innerHTML=consoleLogs.map(l=>
+      `<div class="log ${l.kind}"><span class="muted">${l.at}</span> ${esc(l.text)}</div>`).join("");
+      box.scrollTop=box.scrollHeight;}
+  };
+  function renderPreview(){
+    if(previewTab!=="preview"){renderAppFiles();return}
+    if(cleanupPreview){cleanupPreview();cleanupPreview=null}
+    pwrap.innerHTML="";
+    const frameWrap=el("div","device-frame "+device);
+    const f=el("iframe","preview");f.setAttribute("sandbox","allow-scripts");
+    const meta=draftMeta();
+    privateAppFolder(meta.id,true);
+    f.srcdoc=injectNexaBridge(code,meta,true);
+    frameWrap.append(f);pwrap.append(frameWrap);
+    cleanupPreview=attachNexaBridge(f,meta,call=>logConsole("ok","nexa."+call.method+" gravou na pasta do app"));
+    const onMsg=e=>{
+      if(!f.contentWindow||e.source!==f.contentWindow)return;
+      const d=e.data||{};
+      if(d.nexaConsole)logConsole(d.nexaConsole==="error"?"err":d.nexaConsole,d.msg||"");
+    };
+    addEventListener("message",onMsg);
+    const prevCleanup=cleanupPreview;
+    cleanupPreview=()=>{removeEventListener("message",onMsg);if(prevCleanup)prevCleanup()};
+    persist();
   }
-  const onMsg=e=>{if(e.data&&e.data.nexaConsole&&frame&&e.source===frame.contentWindow)
-    log(`[${e.data.nexaConsole}] ${e.data.msg}`)};
-  addEventListener("message",onMsg);
-  win.onCleanup=()=>{removeEventListener("message",onMsg);if(detachBridge)detachBridge();persistDraft()};
-  function manifest(){return{nexa:1,name:info.name,description:info.desc,icon:info.icon,
-    iconGradient:[info.from,info.to],version:info.version,width:+info.width,height:+info.height,
-    permissions:{read:info.permissions.read!==false,write:info.permissions.write!==false},html:code}}
-  function applyManifest(m){
-    const v=validateManifest(m);
-    if(!v.ok){toast("Manifesto inválido: "+v.errors[0]);return false}
-    const n=v.normalized;code=n.html;
-    info={name:n.name,desc:n.description,icon:n.icon,from:n.iconGradient[0],to:n.iconGradient[1],
-      width:n.width,height:n.height,version:n.version,permissions:n.permissions};
-    persistDraft();runPreview();
-    toast("Manifesto aplicado."+(v.warnings.length?" Aviso: "+v.warnings[0]:""));
-    return true;
+  function renderAppFiles(){
+    const meta=draftMeta();privateAppFolder(meta.id,true);
+    const folderNode=privateAppFolder(meta.id,true);
+    const files=(folderNode.children||[]).filter(c=>c.type==="file")
+      .map(c=>({name:c.name,size:(c.content||"").length}));
+    pwrap.innerHTML=`<div class="app-files">
+      <p class="muted small">Pasta privada do app: <code>Home/.apps/${esc(meta.id)}/</code>
+      — é aqui que <code>nexa.fs</code> e <code>nexa.storage</code> gravam.</p>
+      ${files.length?files.map(f=>`<div class="file-row"><span>▤ ${esc(f.name)}</span>
+        <span class="muted small">${f.size} B</span><span class="spacer"></span>
+        <button class="btn small" data-view="${esc(f.name)}">Ver</button>
+        <button class="btn small danger" data-del="${esc(f.name)}">Excluir</button></div>`).join("")
+        :'<p class="muted">Nenhum arquivo ainda. Rode o app e grave com nexa.fs.writeFile.</p>'}
+      <div class="row" style="margin-top:10px">
+        <button class="btn small" data-openfiles>Abrir nos Files</button>
+        <button class="btn small" data-refresh>Atualizar</button></div></div>`;
+    $$("[data-view]",pwrap).forEach(b=>b.onclick=()=>{
+      try{const txt=appFsHost(meta,"fs.readFile",[b.dataset.view]);
+        modal(b.dataset.view,`<pre class="manifest">${esc(String(txt).slice(0,20000))}</pre>`,null,{okLabel:"Fechar",hideCancel:true});
+      }catch(e){toast(e.message)}});
+    $$("[data-del]",pwrap).forEach(b=>b.onclick=()=>{
+      try{appFsHost(meta,"fs.delete",[b.dataset.del]);toast("Arquivo excluído.");renderAppFiles()}
+      catch(e){toast(e.message)}});
+    $("[data-openfiles]",pwrap).onclick=()=>openApp("files",["Home",".apps",meta.id]);
+    $("[data-refresh]",pwrap).onclick=renderAppFiles;
+  }
+  let runTimer=null;
+  const scheduleRun=()=>{if(!autoRun)return;clearTimeout(runTimer);runTimer=setTimeout(renderPreview,450)};
+
+  function editorHTML(){
+    return `<div class="subtabs">
+      <button data-sub="index.html" class="${subTab==="index.html"?"on":""}">index.html</button>
+      <button data-sub="assistente" class="${subTab==="assistente"?"on":""}">Assistente</button>
+      <button data-sub="console" class="${subTab==="console"?"on":""}">Console</button>
+      <span class="spacer"></span>
+      <button class="btn small" data-templates>Modelos</button>
+      <button class="btn small" data-format>Formatar</button>
+    </div>
+    <div class="editor-wrap">
+      <pre class="line-nums" data-lines></pre>
+      <div class="hl-wrap">
+        <pre class="hl-pre" data-hl aria-hidden="true"></pre>
+        <textarea class="code hl-ta" data-code spellcheck="false" aria-label="Código do app"></textarea>
+      </div>
+    </div>
+    <div class="console-box ${subTab==="console"?"":"hidden"}" data-console-wrap>
+      <div class="row"><strong>Console</strong><span class="spacer"></span>
+        <button class="btn small" data-clear-console>Limpar</button></div>
+      <div class="console-logs" data-console></div>
+      <div class="toolbar" style="border:none;padding-left:0">
+        <input type="text" data-repl placeholder="JavaScript no preview… (Enter executa)" style="flex:1"></div>
+    </div>`;
+  }
+  function bindEditor(){
+    const ta=$("[data-code]",left),hl=$("[data-hl]",left),nums=$("[data-lines]",left);
+    ta.value=code;
+    const sync=()=>{
+      hl.innerHTML=highlightCode(code,"html")+"\n";
+      nums.textContent=code.split("\n").map((_,i)=>i+1).join("\n");
+      hl.scrollTop=ta.scrollTop;hl.scrollLeft=ta.scrollLeft;nums.scrollTop=ta.scrollTop;
+    };
+    ta.oninput=()=>{code=ta.value;dirty=true;sync();persist();scheduleRun()};
+    ta.onscroll=sync;
+    ta.onkeydown=e=>{
+      if(e.key==="Tab"){e.preventDefault();
+        const s=ta.selectionStart;ta.setRangeText("  ",s,ta.selectionEnd,"end");
+        code=ta.value;dirty=true;sync();persist();scheduleRun()}
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();saveProject()}
+    };
+    sync();
+    $$("[data-sub]",left).forEach(b=>b.onclick=()=>{
+      subTab=b.dataset.sub;
+      if(subTab==="assistente"){openAssistant();subTab="index.html";showTab("editor");return}
+      showTab("editor");
+      if(subTab==="console"){const r=$("[data-repl]",left);if(r)r.focus()}
+    });
+    $("[data-templates]",left).onclick=openTemplates;
+    $("[data-format]",left).onclick=()=>{
+      code=code.replace(/>\s*</g,">\n<").split("\n").map(l=>l.trim()).filter(Boolean).join("\n");
+      dirty=true;showTab("editor");scheduleRun();toast("Código formatado (quebras simples).")};
+    const clearBtn=$("[data-clear-console]",left);
+    if(clearBtn)clearBtn.onclick=()=>{consoleLogs=[];logConsole("ok","Console limpo.")};
+    const repl=$("[data-repl]",left);
+    if(repl)repl.onkeydown=e=>{
+      if(e.key!=="Enter")return;
+      const expr=repl.value.trim();if(!expr)return;
+      repl.value="";logConsole("in","> "+expr);
+      const f=$("iframe.preview",pwrap);
+      if(f&&f.contentWindow)f.contentWindow.postMessage({nexaEval:expr},"*");
+      else logConsole("err","Preview não está aberto.");
+    };
+    logConsole("ok","Console pronto. console.log do preview aparece aqui.");
+  }
+  function infoHTML(){
+    const p=info.permissions;
+    const presets=[["#0e7c86","#db2777"],["#2563eb","#06b6d4"],["#16a34a","#84cc16"],
+      ["#f59e0b","#ef4444"],["#7c3aed","#db2777"],["#111827","#374151"],["#0ea5e9","#6366f1"],["#ec4899","#f97316"]];
+    return `<div class="info-form">
+      <div class="row" style="align-items:center;gap:14px">
+        <span data-iconprev>${iconHTML({icon:info.icon,iconGradient:info.iconGradient,iconImage:info.iconImage,iconCss:info.iconCss,iconBgMode:info.iconBgMode,iconAngle:info.iconAngle})}</span>
+        <span><strong data-infoname>${esc(info.name)}</strong><br>
+        <span class="muted small">ID: ${esc(slugify(info.name)||"meu-app")} · pasta Home/.apps/${esc(slugify(info.name)||"meu-app")}/</span></span>
+      </div>
+      <label class="field">Nome <input data-i="name" value="${esc(info.name)}"></label>
+      <label class="field">Descrição <textarea data-i="description" rows="2">${esc(info.description)}</textarea></label>
+      <div class="grid2">
+        <label class="field">Emoji do ícone <input data-i="icon" maxlength="4" value="${esc(info.icon)}"></label>
+        <label class="field">Versão <input data-i="version" value="${esc(info.version)}"></label>
+        <label class="field">Autor <input data-i="author" value="${esc(info.author)}" placeholder="Seu nome"></label>
+        <label class="field">ID na loja <input data-i="storeId" value="${esc(info.storeId)}" placeholder="meu-app"></label>
+        <label class="field">Largura da janela <input data-i="width" type="number" min="280" max="2400" value="${info.width}"></label>
+        <label class="field">Altura da janela <input data-i="height" type="number" min="220" max="1800" value="${info.height}"></label>
+        <label class="field">Ao fechar a janela
+          <select data-i="closeBehavior">
+            <option value="close" ${info.closeBehavior!=="minimize"?"selected":""}>Fechar o app</option>
+            <option value="minimize" ${info.closeBehavior==="minimize"?"selected":""}>Minimizar para o dock</option>
+          </select></label>
+        <label class="field">Extensões de arquivo associadas
+          <input data-i="fileExtensions" value="${esc((info.fileExtensions||[]).join(", "))}" placeholder="ex.: nota, lista"></label>
+      </div>
+      <p class="muted small">Arquivos com essas extensões abrem neste app pelo Files;
+      o conteúdo chega em <code>(await nexa.info()).openFile</code>.</p>
+      <h4>Fundo do ícone</h4>
+      <div class="row">
+        ${[["solid","Sólido"],["gradient","Gradiente"],["css","CSS personalizado"]].map(([v,l])=>
+          `<label class="chk"><input type="radio" name="bgmode" value="${v}" ${info.iconBgMode===v?"checked":""}> ${l}</label>`).join("")}
+      </div>
+      <div class="row" style="margin:8px 0">
+        ${presets.map(([a,b])=>`<button class="preset" data-preset="${a}|${b}" title="${a} → ${b}"
+          style="background:linear-gradient(135deg,${a},${b})"></button>`).join("")}
+      </div>
+      <div class="grid2">
+        <label class="field">Cor 1 <input type="color" data-c="0" value="${esc(info.iconGradient[0])}"></label>
+        <label class="field">Cor 2 <input type="color" data-c="1" value="${esc(info.iconGradient[1])}"></label>
+        <label class="field">Ângulo do gradiente <input data-i="iconAngle" type="number" min="0" max="360" value="${info.iconAngle}"></label>
+      </div>
+      <label class="field">CSS personalizado do fundo
+        <input data-i="iconCss" value="${esc(info.iconCss||"")}" placeholder="ex.: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b)"></label>
+      <div class="row">
+        <label class="btn small">Enviar imagem de ícone<input type="file" accept="image/*" data-iconfile hidden></label>
+        ${info.iconImage?'<button class="btn small danger" data-clearicon>Remover imagem</button>':""}
+        <span class="muted small">PNG/JPG/WebP até ~800 KB; substitui o emoji.</span>
+      </div>
+      <h4>Permissões</h4>
+      <label class="chk"><input type="checkbox" data-p="read" ${p.read!==false?"checked":""}> Ler a pasta privada do app (Home/.apps/…)</label>
+      <label class="chk"><input type="checkbox" data-p="write" ${p.write!==false?"checked":""}> Gravar na pasta privada do app</label>
+      <label class="chk"><input type="checkbox" data-p="assistant" ${p.assistant?"checked":""}> Acesso ao assistente local (<code>nexa.assistant.ask</code>)</label>
+      <label class="field">Origens de rede permitidas (uma por linha, HTTPS)
+        <textarea data-origins rows="3" placeholder="https://api.exemplo.com">${esc((p.networkOrigins||[]).join("\n"))}</textarea></label>
+      <p class="muted small"><code>nexa.net.fetch(url)</code> só busca origens declaradas aqui;
+      qualquer outra é negada, e CORS do servidor continua valendo.</p>
+      <h4>Diretórios</h4>
+      <p class="muted small">Legível/gravável: somente <code>Home/.apps/${esc(slugify(info.name)||"meu-app")}/</code>
+      (conforme as permissões acima). Nenhum outro diretório do sistema é acessível ao app.</p>
+    </div>`;
+  }
+  function bindInfo(){
+    const refreshIcon=()=>{
+      const prev=$("[data-iconprev]",left);
+      if(prev)prev.innerHTML=iconHTML({icon:info.icon,iconGradient:info.iconGradient,
+        iconImage:info.iconImage,iconCss:info.iconCss,iconBgMode:info.iconBgMode,iconAngle:info.iconAngle});
+      const n=$("[data-infoname]",left);if(n)n.textContent=info.name;
+      persist();
+    };
+    $$("[data-i]",left).forEach(inp=>{
+      inp.oninput=()=>{
+        const k=inp.dataset.i;
+        if(k==="fileExtensions")info.fileExtensions=inp.value.split(/[\s,;]+/).map(x=>x.replace(/^\./,"").toLowerCase()).filter(Boolean);
+        else if(["width","height","iconAngle"].includes(k))info[k]=+inp.value||info[k];
+        else info[k]=inp.value;
+        dirty=true;refreshIcon();
+      };
+    });
+    $$("[name=bgmode]",left).forEach(r=>r.onchange=()=>{info.iconBgMode=r.value;dirty=true;refreshIcon()});
+    $$("[data-preset]",left).forEach(b=>b.onclick=()=>{
+      info.iconGradient=b.dataset.preset.split("|");
+      if(info.iconBgMode==="solid")info.iconBgMode="gradient";
+      dirty=true;showTab("info")});
+    $$("[data-c]",left).forEach(inp=>inp.oninput=()=>{
+      info.iconGradient[+inp.dataset.c]=inp.value;dirty=true;refreshIcon()});
+    const file=$("[data-iconfile]",left);
+    if(file)file.onchange=()=>{
+      const f=file.files[0];if(!f)return;
+      if(f.size>800000){toast("Imagem passa de ~800 KB.");return}
+      const rd=new FileReader();
+      rd.onload=()=>{info.iconImage=String(rd.result);dirty=true;showTab("info");toast("Imagem de ícone aplicada.")};
+      rd.readAsDataURL(f);
+    };
+    const clear=$("[data-clearicon]",left);
+    if(clear)clear.onclick=()=>{info.iconImage="";dirty=true;showTab("info")};
+    $$("[data-p]",left).forEach(c=>c.onchange=()=>{
+      info.permissions[c.dataset.p]=c.checked;dirty=true;persist()});
+    const origins=$("[data-origins]",left);
+    if(origins)origins.oninput=()=>{
+      info.permissions.networkOrigins=origins.value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+      dirty=true;persist()};
+  }
+  function manifestHTML(){
+    const meta=draftMeta();const{html,...rest}=meta;
+    return `<div class="info-form">
+      <p class="muted small">Manifesto do pacote <code>.nexa.json</code> (o código vai no campo <code>html</code>).</p>
+      <pre class="manifest" data-manifest>${esc(JSON.stringify({...rest,html:code.slice(0,400)+(code.length>400?"…":"")},null,2))}</pre>
+      <div class="row">
+        <button class="btn small" data-copy>Copiar manifesto</button>
+        <button class="btn small" data-export>Exportar pacote .nexa.json</button>
+        <button class="btn small" data-exporthtml>Exportar HTML avulso</button>
+        <label class="btn small">Importar pacote<input type="file" accept=".json,application/json" data-import hidden></label>
+      </div>
+      <label class="field">Editar manifesto (JSON sem o html)
+        <textarea data-manifest-edit rows="10">${esc(JSON.stringify(rest,null,2))}</textarea></label>
+      <button class="btn small primary" data-apply-manifest>Aplicar manifesto</button>
+    </div>`;
+  }
+  function bindManifest(){
+    $("[data-copy]",left).onclick=async()=>{
+      const meta=draftMeta();
+      try{await navigator.clipboard.writeText(JSON.stringify(meta,null,2));toast("Manifesto copiado.")}
+      catch(e){toast("Não deu para copiar automaticamente.")}};
+    $("[data-export]",left).onclick=()=>{
+      download((slugify(info.name)||"meu-app")+".nexa.json",
+        JSON.stringify(draftMeta(),null,2),"application/json")};
+    $("[data-exporthtml]",left).onclick=()=>{
+      const meta=draftMeta();
+      download((slugify(info.name)||"meu-app")+".html",
+        injectNexaBridge(code,meta,true),"text/html")};
+    const imp=$("[data-import]",left);
+    imp.onchange=async()=>{
+      const f=imp.files[0];if(!f)return;
+      try{applyPackage(JSON.parse(await f.text()));toast("Pacote importado.")}
+      catch(e){toast("Importação falhou: "+e.message)}};
+    $("[data-apply-manifest]",left).onclick=()=>{
+      try{
+        const parsed=JSON.parse($("[data-manifest-edit]",left).value);
+        applyPackage({...parsed,html:code});
+        toast("Manifesto aplicado.");
+      }catch(e){toast("Manifesto inválido: "+e.message)}};
+  }
+  function applyPackage(pkg){
+    const v=validateManifest(pkg);
+    if(!v.ok)throw new Error(v.errors.join(" "));
+    const n=v.normalized;
+    info={...structuredClone(defaults),...n};delete info.html;delete info.nexa;
+    code=n.html;dirty=true;
+    showTab("editor");renderPreview();
   }
   function showTab(tab){
     currentTab=tab;
-    $$("[data-tabs] button",win.body).forEach(b=>b.classList.toggle("sel",b.dataset.tab===tab));
-    if(tab==="editor"){
-      left.innerHTML=`<div class="toolbar">
-          <input type="search" data-find placeholder="Buscar…" style="width:130px">
-          <input type="text" data-replace placeholder="Substituir por…" style="width:130px">
-          <button class="btn small" data-e="findnext">Buscar</button>
-          <button class="btn small" data-e="replaceall">Substituir tudo</button>
-          <input type="number" data-goline placeholder="Linha" style="width:70px">
-          <button class="btn small" data-e="goline">Ir</button>
-          <button class="btn small" data-e="format">Formatar</button>
-          <span class="muted small" data-count></span></div>
-        <div class="editor-wrap"><div class="line-nums"></div>
-          <div class="hl-wrap"><pre class="hl-pre" aria-hidden="true"></pre>
-          <textarea class="code hl-ta" spellcheck="false"></textarea></div></div>
-        <p class="muted small" style="margin:6px 10px">API no preview e no app instalado:
-          <code>await nexa.fs.writeFile("nota.txt","oi")</code>, <code>nexa.storage.get/set</code>,
-          <code>nexa.notify(título,texto)</code>, <code>nexa.info()</code> — só na pasta privada do app.</p>`;
-      const ta=$("textarea",left),nums=$(".line-nums",left),pre=$(".hl-pre",left);
-      ta.value=code;
-      const upd=()=>{
-        nums.innerHTML=Array.from({length:ta.value.split("\n").length},(_,i)=>i+1).join("<br>");
-        nums.scrollTop=ta.scrollTop;
-        pre.innerHTML=highlightCode(ta.value,"html")+"\n";
-        pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft;
-        $("[data-count]",left).textContent=`${ta.value.split("\n").length} linhas · ${ta.value.length} caracteres`;
-      };
-      ta.oninput=()=>{code=ta.value;upd();persistDraft();if(autoRun)runPreview()};
-      ta.onscroll=()=>{nums.scrollTop=ta.scrollTop;pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft};
-      ta.onkeydown=e=>{
-        if(e.key==="Tab"){e.preventDefault();ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");ta.oninput()}
-        if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="f"){e.preventDefault();$("[data-find]",left).focus()}
-        if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();persistDraft();toast("Rascunho do projeto salvo.")}
-      };
-      let lastFind=-1;
-      left.addEventListener("click",e=>{
-        const a=e.target.closest("[data-e]")?.dataset.e;if(!a)return;
-        if(a==="findnext"){
-          const q=$("[data-find]",left).value;if(!q)return;
-          const idx=ta.value.toLowerCase().indexOf(q.toLowerCase(),lastFind+1);
-          const found=idx>=0?idx:ta.value.toLowerCase().indexOf(q.toLowerCase());
-          if(found<0)return toast("Não encontrado: "+q);
-          lastFind=found;ta.focus();ta.setSelectionRange(found,found+q.length);
-          ta.scrollTop=Math.max(0,(ta.value.slice(0,found).split("\n").length-4)*20);ta.onscroll();
+    $$("[data-tab]",win.body).forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+    if(tab==="editor"){left.innerHTML=editorHTML();bindEditor()}
+    else if(tab==="info"){left.innerHTML=infoHTML();bindInfo()}
+    else{left.innerHTML=manifestHTML();bindManifest()}
+    persist();
+  }
+  function openTemplates(){
+    const cats=["Todas",...new Set(BUILDER_TEMPLATES_V5.map(t=>t.cat))];
+    modal("Começar de um modelo",`
+      <input type="search" data-tq placeholder="Buscar modelo…" style="width:100%;padding:10px;border-radius:9px">
+      <div class="row" style="margin:10px 0">${cats.map((c,i)=>
+        `<button class="btn small ${i===0?"primary":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+      <div class="template-grid" data-tgrid></div>`,
+      null,{okLabel:"Fechar",hideCancel:true,wide:true});
+    const ov=$(".modal-overlay:last-child");
+    let cat="Todas";
+    const draw=()=>{
+      const q=normText($("[data-tq]",ov).value);
+      const list=BUILDER_TEMPLATES_V5.filter(t=>(cat==="Todas"||t.cat===cat)&&
+        (!q||normText(t.name+" "+t.desc+" "+t.cat).includes(q)));
+      $("[data-tgrid]",ov).innerHTML=list.length?list.map(t=>
+        `<button class="template-card" data-t="${esc(t.name)}"><strong>${esc(t.name)}</strong>
+         <span>${esc(t.desc)}</span><small>${esc(t.cat)}</small></button>`).join("")
+        :'<p class="muted">Nenhum modelo encontrado.</p>';
+      $$("[data-t]",ov).forEach(b=>b.onclick=()=>{
+        const t=BUILDER_TEMPLATES_V5.find(x=>x.name===b.dataset.t);
+        code=t.html;info.name=t.name;dirty=true;
+        ov.remove();showTab("editor");renderPreview();
+        toast("Modelo “"+t.name+"” carregado.")});
+    };
+    $("[data-tq]",ov).oninput=draw;
+    $$("[data-cat]",ov).forEach(b=>b.onclick=()=>{
+      cat=b.dataset.cat;
+      $$("[data-cat]",ov).forEach(x=>x.classList.toggle("primary",x===b));draw()});
+    draw();
+  }
+  function openAssistant(){
+    const suggestions=["Crie um pomodoro","Crie notas que salvam","Crie um quiz",
+      "Crie um controle de despesas","Modo escuro","Cor de fundo azul","Título Meu App Novo"];
+    let refImage="";
+    modal("Assistente local",`
+      <p class="muted small">Assistente por regras, sem IA em nuvem. Toque numa sugestão ou escreva o pedido.</p>
+      <div class="row" style="flex-wrap:wrap">${suggestions.map(s=>
+        `<button class="btn small" data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+      <label class="field" style="margin-top:10px">Pedido
+        <input type="text" data-ask placeholder="Ex.: crie um contador persistente"></label>
+      <div class="row">
+        <label class="btn small">Anexar imagem de referência
+          <input type="file" accept="image/*" data-ref hidden></label>
+        <span data-refbox></span>
+      </div>
+      <div class="row hidden" data-refactions>
+        <button class="btn small" data-ref-icon>Usar como ícone</button>
+        <button class="btn small" data-ref-bg>Usar como fundo do app</button>
+      </div>
+      <p data-answer class="muted"></p>`,
+      ov=>{
+        const prompt=$("[data-ask]",ov).value;
+        const r=assistantGenerate(prompt,code);
+        $("[data-answer]",ov).textContent=r.message;
+        if(r.ok){
+          code=r.html;if(r.name)info.name=r.name;dirty=true;
+          showTab("editor");renderPreview();
         }
-        if(a==="replaceall"){
-          const q=$("[data-find]",left).value,r=$("[data-replace]",left).value;
-          if(!q)return;const parts=ta.value.split(q);
-          if(parts.length<2)return toast("Nada para substituir.");
-          ta.value=parts.join(r);ta.oninput();toast((parts.length-1)+" substituição(ões).");
-        }
-        if(a==="goline"){
-          const n=Math.max(1,+$("[data-goline]",left).value||1);
-          const pos=ta.value.split("\n").slice(0,n-1).join("\n").length+(n>1?1:0);
-          ta.focus();ta.setSelectionRange(pos,pos);ta.scrollTop=Math.max(0,(n-4)*20);ta.onscroll();
-        }
-        if(a==="format"){ta.value=formatCodeSimple(ta.value,"html");ta.oninput();toast("Código formatado (indentação simples).")}
-      });
-      upd();
-    }else if(tab==="arquivos"){
-      const root=privateAppFolder(draftId,true);
-      const renderFiles=()=>{
-        const entries=[];
-        (function walk(node,path){(node.children||[]).forEach(c=>{
-          entries.push({node:c,path:[...path,c.name]});
-          if(c.type==="folder")walk(c,[...path,c.name])})})(root,[]);
-        left.innerHTML=`<div class="toolbar"><strong>Home/.apps/${esc(draftId)}/</strong><span class="spacer"></span>
-            <button class="btn small" data-f="new">Novo arquivo</button>
-            <button class="btn small" data-f="refresh">Atualizar</button></div>
-          <div class="main-pane">
-            <p class="muted small">Pasta privada deste app. O preview e o app instalado só enxergam aqui dentro
-              (permissões em Info). No Files ela aparece ao mostrar itens ocultos.</p>
-            ${entries.length?`<table class="file-list"><tr><th>Arquivo</th><th>Tamanho</th><th></th></tr>
-              ${entries.map((en,i)=>`<tr><td>${en.node.type==="folder"?"▣":"▢"} ${esc(en.path.join("/"))}</td>
-                <td>${en.node.type==="file"?(en.node.content||"").length+" caracteres":"pasta"}</td>
-                <td>${en.node.type==="file"?`<button class="btn small" data-edit="${i}">Editar</button>`:""}
-                <button class="btn small danger" data-del="${i}">Excluir</button></td></tr>`).join("")}</table>`
-              :'<p class="muted">Nenhum arquivo ainda. Use um modelo como “Notas que salvam” e escreva no preview.</p>'}
-            <div data-fileedit></div>
-          </div>`;
-        $("[data-f=refresh]",left).onclick=renderFiles;
-        $("[data-f=new]",left).onclick=()=>modal("Novo arquivo do app",
-          '<label>Nome (pode ter pasta, ex.: dados/nota.txt)</label><input type="text" value="nota.txt">',ov=>{
-            const name=$("input",ov).value.trim();if(!name)return false;
-            try{appFsHost(draftMeta(),"fs.writeFile",[name,""]);renderFiles()}
-            catch(err){toast(err.message);return false}
-          },"Criar");
-        $$("[data-edit]",left).forEach(b=>b.onclick=()=>{
-          const en=entries[+b.dataset.edit];const box=$("[data-fileedit]",left);
-          box.innerHTML=`<h4>${esc(en.path.join("/"))}</h4>
-            <textarea class="code" rows="10" style="width:100%">${esc(en.node.content||"")}</textarea>
-            <div class="row" style="margin-top:8px"><button class="btn primary small" data-savefile>Salvar arquivo</button></div>`;
-          $("[data-savefile]",box).onclick=()=>{
-            try{appFsHost(draftMeta(),"fs.writeFile",[en.path.join("/"),$("textarea",box).value]);
-              toast("Arquivo salvo.");renderFiles();if(autoRun)runPreview()}
-            catch(err){toast(err.message)}};
-        });
-        $$("[data-del]",left).forEach(b=>b.onclick=()=>{
-          const en=entries[+b.dataset.del];
-          confirmBox("Excluir "+en.path.join("/")+"?","Isso apaga o arquivo da pasta privada do app.",
-            [{label:"Cancelar"},{label:"Excluir",cls:"danger",fn:()=>{
-              try{appFsHost(draftMeta(),"fs.delete",[en.path.join("/")]);renderFiles()}
-              catch(err){toast(err.message)}}}]);});
+        return r.ok;
+      },{okLabel:"Gerar / aplicar",wide:true});
+    const ov=$(".modal-overlay:last-child");
+    $$("[data-sug]",ov).forEach(b=>b.onclick=()=>{
+      $("[data-ask]",ov).value=b.dataset.sug;
+      $("[data-ask]",ov).focus()});
+    const ref=$("[data-ref]",ov);
+    ref.onchange=()=>{
+      const f=ref.files[0];if(!f)return;
+      if(f.size>1200000){toast("Imagem de referência passa de ~1,2 MB.");return}
+      const rd=new FileReader();
+      rd.onload=()=>{
+        refImage=String(rd.result);
+        $("[data-refbox]",ov).innerHTML=`<img src="${refImage}" alt="Referência" class="ref-thumb">`;
+        $("[data-refactions]",ov).classList.remove("hidden");
       };
-      renderFiles();
-    }else if(tab==="info"){
-      left.innerHTML=`<div class="main-pane">
-        <p>${iconHTML({icon:info.icon,grad:`linear-gradient(135deg,${info.from},${info.to})`})}</p>
-        ${[["name","Nome","text"],["desc","Descrição","text"],["icon","Ícone (emoji ou símbolo)","text"],
-           ["width","Largura da janela","number"],["height","Altura da janela","number"],["version","Versão","text"]]
-          .map(([k,l,t])=>`<label style="display:block;margin:10px 0 4px;font-weight:600">${l}</label>
-            <input type="${t}" data-info="${k}" value="${esc(info[k])}" style="width:100%;padding:8px;border-radius:8px">`).join("")}
-        <label style="display:block;margin:12px 0 4px;font-weight:600">Gradiente do ícone</label>
-        <input type="color" data-info="from" value="${info.from}"> <input type="color" data-info="to" value="${info.to}">
-        <h4>Permissões da pasta privada</h4>
-        <label class="row"><input type="checkbox" data-perm="read" ${info.permissions.read!==false?"checked":""}>
-          Ler arquivos e armazenamento próprio</label>
-        <label class="row"><input type="checkbox" data-perm="write" ${info.permissions.write!==false?"checked":""}>
-          Gravar e excluir na pasta própria</label>
-        <p class="muted small">Pasta: <code>Home/.apps/${esc(draftId)}/</code> no preview.
-          Sem permissão, <code>window.nexa</code> rejeita a chamada com erro claro no console.
-          Nenhum app acessa o sistema de arquivos inteiro.</p></div>`;
-      $$("[data-info]",left).forEach(i=>i.oninput=()=>{info[i.dataset.info]=i.value;persistDraft()});
-      $$("[data-perm]",left).forEach(i=>i.onchange=()=>{
-        info.permissions[i.dataset.perm]=i.checked;persistDraft();runPreview();
-        toast("Permissão de "+(i.dataset.perm==="read"?"leitura":"escrita")+(i.checked?" ligada.":" desligada."))});
-    }else{
-      left.innerHTML=`<div class="toolbar">
-          <button class="btn small" data-m="copy">Copiar manifesto</button>
-          <button class="btn small" data-m="export">Baixar pacote .nexa.json</button>
-          <label class="btn small">Importar pacote<input type="file" accept=".json,.nexa.json" hidden data-mfile></label>
-          <button class="btn small" data-m="validate">Validar</button></div>
-        <div data-mmsg style="padding:6px 10px"></div>
-        <textarea class="code" spellcheck="false" data-manifest style="flex:1"></textarea>`;
-      const ta=$("[data-manifest]",left),msg=$("[data-mmsg]",left);
-      ta.value=JSON.stringify(manifest(),null,2);
-      const showValidation=()=>{
-        let parsed;try{parsed=JSON.parse(ta.value)}catch(e){
-          msg.innerHTML=`<span style="color:#c0392b">JSON inválido: ${esc(e.message)}</span>`;return null}
-        const v=validateManifest(parsed);
-        msg.innerHTML=v.ok
-          ?`<span style="color:#15803d">Manifesto válido.</span>${v.warnings.map(w=>`<div class="muted small">Aviso: ${esc(w)}</div>`).join("")}`
-          :v.errors.map(e=>`<div style="color:#c0392b">${esc(e)}</div>`).join("");
-        return parsed;
-      };
-      ta.onchange=()=>{const parsed=showValidation();if(parsed)applyManifest(parsed)};
-      $("[data-m=validate]",left).onclick=showValidation;
-      $("[data-m=copy]",left).onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(ta.value);toast("Manifesto copiado.")};
-      $("[data-m=export]",left).onclick=()=>download(appSlug(info.name)+".nexa.json",ta.value,"application/json");
-      $("[data-mfile]",left).onchange=e=>{const f=e.target.files[0];
-        if(f)f.text().then(t=>{ta.value=t;const parsed=showValidation();if(parsed&&applyManifest(parsed))showTab("editor")})};
-      showValidation();
+      rd.readAsDataURL(f);
+    };
+    $("[data-ref-icon]",ov).onclick=()=>{
+      if(!refImage)return;
+      info.iconImage=refImage;dirty=true;persist();
+      toast("Imagem de referência virou o ícone do app.")};
+    $("[data-ref-bg]",ov).onclick=()=>{
+      if(!refImage)return;
+      const style=`<style id="nexa-ref-bg">body{background-image:url(${refImage});background-size:cover;background-position:center}</style>`;
+      code=code.includes('id="nexa-ref-bg"')
+        ?code.replace(/<style id="nexa-ref-bg">[\s\S]*?<\/style>/,style)
+        :code.includes("</head>")?code.replace("</head>",style+"</head>"):style+code;
+      dirty=true;showTab("editor");renderPreview();
+      toast("Imagem de referência virou o fundo do app.")};
+  }
+  function install(runAfter){
+    const meta=draftMeta();
+    const v=validateManifest(meta);
+    if(!v.ok){toast("Não deu para instalar: "+v.errors.join(" "));showTab("info");return}
+    const p=meta.permissions;
+    const perms=[
+      p.read?"Ler a pasta privada Home/.apps/"+meta.id+"/":null,
+      p.write?"Gravar na pasta privada Home/.apps/"+meta.id+"/":null,
+      ...(p.networkOrigins||[]).map(o=>"Acessar a rede: "+o),
+      p.assistant?"Usar o assistente local":null,
+      ...(meta.fileExtensions||[]).map(x=>"Abrir arquivos ."+x+" pelo Files"),
+      meta.closeBehavior==="minimize"?"Minimizar (em vez de fechar) ao clicar no X":null,
+    ].filter(Boolean);
+    modal("Instalar “"+meta.name+"”?",`
+      <div class="row" style="align-items:center;gap:12px">${iconHTML(meta)}
+        <span><strong>${esc(meta.name)}</strong> <span class="muted">v${esc(meta.version)}</span><br>
+        <span class="muted small">${esc(meta.description||"Sem descrição.")}</span></span></div>
+      <h4>Permissões pedidas</h4>
+      ${perms.length?`<ul>${perms.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`
+        :'<p class="muted">Nenhuma permissão especial.</p>'}
+      <p class="muted small">O app roda isolado (iframe sandbox) e só fala com o sistema pela ponte <code>window.nexa</code>.</p>`,
+      ()=>{
+        const n=v.normalized;
+        const app={id:meta.id,...n,custom:true,installedAt:Date.now()};
+        const idx=installed.findIndex(a=>a.id===app.id);
+        if(idx>=0)installed[idx]=app;else installed.push(app);
+        save("installed",installed);
+        privateAppFolder(app.id,true);
+        dirty=false;persist();renderWidgets();renderQuick();renderDock();
+        toast("“"+app.name+"” instalado no sistema.");
+        logConsole("ok","Instalado: "+app.name+" ("+app.id+")");
+        if(runAfter)openApp(app.id);
+      },{okLabel:runAfter?"Instalar e executar":"Instalar"});
+  }
+  function saveProject(){
+    const folders=allFolders();
+    const suggested=(slugify(info.name)||"meu-app")+".nexa.json";
+    modal("Salvar projeto nos Files",`
+      <label class="field">Nome do arquivo <input data-sname value="${esc(suggested)}"></label>
+      <label class="field">Pasta <select data-sfolder>
+        ${folders.map(f=>`<option value="${esc(f.join("/"))}" ${f.join("/")=="Documents"?"selected":""}>${esc(f.join("/"))}</option>`).join("")}
+      </select></label>
+      <p class="muted small">O projeto (.nexa.json) reabre no App Builder pelo Files.</p>`,
+      ov=>{
+        let name=$("[data-sname]",ov).value.trim()||suggested;
+        if(!name.toLowerCase().endsWith(".nexa.json"))name+=".nexa.json";
+        const folder=$("[data-sfolder]",ov).value.split("/");
+        writeFileAt([...folder,name],JSON.stringify(draftMeta(),null,2));
+        savedPath=[...folder,name].join("/");dirty=false;persist();
+        toast("Projeto salvo em "+savedPath);
+      },{okLabel:"Salvar"});
+  }
+  function menu(kind,ev){
+    const items={
+      view:[
+        {label:(layoutMode==="split"?"✓ ":"")+"Divisão lado a lado",fn:()=>setLayout("split")},
+        {label:(layoutMode==="tabs"?"✓ ":"")+"Divisão por abas",fn:()=>setLayout("tabs")},
+        {label:(autoRun?"✓ ":"")+"Execução automática",fn:()=>{autoRun=!autoRun;persist();if(autoRun)renderPreview()}},
+        {label:"Mobile",fn:()=>setDevice("mobile")},
+        {label:"Tablet",fn:()=>setDevice("tablet")},
+        {label:"Desktop",fn:()=>setDevice("desktop")},
+      ],
+      run:[
+        {label:"Executar no sistema",fn:()=>install(true)},
+        {label:"Só instalar",fn:()=>install(false)},
+        {label:"Recarregar preview",fn:renderPreview},
+        {label:"Abrir console",fn:()=>{subTab="console";showTab("editor")}},
+      ],
+      app:[
+        {label:"Começar de um modelo…",fn:openTemplates},
+        {label:"Salvar projeto nos Files…",fn:saveProject},
+        {label:"Baixar manifesto (.nexa.json)",fn:()=>{showTab("manifest");$("[data-export]",left).click()}},
+        {label:"Assistente local…",fn:openAssistant},
+        {label:"Redefinir projeto",fn:()=>{
+          confirmModal("Redefinir o projeto? Código e informações voltam ao padrão.",()=>{
+            info=structuredClone(defaults);
+            code="<!DOCTYPE html>\n<html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><title>Meu App</title></head>\n<body><h1>Meu App</h1></body></html>";
+            savedPath=null;dirty=true;showTab("editor");renderPreview();
+          })}},
+      ],
+    }[kind];
+    contextMenu(ev.clientX,ev.clientY,items);
+  }
+  function setLayout(mode){
+    layoutMode=mode;
+    $("[data-main]",win.body).classList.toggle("tabs-mode",mode==="tabs");
+    persist();
+  }
+  function setDevice(d){
+    device=d;
+    $$("[data-dev]",win.body).forEach(b=>b.classList.toggle("on",b.dataset.dev===d));
+    renderPreview();
+  }
+  $$("[data-tab]",win.body).forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+  $$("[data-ptab]",win.body).forEach(b=>b.onclick=()=>{
+    previewTab=b.dataset.ptab;
+    $$("[data-ptab]",win.body).forEach(x=>x.classList.toggle("on",x===b));
+    renderPreview();
+  });
+  $$("[data-dev]",win.body).forEach(b=>b.onclick=()=>setDevice(b.dataset.dev));
+  $("[data-reload]",win.body).onclick=renderPreview;
+  $("[data-save]",win.body).onclick=saveProject;
+  $("[data-run]",win.body).onclick=()=>install(true);
+  $("[data-runmenu]",win.body).onclick=e=>contextMenu(e.clientX,e.clientY,[
+    {label:"Executar no sistema",fn:()=>install(true)},
+    {label:"Só instalar",fn:()=>install(false)},
+    {label:"Só recarregar o preview",fn:renderPreview},
+  ]);
+  $$("[data-menu]",win.body).forEach(b=>b.onclick=e=>menu(b.dataset.menu,e));
+  win.onCleanup=()=>{if(cleanupPreview)cleanupPreview()};
+
+  // Abrir projeto .nexa.json vindo do Files
+  if(Array.isArray(arg)){
+    const n=nodeAt(arg);
+    if(n&&n.type==="file"){
+      try{
+        applyPackage(JSON.parse(n.content||"{}"));
+        savedPath=arg.join("/");dirty=false;
+        toast("Projeto aberto: "+savedPath);
+      }catch(e){toast("Não deu para abrir o projeto: "+e.message)}
     }
   }
-  $$("[data-tabs] button",win.body).forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-  win.body.addEventListener("click",e=>{
-    const vp=e.target.closest("[data-vp]")?.dataset.vp;if(vp){viewport=vp;runPreview();return}
-    const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
-    if(a==="run"||a==="reload")runPreview();
-    if(a==="clearconsole")consoleEl.textContent="";
-    if(a==="newproject")confirmBox("Novo projeto?",
-      "Começar um projeto novo no App Builder? O rascunho atual será substituído (apps já instalados não são apagados).",
-      [{label:"Cancelar"},{label:"Novo projeto",fn:()=>{
-        info={name:"Meu App",desc:"Um app criado no Nexa OS",icon:"◆",from:"#0e7c86",to:"#db2777",
-          width:760,height:540,version:"1.0.0",permissions:{read:true,write:true}};
-        code=BUILDER_TEMPLATES_V5[0].html;draftId="draft-"+uid();persistDraft();showTab("editor");runPreview()}}]);
-    if(a==="assistant"){
-      const ov=modal("Assistente local de criação",
-        `<p class="muted small">Assistente <strong>local, por regras e modelos</strong> — sem IA em nuvem e sem conta.
-          Peça um app (“crie um pomodoro”, “notas que salvam”, “quiz”) ou uma edição
-          (“modo escuro”, “título Minha Página”, “cor azul”).</p>
-         <label>Pedido</label><input type="text" data-ask placeholder="Ex.: crie um contador persistente">
-         <div data-answer style="margin-top:10px"></div>`,null);
-      const ask=$("[data-ask]",ov),answer=$("[data-answer]",ov);
-      const go=()=>{
-        const r=assistantGenerate(ask.value,code);
-        answer.innerHTML=`<p>${esc(r.message)}</p>`+(r.ok?'<button class="btn primary small" data-apply>Aplicar</button>':"");
-        const apply=$("[data-apply]",answer);
-        if(apply)apply.onclick=()=>{
-          code=r.html;if(r.name)info.name=r.name;
-          persistDraft();ov.remove();showTab("editor");runPreview();
-          logEvent("app","Assistente local do App Builder: "+r.message);toast(r.message)};
-      };
-      ask.addEventListener("keydown",ev=>{if(ev.key==="Enter")go()});
-      const btn=el("button","btn primary","Gerar");btn.style.marginTop="10px";btn.onclick=go;
-      $(".modal-body",ov).append(btn);ask.focus();
-    }
-    if(a==="templates"){
-      modal("Modelos originais",BUILDER_TEMPLATES_V5.map((t,i)=>
-        `<button class="side-item" data-t="${i}"><strong>${esc(t.name)}</strong>&nbsp;<span class="muted">${esc(t.desc)}</span></button>`).join(""),null);
-      $$("[data-t]").forEach(b=>b.onclick=()=>{code=BUILDER_TEMPLATES_V5[+b.dataset.t].html;
-        info.name=BUILDER_TEMPLATES_V5[+b.dataset.t].name;persistDraft();
-        $("#modal-root").innerHTML="";showTab("editor");runPreview()});
-    }
-    if(a==="exportpkg"){
-      const v=validateManifest(manifest());
-      if(!v.ok)return toast("Manifesto inválido: "+v.errors[0]);
-      download(appSlug(info.name)+".nexa.json",JSON.stringify(manifest(),null,2),"application/json");
-      logEvent("app","Exportou pacote do App Builder: "+info.name);
-    }
-    if(a==="exporthtml"){
-      const meta={id:appSlug(info.name),name:info.name,version:info.version,permissions:info.permissions};
-      download(appSlug(info.name)+".html",injectNexaBridge(code,meta,false),"text/html");
-      toast("Página HTML única baixada (a ponte nexa usa o armazenamento do navegador fora do Nexa OS).");
-    }
-    if(a==="install"){
-      const v=validateManifest(manifest());
-      if(!v.ok)return toast("Não dá para instalar: "+v.errors[0]);
-      const perms=info.permissions;
-      confirmBox("Instalar “"+(info.name||"Meu App")+"”?",
-        "Permissões pedidas: "+
-        (perms.read!==false?"ler a pasta privada própria":"sem leitura")+", "+
-        (perms.write!==false?"gravar/excluir na pasta privada própria":"sem escrita")+
-        ". Pasta: Home/.apps/<id-do-app>/. O app roda isolado em iframe e não acessa o restante dos arquivos.",
-        [{label:"Cancelar"},{label:"Permitir e instalar",cls:"primary",fn:()=>{
-          const appId="custom-"+uid();
-          // copia a pasta privada do rascunho para a do app instalado
-          const from=privateAppFolder(draftId,true),to=privateAppFolder(appId,true);
-          to.children=structuredClone(from.children);
-          const storage=load("appstorage_"+draftId,null);
-          if(storage)save("appstorage_"+appId,storage);
-          saveFS();
-          const app={id:appId,name:info.name||"Meu App",icon:info.icon||"◆",
-            grad:`linear-gradient(135deg,${info.from},${info.to})`,custom:true,desc:info.desc,
-            html:code,width:+info.width||760,height:+info.height||540,version:info.version||"1.0.0",
-            permissions:{read:perms.read!==false,write:perms.write!==false}};
-          installed.push(app);save("installed",installed);renderDock();renderQuick();
-          logEvent("app","Instalou "+app.name+" (App Builder, pasta Home/.apps/"+appId+")");
-          toast(`“${app.name}” instalado no lançador e no dock.`);openApp(app.id);
-        }}]);
-    }
-  });
-  $("[data-auto]",win.body).onchange=e=>{autoRun=e.target.checked;runPreview()};
-  $("[data-repl]",win.body).addEventListener("keydown",e=>{
-    if(e.key==="Enter"&&frame){log("> "+e.target.value);
-      frame.contentWindow.postMessage({nexaEval:e.target.value},"*");e.target.value=""}});
-  if(savedDraft&&savedDraft.code)toast("Rascunho do App Builder recuperado.");
-  showTab("editor");runPreview();
+  showTab("editor");
+  renderPreview();
+  persist();
 }
 
-
-/* ---------- Versões locais estilo Git (fase 5, sem servidor) ---------- */
 let vcsStore=load("vcs",{repos:{}});
 const saveVcs=()=>{
   const size=JSON.stringify(vcsStore).length;
@@ -4935,6 +5700,184 @@ function gitLocal(cwd,args,print){
   print("git: comando não suportado neste motor local: "+sub+"\n"+usage);
 }
 
+/* ---------- NodeJS simulado no navegador (sobre o FS virtual) ---------- */
+function nodeResolvePath(cwd,p){
+  p=String(p||"");
+  let parts=p.startsWith("/")?[]:[...cwd];
+  p.split("/").filter(Boolean).forEach(s=>{
+    if(s==="..")parts.pop();else if(s!==".")parts.push(s);
+  });
+  return parts;
+}
+function runNodeSimulated(code,opts={}){
+  const cwd=opts.cwd||["Home"];
+  const filename=opts.filename||"script.js";
+  const argv=opts.argv||[];
+  const out=[];
+  const print=(kind,args)=>{
+    out.push(args.map(a=>{
+      if(typeof a==="string")return a;
+      try{const j=JSON.stringify(a);return j===undefined?String(a):j}catch(e){return String(a)}
+    }).join(" "));
+    if(opts.onLine)opts.onLine(kind,out[out.length-1]);
+  };
+  const timers=new Set();
+  const fakeSetTimeout=(fn,ms,...rest)=>{
+    const id=setTimeout(()=>{timers.delete(id);
+      try{fn(...rest)}catch(e){print("error",["Erro (setTimeout): "+e.message])}},
+      Math.min(+ms||0,10000));
+    timers.add(id);return id;
+  };
+  const fakeSetInterval=(fn,ms,...rest)=>{
+    let n=0;
+    const id=setInterval(()=>{if(++n>100){clearInterval(id);timers.delete(id);return}
+      try{fn(...rest)}catch(e){print("error",["Erro (setInterval): "+e.message]);clearInterval(id)}},
+      Math.max(10,Math.min(+ms||0,10000)));
+    timers.add(id);return id;
+  };
+  const pathMod={
+    join:(...parts)=>"/"+parts.join("/").split("/").filter(s=>s&&s!==".").reduce((acc,s)=>{
+      if(s==="..")acc.pop();else acc.push(s);return acc},[]).join("/"),
+    resolve:(...parts)=>"/"+nodeResolvePath(cwd,parts.join("/")).join("/"),
+    basename:p=>String(p).split("/").filter(Boolean).pop()||"",
+    dirname:p=>{const a=String(p).split("/").filter(Boolean);a.pop();return "/"+a.join("/")},
+    extname:p=>{const b=pathMod.basename(p);const i=b.lastIndexOf(".");return i>0?b.slice(i):""},
+    parse:p=>({dir:pathMod.dirname(p),base:pathMod.basename(p),
+      ext:pathMod.extname(p),name:pathMod.basename(p).replace(/\.[^.]*$/,"")}),
+    sep:"/",
+  };
+  const fsMod={
+    readFileSync:(p,enc)=>{
+      const parts=nodeResolvePath(cwd,p);const n=nodeAt(parts);
+      if(!n||n.type!=="file")throw new Error("ENOENT: arquivo não encontrado: "+p);
+      return n.content||"";
+    },
+    writeFileSync:(p,data)=>{
+      const parts=nodeResolvePath(cwd,p);
+      writeFileAt(parts,String(data));
+    },
+    appendFileSync:(p,data)=>{
+      const parts=nodeResolvePath(cwd,p);const n=nodeAt(parts);
+      writeFileAt(parts,(n&&n.type==="file"?n.content||"":"")+String(data));
+    },
+    existsSync:p=>!!nodeAt(nodeResolvePath(cwd,p)),
+    readdirSync:p=>{
+      const n=nodeAt(nodeResolvePath(cwd,p||"."));
+      if(!n||n.type!=="folder")throw new Error("ENOENT: pasta não encontrada: "+p);
+      return n.children.map(c=>c.name);
+    },
+    mkdirSync:(p,o)=>{
+      const parts=nodeResolvePath(cwd,p);
+      let dir=FS;
+      for(const seg of parts){
+        let child=(dir.children||[]).find(c=>c.name===seg);
+        if(!child){child=folder(seg);dir.children.push(child)}
+        dir=child;
+      }
+      saveFS();
+    },
+    statSync:p=>{
+      const n=nodeAt(nodeResolvePath(cwd,p));
+      if(!n)throw new Error("ENOENT: não encontrado: "+p);
+      return{isFile:()=>n.type==="file",isDirectory:()=>n.type==="folder",
+        size:(n.content||"").length,mtime:new Date(n.modified||Date.now())};
+    },
+    unlinkSync:p=>{
+      const parts=nodeResolvePath(cwd,p);
+      const parent=nodeAt(parts.slice(0,-1));
+      if(!parent)throw new Error("ENOENT: "+p);
+      parent.children=parent.children.filter(c=>c.name!==parts[parts.length-1]);
+      saveFS();
+    },
+  };
+  const osMod={
+    platform:()=>"nexa-os (navegador)",arch:()=>"web",
+    hostname:()=>"nexa-os",homedir:()=>"/Home",
+    userInfo:()=>({username:"convidado",homedir:"/Home"}),
+    cpus:()=>[{},{}],totalmem:()=>0,freemem:()=>0,
+    tmpdir:()=>"/Downloads",EOL:"\n",
+  };
+  class EventEmitter{
+    constructor(){this._ev={}}
+    on(ev,fn){(this._ev[ev]=this._ev[ev]||[]).push(fn);return this}
+    once(ev,fn){const w=(...a)=>{this.off(ev,w);fn(...a)};return this.on(ev,w)}
+    off(ev,fn){this._ev[ev]=(this._ev[ev]||[]).filter(f=>f!==fn);return this}
+    emit(ev,...args){(this._ev[ev]||[]).slice().forEach(fn=>fn(...args));
+      return!!(this._ev[ev]||[]).length}
+  }
+  const moduleCache=new Map();
+  function makeRequire(fromDir){
+    return function requireSim(name){
+      const mod=String(name).replace(/^node:/,"");
+      if(mod==="fs")return fsMod;
+      if(mod==="path")return pathMod;
+      if(mod==="os")return osMod;
+      if(mod==="events")return{EventEmitter};
+      if(mod==="util")return{format:(...a)=>a.map(String).join(" "),
+        inspect:v=>{try{return JSON.stringify(v)}catch(e){return String(v)}}};
+      if(mod.startsWith(".")||mod.startsWith("/")){
+        let parts=nodeResolvePath(fromDir,mod);
+        let n=nodeAt(parts);
+        if(!n||n.type!=="file"){
+          const withJs=[...parts.slice(0,-1),parts[parts.length-1]+".js"];
+          if(nodeAt(withJs)){parts=withJs;n=nodeAt(parts)}
+        }
+        if(!n||n.type!=="file")throw new Error("Cannot find module '"+name+"'");
+        const key=parts.join("/");
+        if(moduleCache.has(key))return moduleCache.get(key);
+        if(moduleCache.size>50)throw new Error("Módulos demais (limite da simulação).");
+        const sub={exports:{}};
+        moduleCache.set(key,sub.exports);
+        execModule(n.content||"",parts.slice(0,-1),parts[parts.length-1],sub);
+        moduleCache.set(key,sub.exports);
+        return sub.exports;
+      }
+      throw new Error("Cannot find module '"+name+
+        "' (Node simulado: fs, path, os, events, util e arquivos .js relativos)");
+    };
+  }
+  function execModule(src,dir,name,mod){
+    const processSim={
+      argv:["node",filename,...argv],
+      env:{HOME:"/Home",USER:"convidado",NEXA_OS:"1",NODE_ENV:"development"},
+      cwd:()=>"/"+cwd.join("/"),platform:"nexa-os (navegador)",
+      version:"v20.0.0-simulado",exit:(c=0)=>{throw Object.assign(
+        new Error("process.exit("+c+")"),{__exit:c})},
+      stdout:{write:s=>print("log",[String(s).replace(/\n$/,"")])},
+      stderr:{write:s=>print("error",[String(s).replace(/\n$/,"")])},
+    };
+    const consoleSim={
+      log:(...a)=>print("log",a),info:(...a)=>print("log",a),
+      warn:(...a)=>print("warn",a),error:(...a)=>print("error",a),
+      debug:(...a)=>print("log",a),
+      table:v=>print("log",[v]),dir:v=>print("log",[v]),
+    };
+    const fn=new Function("console","process","require","module","exports",
+      "__filename","__dirname","setTimeout","setInterval","clearTimeout","clearInterval",
+      "Buffer","global",
+      '"use strict";\n'+src);
+    fn(consoleSim,processSim,makeRequire(dir),mod,mod.exports,
+      "/"+[...dir,name].join("/"),"/"+dir.join("/"),
+      fakeSetTimeout,fakeSetInterval,
+      id=>{clearTimeout(id);clearInterval(id);timers.delete(id)},
+      id=>{clearInterval(id);timers.delete(id)},
+      {from:s=>String(s),alloc:n=>"".padStart(n,"\0")},{});
+  }
+  const mainModule={exports:{}};
+  try{
+    execModule(String(code),cwd,filename,mainModule);
+  }catch(e){
+    if(e&&e.__exit!==undefined){
+      if(e.__exit!==0)print("error",["processo terminou com código "+e.__exit]);
+    }else{
+      const stack=String(e.stack||"").split("\n").slice(0,3).join("\n");
+      print("error",["Erro: "+e.message+(stack?"\n"+stack:"")]);
+      return{ok:false,lines:out,error:e.message,exports:mainModule.exports};
+    }
+  }
+  return{ok:true,lines:out,exports:mainModule.exports};
+}
+
 /* ---------- Terminal ampliado (fase 5) ---------- */
 function createTerminal(container){
   let cwd=["Home"];const hist=[];let hi=0;
@@ -4982,7 +5925,8 @@ function createTerminal(container){
         "rm <nome>, cp <origem> <destino>, mv <origem> <destino>, echo <texto> [> arquivo], clear, date, whoami,\n"+
         "hostname, neofetch, history, open <arquivo>, grep <texto> [arquivo], find [termo], tree, wc <arquivo>,\n"+
         "head [-n N] <arquivo>, tail [-n N] <arquivo>,\n"+
-        "git init|status|add|commit -m \"msg\"|log|branch|checkout  (versões locais, sem servidor)");
+        "git init|status|add|commit -m \"msg\"|log|branch|checkout  (versões locais, sem servidor),\n"+
+        "node <arquivo.js> [args] | node -e \"código\"  (NodeJS simulado no navegador, FS virtual)");
         break;
       case "ls":{const d=nodeAt(resolve(rest[0]||""));if(!d)print("ls: não encontrado: "+arg);
         else if(d.type==="file")print(d.name);
@@ -5056,6 +6000,20 @@ function createTerminal(container){
           print((cmd==="head"?ls2.slice(0,n):ls2.slice(-n)).join("\n"))}
         break}
       case "git":gitLocal(cwd,rest,print);break;
+      case "node":{
+        print("NodeJS simulado no navegador (FS virtual; fs/path/os/events).");
+        if(rest[0]==="-e"){
+          const src=rest.slice(1).join(" ");
+          if(!src){print('Uso: node -e "código"');break}
+          runNodeSimulated(src,{cwd,filename:"[eval]",argv:[],onLine:(k,t)=>print(t)});
+        }else if(rest[0]){
+          const p=resolve(rest[0]);const n=nodeAt(p);
+          if(!n||n.type!=="file"){print("node: arquivo não encontrado: "+rest[0]);break}
+          runNodeSimulated(n.content||"",{cwd:p.slice(0,-1),filename:p[p.length-1],
+            argv:rest.slice(1),onLine:(k,t)=>print(t)});
+          logEvent("codigo","Terminal executou node "+p.join("/"));
+        }else print("Uso: node <arquivo.js> [args] ou node -e \"código\"");
+        break}
       case "neofetch":print("◆ Nexa OS (fase 5)\n  Usuário: convidado (sessão local)\n  Shell: nexa-term 1.0\n  Arquivos: "+allFiles().length+" no sistema virtual\n  Data: "+new Date().toLocaleString("pt-BR"));break;
       default:print(`comando não encontrado: ${cmd} (digite 'help')`);
     }
@@ -5075,7 +6033,11 @@ function buildCode(win,openPath){
     <div class="toolbar"><strong>Code</strong>
     <button class="btn small" data-a="newfile">Novo arquivo</button><button class="btn small" data-a="newfolder">Nova pasta</button>
     <button class="btn small" data-a="save">Salvar</button>
-    <button class="btn small" data-a="run">▶ Executar</button>
+    <button class="btn small primary" data-a="run">▶ Executar</button>
+    <label class="small">Execução <select data-runmode>
+      <option value="auto">Automático</option><option value="browser">Navegador</option>
+      <option value="node">NodeJS</option><option value="python">Python</option></select></label>
+    <button class="btn small" data-a="preview">Preview HTML</button>
     <button class="btn small" data-a="search">Buscar (Ctrl+Shift+F)</button>
     <button class="btn small" data-a="palette">Comandos (Ctrl+Shift+P)</button>
     <button class="btn small" data-a="quickopen">Arquivo (Ctrl+P)</button>
@@ -5095,9 +6057,27 @@ function buildCode(win,openPath){
       </aside>
       <div class="app-col" style="flex:1;min-width:0">
         <div class="tabs" data-editortabs></div>
-        <div class="editor-wrap"><div class="line-nums">1</div>
-          <div class="hl-wrap"><pre class="hl-pre" aria-hidden="true"></pre>
-          <textarea class="code hl-ta" spellcheck="false" placeholder="Abra um arquivo na árvore ao lado, ou crie um novo. Ctrl+P abre arquivo, Ctrl+Shift+P comandos."></textarea></div></div>
+        <div class="code-split">
+          <div class="editor-wrap"><div class="line-nums">1</div>
+            <div class="hl-wrap"><pre class="hl-pre" aria-hidden="true"></pre>
+            <textarea class="code hl-ta" spellcheck="false" placeholder="Abra um arquivo na árvore ao lado, ou crie um novo. Ctrl+P abre arquivo, Ctrl+Shift+P comandos."></textarea></div></div>
+          <section data-htmlpreview class="html-preview hidden">
+            <div class="preview-head">
+              <strong>Preview HTML</strong>
+              <span class="seg" data-pvdevices>
+                <button data-pvdev="mobile" title="Mobile">▯</button>
+                <button data-pvdev="tablet" title="Tablet">▭</button>
+                <button data-pvdev="desktop" class="on" title="Desktop">▬</button>
+              </span>
+              <label class="chk small"><input type="checkbox" data-pvauto checked> Automático</label>
+              <button class="btn small" data-a="pv-reload">⟳</button>
+              <button class="btn small" data-a="pv-browser">Abrir no Browser</button>
+              <button class="btn small" data-a="pv-close">✕</button>
+            </div>
+            <div class="preview-wrap" data-pvwrap></div>
+            <div class="pv-console" data-pvconsole>Console do preview aparece aqui.</div>
+          </section>
+        </div>
         <div data-bottom style="height:230px;display:flex;flex-direction:column;border-top:1px solid rgba(120,140,160,.3)">
           <div class="tabs" data-bottomtabs style="padding-top:4px">
             <button data-bt="saida" class="sel">Saída</button>
@@ -5117,6 +6097,48 @@ function buildCode(win,openPath){
   let termHost=null;
   let outputLines=["Saída de execução aparece aqui. ▶ Executar roda JS/HTML/JSON/Markdown/Python (subconjunto) do arquivo atual."];
   let previewHTML=null;
+  let runMode=load("code-runmode","auto"),pvOpen=false,pvDevice="desktop",pvTimer=null;
+  const pvPane=$("[data-htmlpreview]",win.body),pvWrap=$("[data-pvwrap]",win.body),
+    pvConsole=$("[data-pvconsole]",win.body);
+  $("[data-runmode]",win.body).value=runMode;
+  $("[data-runmode]",win.body).onchange=e=>{runMode=e.target.value;save("code-runmode",runMode);
+    printOut("Modo de execução: "+e.target.selectedOptions[0].textContent)};
+  function pvLog(text){
+    if(pvConsole.dataset.empty!=="1"){pvConsole.textContent="";pvConsole.dataset.empty="1"}
+    pvConsole.textContent+=text+"\n";pvConsole.scrollTop=pvConsole.scrollHeight;
+  }
+  function renderHtmlPreview(){
+    if(!pvOpen)return;
+    pvWrap.innerHTML="";
+    const wrap=el("div","device-frame "+pvDevice);
+    const f=el("iframe","preview");f.setAttribute("sandbox","allow-scripts");
+    const hook=`<script>(function(){var send=function(t,a){parent.postMessage({nexaPvConsole:t,msg:a.map(function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")},"*")};
+      ["log","warn","error","info"].forEach(function(k){var o=console[k];console[k]=function(){send(k,[].slice.call(arguments));o.apply(console,arguments)}});
+      addEventListener("error",function(e){send("error",[e.message])});
+      addEventListener("unhandledrejection",function(e){send("error",[String(e.reason&&e.reason.message||e.reason)])});
+    })();<\/script>`;
+    let html=ta.value;
+    if(currentLang()==="md")html="<!DOCTYPE html><html><head><meta charset='utf-8'><style>body{font-family:sans-serif;padding:22px;line-height:1.55}</style></head><body>"+mdToHtml(html)+"</body></html>";
+    else if(currentLang()!=="html")html="<!DOCTYPE html><html><body style='font-family:sans-serif;padding:24px'><h3>Preview HTML</h3><p>Abra um arquivo .html (ou .md) para ver a prévia ao vivo aqui. Arquivo atual: "+esc(active?active.join("/"):"nenhum")+"</p></body></html>";
+    f.srcdoc=hook+html;
+    wrap.append(f);pvWrap.append(wrap);
+  }
+  function togglePreview(force){
+    pvOpen=force!==undefined?force:!pvOpen;
+    pvPane.classList.toggle("hidden",!pvOpen);
+    if(pvOpen){pvConsole.textContent="Console do preview aparece aqui.";delete pvConsole.dataset.empty;
+      renderHtmlPreview()}
+  }
+  addEventListener("message",e=>{
+    const f=$("iframe.preview",pvWrap);
+    if(!f||e.source!==f.contentWindow)return;
+    if(e.data&&e.data.nexaPvConsole)pvLog("["+e.data.nexaPvConsole+"] "+e.data.msg);
+  });
+  $$("[data-pvdev]",win.body).forEach(b=>b.onclick=()=>{
+    pvDevice=b.dataset.pvdev;
+    $$("[data-pvdev]",win.body).forEach(x=>x.classList.toggle("on",x===b));
+    renderHtmlPreview();
+  });
   $("[data-theme]",win.body).value=theme;applyTheme();
   function applyTheme(){
     const wrap=$(".hl-wrap",win.body);
@@ -5348,7 +6370,9 @@ function buildCode(win,openPath){
       tabsEl.append(btn);
     });
   }
-  ta.addEventListener("input",()=>{markDirty();refreshHighlight()});
+  ta.addEventListener("input",()=>{markDirty();refreshHighlight();
+    if(pvOpen&&$("[data-pvauto]",win.body).checked){
+      clearTimeout(pvTimer);pvTimer=setTimeout(renderHtmlPreview,400)}});
   ta.addEventListener("scroll",()=>{nums.scrollTop=ta.scrollTop;pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft});
   ta.addEventListener("keyup",updateStatus);
   ta.addEventListener("click",updateStatus);
@@ -5437,6 +6461,24 @@ function buildCode(win,openPath){
     const lang=currentLang(),name=active[active.length-1];
     previewHTML=null;checkProblems();
     printOut("▶ Executando "+active.join("/")+" …");
+    const looksNode=/\brequire\s*\(|\bprocess\.|module\.exports/.test(ta.value);
+    const mode=runMode!=="auto"?runMode
+      :lang==="py"?"python":lang==="html"||lang==="md"?"html"
+      :lang==="js"&&looksNode?"node":"browser";
+    if(mode==="node"){
+      printOut("NodeJS simulado no navegador (FS virtual; fs/path/os/events).");
+      const r=runNodeSimulated(ta.value,{cwd:active.slice(0,-1),
+        filename:name,argv:[],onLine:(k,t)=>printOut(t)});
+      printOut(r.ok?"— fim (NodeJS simulado)":"— terminou com erro (NodeJS simulado)");
+      logEvent("codigo","Executou NodeJS simulado "+active.join("/"));
+      return;
+    }
+    if(mode==="python"&&lang!=="py"){
+      try{const lines=runPython(ta.value);
+        printOut(lines.length?lines:"(sem saída — use print(...))");
+      }catch(e){printOut("Erro: "+e.message)}
+      return;
+    }
     if(lang==="js"){
       const frame=el("iframe");frame.setAttribute("sandbox","allow-scripts");
       frame.style.display="none";win.body.append(frame);
@@ -5456,8 +6498,8 @@ function buildCode(win,openPath){
       setTimeout(()=>{removeEventListener("message",handler);frame.remove()},8000);
       logEvent("codigo","Executou JS "+active.join("/"));
     }else if(lang==="html"){
-      previewHTML=ta.value;bottomTab="saida";renderBottom();
-      printOut("Prévia HTML abaixo. Para a ponte window.nexa, use o App Builder.");
+      togglePreview(true);
+      printOut("Preview HTML ao vivo ao lado do editor. Para a ponte window.nexa, use o App Builder.");
     }else if(lang==="json"){
       try{const v=JSON.parse(ta.value);
         printOut("JSON válido. Chaves de topo: "+(v&&typeof v==="object"?Object.keys(v).join(", ")||"(array/valor)":typeof v));
@@ -5465,9 +6507,8 @@ function buildCode(win,openPath){
         printOut("Formatado com 2 espaços (salve para gravar).");
       }catch(e){printOut("JSON inválido: "+e.message);bottomTab="problemas";renderBottom()}
     }else if(lang==="md"){
-      previewHTML="<!DOCTYPE html><html><head><meta charset='utf-8'><style>body{font-family:sans-serif;padding:22px;line-height:1.55}pre{background:#eef2f5;padding:12px;border-radius:9px;overflow:auto}blockquote{border-left:4px solid #0e7c86;margin-left:0;padding-left:14px;opacity:.85}</style></head><body>"+
-        mdToHtml(ta.value)+"</body></html>";
-      bottomTab="saida";renderBottom();printOut("Prévia Markdown abaixo (parser simples próprio).");
+      togglePreview(true);
+      printOut("Preview Markdown ao lado do editor (parser simples próprio).");
     }else if(lang==="py"){
       try{
         const lines=runPython(ta.value);
@@ -5525,6 +6566,9 @@ function buildCode(win,openPath){
       {label:"Novo arquivo",fn:()=>newFile(null)},
       {label:"Salvar arquivo",hint:"Ctrl+S",fn:saveFile},
       {label:"Executar arquivo atual",fn:runCurrent},
+      {label:"Preview HTML ao vivo",fn:()=>togglePreview(true)},
+      {label:"Executar como NodeJS (simulado)",fn:()=>{runMode="node";$("[data-runmode]",win.body).value="node";runCurrent()}},
+      {label:"Executar no navegador",fn:()=>{runMode="browser";$("[data-runmode]",win.body).value="browser";runCurrent()}},
       {label:"Buscar nos arquivos",hint:"Ctrl+Shift+F",fn:()=>{sideTab="search";renderSide()}},
       {label:"Ir para arquivo",hint:"Ctrl+P",fn:quickOpen},
       {label:"Abrir terminal integrado",fn:()=>{bottomTab="terminal";renderBottom()}},
@@ -5539,6 +6583,13 @@ function buildCode(win,openPath){
     if(a==="save")saveFile();
     if(a==="newfile")newFile(null);
     if(a==="run")runCurrent();
+    if(a==="preview")togglePreview();
+    if(a==="pv-reload")renderHtmlPreview();
+    if(a==="pv-close")togglePreview(false);
+    if(a==="pv-browser"){
+      if(active&&currentLang()==="html"){saveFile();openApp("browser",active)}
+      else toast("Abra um arquivo .html para abrir no Browser.");
+    }
     if(a==="search"){sideTab="search";renderSide()}
     if(a==="palette")commandPalette();
     if(a==="quickopen")quickOpen();

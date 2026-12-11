@@ -1,4 +1,4 @@
-# Nexa OS — fase 5
+# Nexa OS — fases 1 a 5 + correções (2026-12-11)
 
 Sistema operacional web **original**, inspirado na exploração de um sistema
 web de referência. Sem marca, logo, papel de parede, textos ou código de
@@ -282,6 +282,88 @@ nem servidor; sincronização/comunidade/e-mail reais exigiriam backend.
   push/pull nem colaboração sem conta; exportar o histórico em JSON é
   o jeito de levar os dados. Mídia grande (data URL) fica fora dos
   snapshots.
+
+
+## Correções de 2026-12-11
+
+- **Sem “não implementado”:** o ramo antigo que mostrava janela de
+  “app ainda não foi construído” foi removido por completo; todo app
+  nativo abre o builder real a partir do lançador, atalhos, dock,
+  Files, Settings, App Center e Workspaces. App desconhecido mostra
+  erro claro. Etiquetas “Fase N” saíram do lançador e o `index.html`
+  usa cache-busting (`app.js?v=6`, `styles.css?v=6`) para o navegador
+  não servir JS antigo das fases anteriores.
+- **Presentation:** “Salvar nos Files” com nome e pasta (Documents por
+  padrão, grava `.pres` e reabre pelo Files); “Salvar slide atual como
+  imagem” gera PNG 1280×720 desenhado em canvas próprio em Pictures;
+  exportar HTML de slides e JSON; botão “＋ Novo slide” visível,
+  adicionar 3/5 slides de uma vez, duplicar, excluir, reordenar
+  arrastando miniaturas ou com subir/descer, contador de slides;
+  **12 layouts originais** (Título, Título e conteúdo, Duas colunas,
+  Imagem e texto, Citação, Seção, Em branco, Comparação, Linha do
+  tempo, Número grande, Lista com ícones, Pergunta e resposta) com
+  galeria visual, elementos editáveis reais e aplicação ao slide atual
+  preservando título/textos. Temas, transições, tela cheia e
+  confirmação ao fechar sem salvar continuam.
+- **Browser:** página inicial com busca e atalhos funcionais, abas,
+  favoritos e histórico. Site que bloqueia incorporação em iframe
+  mostra painel claro (“Este site não permite abrir dentro do
+  Browser”) com **Abrir em nova guia**, **Tentar de novo** e página
+  inicial, em vez de tela branca. O bloqueio é do próprio site e não
+  é contornado; sites que permitem incorporação (ex.: Wikipedia)
+  carregam normalmente. Botão “Nova guia ↗” sempre visível.
+- **App Builder refeito:** cabeçalho próprio com abas Editor / Info /
+  Manifest, botão teal “Executar no sistema” com menu (executar / só
+  instalar), menus Exibir (lado a lado ou por abas, execução
+  automática), Executar e App (modelos, baixar manifesto, redefinir),
+  Salvar projeto nos Files (`.nexa.json`, reabre pelo Files),
+  sub-abas `index.html` / Assistente / Console, preview à direita com
+  abas Preview/Arquivos, Mobile/Tablet/Desktop, recarregar, indicador
+  de verificação e rodapé “N linhas · N caracteres · execução
+  automática”. Info completa: nome, descrição, emoji, fundo do ícone
+  sólido/gradiente/CSS personalizado com presets, cores e ângulo,
+  **imagem de ícone por upload**; manifesto com largura/altura,
+  versão, autor, ID na loja, **comportamento ao fechar**
+  (fechar/minimizar), **extensões de arquivo associadas** (abrem o app
+  pelo Files, conteúdo em `nexa.info().openFile`), permissões de
+  arquivos, diretórios legíveis/graváveis (só a pasta privada),
+  **origens de rede permitidas** com `nexa.net.fetch` apenas para elas
+  (fetch real do navegador, erro honesto de CORS) e **acesso ao
+  assistente local** pela ponte (`nexa.assistant.ask`) quando
+  permitido. Manifest JSON com copiar/exportar/importar/editar;
+  **18 modelos originais em categorias com busca**; assistente com
+  sugestões clicáveis e **anexar imagem de referência** (usar como
+  ícone ou fundo); console com logs, limpar e REPL; arquivos do app;
+  diálogo de permissão ao instalar e toast de instalado. Ponte
+  `window.nexa`, permissões, pacote `.nexa.json` e apps já instalados
+  continuam compatíveis.
+- **Code:** botão **Preview HTML** abre divisão com iframe ao vivo do
+  HTML atual (e de `.html`/`.md` do FS), recarregar, execução
+  automática ao editar ligável, Mobile/Tablet/Desktop, abrir no
+  Browser e console do preview capturado. **NodeJS simulado no
+  navegador** (rotulado assim): `console.log/error`,
+  `process.argv/env/cwd/platform`, `setTimeout/setInterval`,
+  `require('fs')` síncrono sobre o FS virtual
+  (readFileSync/writeFileSync/existsSync/readdirSync/mkdirSync e
+  mais), `require('path')`, `require('os')`, `require('events')`
+  básico, `module.exports/exports` e `require` de `.js` relativo do
+  FS virtual; saída no painel e erros com pilha resumida. Comandos
+  `node arquivo.js` e `node -e "código"` no Terminal integrado e no
+  Terminal do sistema. Seletor de execução Automático / Navegador /
+  NodeJS / Python respeitando extensão e escolha manual (Automático
+  detecta `require`/`process`/`module.exports` como Node). Destaque,
+  busca, paleta, versões locais e Python continuam.
+
+### Limites das correções
+
+- NodeJS é **simulado no navegador**: sem pacotes npm, sem rede, sem
+  processos reais; timers são limitados para não travar a aba.
+- `nexa.net.fetch` depende do CORS do servidor de destino; origem não
+  declarada no manifesto é sempre negada.
+- PNG do slide é desenhado por canvas próprio (fundo, título, textos
+  e formas simples), não é captura pixel a pixel do editor.
+- Sites com bloqueio de iframe continuam bloqueados dentro do
+  Browser — a saída é abrir em nova guia.
 
 ## Fora do escopo sem conta/backend
 
