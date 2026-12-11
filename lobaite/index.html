@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaOS Lobaite (teste)</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body data-wall="aurora">
+<div id="splash"><div class="splash-logo">◆</div><h1>NexaOS Lobaite</h1><p>Carregando seu desktop de teste…</p><div class="spinner"></div></div>
+
+<div id="welcome" class="hidden">
+  <div class="welcome-box glass">
+    <div class="splash-logo small">◆</div>
+    <h1>NexaOS Lobaite</h1>
+    <p>Edição de <strong>teste</strong>, separada do 7Play/LobaiteOS original. Entre com e-mail <strong>@mygroup.my</strong> de demonstração; dados locais e tempo real simulado, sem servidor.</p>
+    <label style="display:block;text-align:left">E-mail .my<input id="lb-email" type="email" placeholder="nome@mygroup.my" style="width:100%;padding:11px;border-radius:9px;margin-top:5px"></label>
+    <p id="lb-login-error" class="lb-error" role="alert"></p>
+    <div id="lb-demo-users" class="lb-demo-users"></div>
+    <button id="btn-guest" class="btn big hidden">Sem convidado nesta edição</button>
+    <button id="btn-enter" class="btn primary big">Entrar com e-mail .my</button>
+    <small>Contas demo locais, sem senha real. @tesschool.my e @doctor.my pertencem a TesSchool/TesClinica.</small>
+    <p><a href="../">Voltar ao NexaOS</a></p>
+  </div>
+</div>
+
+<div id="desktop" class="hidden">
+  <header id="topbar" class="glass">
+    <button id="menu-btn" class="top-item strong">◆ NexaOS Lobaite</button>
+    <span id="active-app" class="top-item muted"></span>
+    <div class="spacer"></div>
+    <input id="top-search" type="search" placeholder="Buscar apps…" aria-label="Buscar apps">
+    <span class="badge" id="lb-user-badge">Lobaite · teste local</span>
+    <button id="lb-notif-btn" class="top-item" title="Notificação">🔔 <span id="lb-notif-badge">0</span></button>
+    <a class="top-item" href="../" title="Voltar ao NexaOS">NexaOS</a>
+    <button id="btn-settings-top" class="top-item" title="Configurações">⚙</button>
+    <span id="clock" class="top-item strong"></span>
+  </header>
+  <div id="sys-menu" class="glass hidden"></div>
+
+  <aside id="widgets-left"></aside>
+  <aside id="widgets-right"></aside>
+
+  <section id="home-card" class="glass">
+    <div class="home-head"><div><small class="kicker">NEXAOS LOBAITE · TESTE LOCAL</small><h2>Abra um app para começar</h2></div>
+    <button id="home-hide" title="Ocultar cartão">✕</button></div>
+    <div id="quick-grid"></div>
+    <div class="home-foot"><span>◆</span><input id="home-ask" placeholder="Pergunte ou busque um app… (Enter abre a busca)"><button id="home-ask-btn" class="btn primary">Ir</button></div>
+  </section>
+
+  <main id="windows"></main>
+  <nav id="dock" class="glass"></nav>
+  <div id="launcher" class="overlay hidden"><div class="launcher-box glass">
+    <div class="row between"><h2>Apps</h2><button class="icon-btn" data-close-launcher>✕</button></div>
+    <input id="launcher-search" type="search" placeholder="Buscar apps…">
+    <div id="launcher-grid"></div>
+  </div></div>
+  <div id="ctx" class="ctx glass hidden"></div>
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+</div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
