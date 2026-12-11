@@ -1,4 +1,4 @@
-# Nexa OS — fase 1
+# Nexa OS — fase 2
 
 Sistema operacional web **original**, inspirado na exploração de um sistema
 web de referência. Sem marca, logo, papel de parede, textos ou código de
@@ -19,7 +19,7 @@ separado do 7OS/Tesaka.
 - Para regenerar o arquivo único depois de editar as fontes:
   `python3 build.py`.
 
-## O que funciona de verdade (fase 1)
+## O que funciona de verdade (fases 1 e 2)
 
 - **Esqueleto:** splash, boas-vindas com convidado local, desktop com
   papel de parede original, barra superior com menu Nexa OS, relógio ao
@@ -31,8 +31,8 @@ separado do 7OS/Tesaka.
   restaurar (também com duplo clique na barra), fechar, foco com z-index,
   multitarefa. Fechar Write/Presentation com alterações não salvas pede
   confirmação.
-- **Lançador:** busca e grade de apps; apps de fases futuras abrem janela
-  informativa marcada "Fase 2/3" (sem fingir que funcionam).
+- **Lançador:** busca e grade de apps; apps da fase 3 abrem janela
+  informativa marcada "Fase 3" (sem fingir que funcionam).
 - **Files:** sistema de arquivos virtual persistido (Home, Desktop,
   Documents, Downloads, Music, Pictures, Videos, Trash), favoritos,
   breadcrumb, criar pasta/arquivo, renomear, duplicar, lixeira com
@@ -78,14 +78,50 @@ separado do 7OS/Tesaka.
   Instalar. **São itens de catálogo/inspiração**: instalar adiciona uma
   janela informativa ao lançador; não executa nem copia os apps de
   terceiros.
-- **Settings:** claro/escuro, 7 papéis de parede originais em gradiente,
-  ligar/desligar widgets, atalhos rápidos do cartão, apagar dados locais.
-  Escolhas persistidas.
+- **Data (planilha, fase 2):** tela inicial (em branco, abrir `.data`/
+  `.csv`, importar CSV, recentes), ribbon Home/Insert/Data/View, barra de
+  fórmulas, grade A–Z × 50 linhas, seleção de célula e intervalo com
+  mouse e teclado (setas, Enter, Tab, digitar edita, Delete apaga),
+  redimensionar coluna arrastando e duplo clique para auto-ajustar.
+  Fórmulas com referências A1, intervalos `A1:A10`, `+ - * / ^`,
+  parênteses e funções `SUM/SOMA`, `AVERAGE/MÉDIA`, `COUNT/CONT`,
+  `MAX/MÁXIMO`, `MIN/MÍNIMO`, `SE/IF` com comparação simples, `ABS` e
+  `ARRED`; erro mostra `#ERRO` sem quebrar a grade e dependências
+  recalculam ao editar. Formatação (negrito/itálico/sublinhado, cores,
+  alinhamento, Geral/Moeda/Percentual, bordas, mesclar), inserir/excluir
+  linha e coluna, AutoSum, gráfico de barras da seleção, ordenar A–Z/Z–A,
+  localizar e substituir, importar/baixar CSV, imprimir, congelar
+  linhas/colunas até a célula atual, mostrar/ocultar grade e cabeçalhos,
+  abas de planilha (adicionar, renomear com duplo clique, excluir com
+  botão direito), desfazer/refazer, barra de status com soma/média da
+  seleção e zoom. Salva `.data` (JSON próprio) ou `.csv` no FS virtual,
+  com confirmação ao fechar sem salvar; `.csv`/`.data` abrem pelo Files.
+- **Activity Monitor (fase 2):** Processos lista as janelas realmente
+  abertas (status, PID simulado estável por janela, tempo aberto), com
+  Forçar encerrar fechando a janela de verdade e Encerrar todos os apps;
+  Sistema mostra sessão, tela, idioma, memória JS quando o navegador
+  expõe e gráfico de atividade **ilustrativo** (rotulado como simulado);
+  Armazenamento mede o uso real das chaves `nexa_*` do localStorage por
+  categoria, conta arquivos/pastas do FS virtual e limpa os dados só com
+  confirmação dupla; Barramento mostra o registro real de eventos
+  internos (abrir/fechar janela, instalar app, salvar, baixar, tema),
+  com limpar registro. Atualiza a cada segundo sem vazar timers.
+- **Settings avançado (fase 2):** lateral com Sobre, Conta, Aparência,
+  Papel de parede, Armazenamento, Atalhos rápidos, Widgets, Associações
+  de arquivo, Downloads e Acessibilidade. Nome do convidado editável e
+  sair para boas-vindas sem apagar dados; tema claro/escuro/automático,
+  modo Desktop/Tablet/Telefone afetando o layout, cor de destaque,
+  tamanho dos ícones, reduzir transparência; galeria de gradientes +
+  imagem própria (até 800 KB, data URL), escurecer com janela aberta,
+  aleatório ao entrar; widgets ligar/desligar e reordenar, relógio
+  12h/24h e segundos, recentes 3/5/7; atalhos rápidos reordenáveis com
+  adicionar/remover e restaurar; associações por extensão respeitadas
+  pelo Files; downloads gerados pelos apps e pasta Downloads;
+  acessibilidade com fonte da interface, contraste alto e reduzir
+  animações. Tudo persistido e aplicado na hora.
 
 ## Fases seguintes (ainda não construído)
 
-- **Fase 2:** Data (planilha), Activity Monitor, Settings avançado
-  (Quick Links com arrastar, mais widgets).
 - **Fase 3:** App Builder/Code avançados (IA, Git, linguagens), Draw,
   Photos, Music, Video, PDF, Browser, Connect, Mail, Pods, Workspaces.
 - Fora do escopo sem conta: IA do sistema, navegador interno, e-mail,
@@ -101,3 +137,10 @@ separado do 7OS/Tesaka.
 - A calculadora usa avaliação controlada da expressão digitada.
 - Apps instalados pelo App Builder rodam em iframe `sandbox` só com
   scripts; eles não acessam o FS virtual nesta fase.
+- No Data, inserir/excluir linha/coluna desloca as células, mas não
+  reescreve as referências dentro das fórmulas; confira fórmulas que
+  apontam para áreas deslocadas. Gráfico é de barras simples, a partir
+  dos números selecionados.
+- No Activity Monitor, PID e o gráfico de atividade são simulados/
+  ilustrativos e estão rotulados assim; processos, armazenamento e
+  barramento são reais.
