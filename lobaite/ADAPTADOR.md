@@ -12,7 +12,7 @@ refazer os apps.
 - Estado principal: chave `nexa_lobaite_lobaite_state` (equipes, usuários,
   tarefas, financeiro, aprovações, eventos, notificações, Carta, mensagens).
 - Sessão: `nexa_lobaite_lobaite_session`.
-- Exportar/importar: ADM → Configurações, ou `__LB_TEST__.exportState()` /
+- Exportar/importar: ADM → Usuários (somente Advancer), ou `__LB_TEST__.exportState()` /
   `importState(json)`. Formato: `{app:"nexaos-lobaite-teste",version:1,state:{...}}`.
 
 ## Barramento institucional (simulado)
@@ -62,3 +62,8 @@ Avisos de entrada são simulados por `lbSimulateIncoming(source)` e pelo botão
 - Tesaka Notícias: publica Advancer ou SubAdvancer da equipe Tesaka.
 - Financeiro compartilhado entre Contabilidade, Despesas e Faturamento;
   despesa de Funcionário nasce pendente e gera aprovação.
+- ADM, Relatório, Despesas, Faturamento e Contabilidade: somente Advancer.
+  ADM só tem Turmas e Usuários; as demais funções vivem em TeamChat >
+  Institucionais (9 janelas, trava por equipe) e no LoComunite.
+- TeamChat Gerais lista usuários: equipe para SubAdvancer/Funcionário,
+  todos os `@mygroup.my` para o Advancer.

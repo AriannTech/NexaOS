@@ -153,7 +153,7 @@ const APPS=[
  {id:"pods",name:"Pods",icon:"◉",grad:"linear-gradient(135deg,#7c2d12,#fb923c)",phase:1,desc:"Podcasts"},
  {id:"workspaces",name:"Workspaces",icon:"W",grad:"linear-gradient(135deg,#0f766e,#2dd4bf)",phase:1,desc:"Projetos"},
  {id:"locomunite",name:"LoComunite",icon:"🏛",grad:"linear-gradient(135deg,#14532d,#22c55e)",phase:1,desc:"Portal institucional e transparência"},
- {id:"teamchat",name:"TeamChat",icon:"💬",grad:"linear-gradient(135deg,#0f766e,#2dd4bf)",phase:1,desc:"Equipes, projetos e institucionais"},
+ {id:"teamchat",name:"TeamChat",icon:"💬",grad:"linear-gradient(135deg,#0b3d91,#1e88e5)",phase:1,desc:"Equipes, projetos e institucionais"},
  {id:"adm",name:"ADM",icon:"🛠",grad:"linear-gradient(135deg,#7c2d12,#f59e0b)",phase:1,desc:"Administração Lobaite"},
  {id:"carta",name:"Carta",icon:"✉",grad:"linear-gradient(135deg,#be185d,#fb7185)",phase:1,desc:"Falar com SubAdvancer online"},
  {id:"notificacao",name:"Notificação",icon:"🔔",grad:"linear-gradient(135deg,#b45309,#fbbf24)",phase:1,desc:"Central de avisos"},
@@ -235,7 +235,7 @@ function resizify(win){
 function renderDock(){
   const dock=$("#dock");dock.innerHTML="";
   const fixed=["apps","files","appcenter","settings"];
-  const openIds=[...new Set([...wins.values()].map(w=>w.appId))];
+  const openIds=[...new Set([...wins.values()].map(w=>w.appId))].filter(id=>typeof lbCanOpenApp!=="function"||lbCanOpenApp(id));
   const items=[...fixed,...openIds.filter(id=>!fixed.includes(id))];
   items.forEach((id,i)=>{
     if(i===fixed.length&&openIds.some(x=>!fixed.includes(x)))dock.append(el("div","dock-sep"));
@@ -250,7 +250,7 @@ function renderDock(){
 /* ---------- Desktop: widgets, atalhos, lançador ---------- */
 function renderQuick(){
   const g=$("#quick-grid");g.innerHTML="";
-  settings.quick.forEach(id=>{const a=appById(id);if(!a)return;
+  settings.quick.forEach(id=>{const a=appById(id);if(!a||(typeof lbCanOpenApp==="function"&&!lbCanOpenApp(id)))return;
     const b=el("button","quick",iconHTML(a)+`<span>${esc(a.name)}</span>`);b.onclick=()=>openApp(id);g.append(b)});
 }
 function fmtClock(d=new Date()){return d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",hour12:!settings.clock24,...(settings.clockSeconds?{second:"2-digit"}:{})})}
@@ -280,7 +280,7 @@ function openLauncher(prefill=""){
 }
 function renderLauncher(q=""){
   const g=$("#launcher-grid");g.innerHTML="";q=q.toLowerCase();
-  const all=[...APPS.filter(a=>a.id!=="apps"),...installed,...catalogInstalled];
+  const all=[...APPS.filter(a=>a.id!=="apps"&&(typeof lbCanOpenApp!=="function"||lbCanOpenApp(a.id))),...installed,...catalogInstalled];
   all.filter(a=>a.name.toLowerCase().includes(q)).forEach(a=>{
     const tag=a.catalog?'<span class="phase-tag">Catálogo</span>':a.custom?'<span class="phase-tag">Seu app</span>':"";
     const b=el("button","launch-item",iconHTML(a)+`<span>${esc(a.name)}</span>${tag}`);
@@ -307,6 +307,11 @@ function openApp(id,arg){
   const builders={files:buildFiles,write:buildWrite,presentation:buildPresentation,code:buildCode,appbuilder:buildAppBuilder,
     notes:buildNotes,tasks:buildTasks,calendar:buildCalendar,calculator:buildCalculator,terminal:buildTerminal,
     appcenter:buildAppCenter,settings:buildSettings,data:buildData,activity:buildActivity,draw:buildDraw,photos:buildPhotos,music:buildMusic,video:buildVideo,pdf:buildPDF,browser:buildBrowser,connect:buildConnectRocket,mail:buildMail,pods:buildPods,workspaces:buildWorkspaces,locomunite:buildLoComunite,teamchat:buildTeamChat,adm:buildADM,carta:buildCarta,notificacao:buildNotificacao,relatorio:buildRelatorio,contabilidade:buildContabilidade,despesas:buildDespesas,faturamento:buildFaturamento,trash:(win)=>buildFiles(win,["Trash"])};
+  if(typeof lbCanOpenApp==="function"&&!lbCanOpenApp(id))return openWindow(id,app.name,win=>{
+    win.body.innerHTML=`<div class="start-screen"><h2>Sem acesso</h2>
+    <p class="muted"><strong>${esc(app.name)}</strong> é somente do <strong>Advancer</strong> no LobaiteOS.</p>
+    <p class="muted small">Para o seu papel, este app não aparece no lançador, no dock nem nos atalhos.</p></div>`;
+  },{w:480,h:380});
   const sizes={files:[920,600],write:[980,680],presentation:[1040,660],code:[1020,680],appbuilder:[1060,680],appcenter:[960,640],calendar:[920,620],tasks:[900,600],notes:[860,580],settings:[920,640],terminal:[820,540],calculator:[420,640],data:[1040,680],activity:[920,620],draw:[1080,700],photos:[980,660],music:[900,640],video:[980,700],pdf:[1020,680],browser:[1080,700],connect:[980,660],mail:[1040,680],pods:[980,660],workspaces:[1040,680],locomunite:[1080,700],teamchat:[1080,700],adm:[1040,680],carta:[960,640],notificacao:[920,620],relatorio:[1000,660],contabilidade:[1000,660],despesas:[1000,660],faturamento:[1000,660]};
   const [w,h]=sizes[id]||[820,560];
   if(!builders[id])return openWindow(id,app.name,win=>{
@@ -1877,7 +1882,7 @@ function buildSettings(win){
         <h4>Adicionar</h4><div data-add></div>
         <button class="btn small" data-act="reset">Restaurar padrões</button>`;
       const list=$("[data-list]",main);
-      settings.quick.forEach((id,i)=>{const a=appById(id);if(!a)return;
+      settings.quick.forEach((id,i)=>{const a=appById(id);if(!a||(typeof lbCanOpenApp==="function"&&!lbCanOpenApp(id)))return;
         const r=el("div","set-row",`<span>${iconHTML(a,true)} ${esc(a.name)}</span>
           <span><button class="btn small" data-up>↑</button> <button class="btn small" data-down>↓</button>
           <button class="btn small danger" data-del>Remover</button></span>`);
@@ -1890,7 +1895,7 @@ function buildSettings(win){
           saveSettings();renderQuick();render()};
         list.append(r)});
       const add=$("[data-add]",main);
-      APPS.filter(a=>!settings.quick.includes(a.id)).forEach(a=>{
+      APPS.filter(a=>!settings.quick.includes(a.id)&&(typeof lbCanOpenApp!=="function"||lbCanOpenApp(a.id))).forEach(a=>{
         const b=el("button","chip","+ "+esc(a.name));
         b.onclick=()=>{settings.quick.push(a.id);saveSettings();renderQuick();render()};add.append(b," ")});
       $("[data-act=reset]",main).onclick=()=>{settings.quick=[...SETTINGS_DEFAULT.quick];
@@ -6149,11 +6154,13 @@ function lbSeed(){
  return {version:1,teams:structuredClone(LB_TEAMS_SEED),users:structuredClone(LB_USERS_SEED),
   polos:[{id:"p1",name:"Polo Central",city:"São Paulo",teamId:"polos",active:true},{id:"p2",name:"Polo Norte",city:"Campinas",teamId:"polos",active:true}],
   vagas:[{id:"v1",title:"Editor de notícias",teamId:"tesaka",status:"aberta"},{id:"v2",title:"Atendente de polo",teamId:"polos",status:"aberta"}],
-  denuncias:[{id:"d1",title:"Relato aguardando análise",teamId:"rh",status:"pendente",anonymous:true,t:now-86400000}],
+  denuncias:[{id:"d1",title:"Relato aguardando análise",body:"Relato anônimo de demonstração.",teamId:"rh",status:"pendente",anonymous:true,from:null,t:now-86400000},
+   {id:"d2",title:"Relato identificado de demonstração",body:"Preciso de retorno sobre o atendimento.",teamId:"tesaka",status:"pendente",anonymous:false,from:"u-fun-tesaka",t:now-43200000}],
   alertas:[{id:"a1",title:"Manutenção programada do portal",teamId:"qgroup",status:"ativo",t:now-3600000}],
   noticias:[{id:"n1",title:"Tesaka Notícias: edição de teste no ar",body:"O NexaOS Lobaite é um ambiente local de demonstração, separado do sistema original.",teamId:"tesaka",author:"SubAdvancer Tesaka",t:now-7200000}],
   enquetes:[{id:"e1",question:"Qual app testar primeiro?",options:["TeamChat","Carta","ADM"],votes:[2,1,1],teamId:"tesaka"}],
-  tesakapedia:[{id:"w1",title:"Equipes e Turmas",body:"No LobaiteOS, Turma é Equipe. Cada usuário pertence a uma única equipe permanente."}],
+  tesakapedia:[{id:"w1",title:"Equipes e Turmas",body:"No LobaiteOS, Turma é Equipe. Cada usuário pertence a uma única equipe permanente.",status:"publicado",author:"Sistema"},
+   {id:"w2",title:"Carta e SubAdvancer online",body:"A Carta abre ativa imediatamente quando o SubAdvancer está online.",status:"pendente",author:"Funcionário Tesaka"}],
   tvGrade:[{id:"tv1",title:"Jornal Tesaka",time:"19:00",teamId:"tv"},{id:"tv2",title:"Fast TV — reprise",time:"20:00",teamId:"tv"}],
   tasks:[{id:"t1",title:"Revisar pauta da semana",teamId:"tesaka",assignee:"u-fun-tesaka",createdBy:"u-sub-tesaka",status:"aberta",attachment:""},
          {id:"t2",title:"Conferir lista do Polo Central",teamId:"polos",assignee:"u-fun-polos",createdBy:"u-sub-polos",status:"aberta",attachment:""}],
@@ -6173,6 +6180,10 @@ function lbSeed(){
   teamMsgs:[{id:"tm1",channel:"tesaka",author:"u-sub-tesaka",body:"Bom dia, equipe Tesaka. Pauta revisada hoje.",t:now-600000,reactions:{},thread:[]}],
   connectMsgs:[{id:"cm1",channel:"tesaka",author:"u-sub-tesaka",body:"Canal da equipe Tesaka no Connect (RocketOS).",t:now-600000,reactions:{"👍":1},thread:[]},
                {id:"cm2",channel:"geral",author:"u-adv",body:"Bem-vindos ao Connect fundido com o RocketOS — teste local.",t:now-500000,reactions:{},thread:[]}],
+  portalTables:{"Persona Non Grata":[{id:"pn1",name:"Registro de exemplo",note:"Linha inicial de demonstração",t:now-86400000}],
+   "Casos Evangélicos":[{id:"ce1",name:"Caso de exemplo",note:"Aguardando atualização",t:now-86400000}],
+   "Políticos":[{id:"po1",name:"Nome de exemplo",note:"Registro público de demonstração",t:now-86400000}]},
+  tvEnquetes:[{id:"tve1",question:"Qual programa reprisar no sábado?",options:["Jornal Tesaka","Fast TV"],votes:[3,1],kind:"multipla",answers:[]}],
   audit:[{id:"au1",t:now-7200000,actor:"sistema",action:"Edição de teste inicializada com dados locais"}]};
 }
 let LB=load("lobaite_state",null);
@@ -6267,16 +6278,30 @@ function lbAttachTask(taskId,fileName){
  lbEmit("tarefa.concluida","TeamChat","Tarefa feita: "+task.title,"Arquivo anexado: "+task.attachment,{teamId:task.teamId,app:"teamchat"});
  return{ok:true,task};
 }
+
 function lbOpenCarta(subId){
  const m=lbMe();const sub=LB.users.find(u=>u.id===subId);
  if(!m||!sub)return{ok:false,error:"Usuário não encontrado."};
  if(sub.role!=="SubAdvancer")return{ok:false,error:"Carta é para falar com SubAdvancer."};
- if(!sub.online)return{ok:false,error:"Este SubAdvancer está offline na simulação. Escolha um online para aprovação imediata."};
- let conv=LB.carta.find(c=>c.from===m.id&&c.to===subId&&c.status==="ativa");
- if(!conv){conv={id:uid(),from:m.id,to:subId,status:"ativa",t:Date.now(),messages:[]};LB.carta.unshift(conv)}
+ let conv=LB.carta.find(c=>c.from===m.id&&c.to===subId);
+ if(!conv){conv={id:uid(),from:m.id,to:subId,status:sub.online?"ativa":"espera",t:Date.now(),messages:[]};
+  LB.carta.unshift(conv)}
+ else if(sub.online)conv.status="ativa";
  lbSave();
- lbEmit("carta.aprovada","Carta","Carta aprovada imediatamente","Conversa ativa com "+sub.name+" (SubAdvancer online).",{teamId:sub.teamId,app:"carta"});
+ if(conv.status==="ativa")
+  lbEmit("carta.aprovada","Carta","Carta aprovada imediatamente","Conversa ativa com "+sub.name+" (SubAdvancer online).",{teamId:sub.teamId,app:"carta"});
+ else
+  lbEmit("carta.espera","Carta","Carta em lista de espera",sub.name+" está offline; você já pode escrever enquanto espera.",{teamId:sub.teamId,app:"carta"});
  return{ok:true,conv};
+}
+function lbRequestCarta(){
+ const m=lbMe();if(!m)return{ok:false,error:"Sem sessão."};
+ const online=LB.users.filter(u=>u.role==="SubAdvancer"&&u.online&&u.active);
+ if(!online.length)return{ok:false,error:"Nenhum SubAdvancer online na simulação. Escolha um na lista para entrar na espera escrevendo."};
+ // Sorteio entre online; Funcionário tem preferência de atendimento (simulado e rotulado).
+ const pool=m.role==="Funcionário"?online:online;
+ const sub=pool[Math.floor(Math.random()*pool.length)];
+ return lbOpenCarta(sub.id);
 }
 function lbAddFinance(kind,desc,amount,category,teamId){
  const m=lbMe();amount=Number(amount);
@@ -6323,6 +6348,181 @@ function lbImportState(text){
  if(!st||!Array.isArray(st.users)||!Array.isArray(st.teams)||!Array.isArray(st.finance))return{ok:false,error:"Estado Lobaite inválido: faltam usuários, equipes ou financeiro."};
  LB=st;lbSave();lbUpdateBadge();return{ok:true};
 }
+/* ---------- Permissões de apps (correções 2026-12-11) ---------- */
+function lbCanOpenApp(id){
+ try{
+  const advOnly=["adm","relatorio","despesas","faturamento","contabilidade"];
+  if(!advOnly.includes(id))return true;
+  const m=(typeof lbMe==="function")?lbMe():null;
+  return !!m&&m.role==="Advancer";
+ }catch(e){return false}
+}
+function lbAdvGuard(win,name){
+ if(!lbGuard(win))return false;
+ if(lbIsAdv())return true;
+ win.body.innerHTML=`<div class="start-screen"><h2>Sem acesso</h2>
+ <p class="muted"><strong>${esc(name)}</strong> é somente do <strong>Advancer</strong> no LobaiteOS.</p>
+ <p class="muted small">Você entrou como ${esc(lbMe().name)} (${esc(lbMe().role)} · ${esc(lbTeam(lbMe().teamId).name)}). Este app não aparece no lançador, no dock nem nos atalhos para o seu papel.</p></div>`;
+ return false;
+}
+const lbInitials=name=>String(name||"?").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("")||"?";
+function lbGeraisUsers(){
+ const m=lbMe();if(!m)return[];
+ if(m.role==="Advancer")return LB.users.filter(u=>u.email.endsWith("@mygroup.my"));
+ return LB.users.filter(u=>u.teamId===m.teamId&&u.email.endsWith("@mygroup.my"));
+}
+function lbMigrate(){
+ LB.portalTables=LB.portalTables||{"Persona Non Grata":[{id:"pn1",name:"Registro de exemplo",note:"Linha inicial de demonstração",t:Date.now()-86400000}],
+  "Casos Evangélicos":[{id:"ce1",name:"Caso de exemplo",note:"Aguardando atualização",t:Date.now()-86400000}],
+  "Políticos":[{id:"po1",name:"Nome de exemplo",note:"Registro público de demonstração",t:Date.now()-86400000}]};
+ LB.tvEnquetes=LB.tvEnquetes||[{id:"tve1",question:"Qual programa reprisar no sábado?",options:["Jornal Tesaka","Fast TV"],votes:[3,1],kind:"multipla"}];
+ LB.denuncias.forEach(d=>{if(d.anonymous===undefined)d.anonymous=true;d.body=d.body||d.title});
+ if(!LB.denuncias.some(d=>!d.anonymous))LB.denuncias.push({id:"d2",title:"Relato identificado de demonstração",body:"Preciso de retorno sobre o atendimento.",teamId:"tesaka",status:"pendente",anonymous:false,from:"u-fun-tesaka",t:Date.now()-43200000});
+ LB.tesakapedia.forEach(w=>{w.status=w.status||"publicado"});
+ if(!LB.tesakapedia.some(w=>w.status==="pendente"))LB.tesakapedia.push({id:"w2",title:"Carta e SubAdvancer online",body:"A Carta abre ativa imediatamente quando o SubAdvancer está online.",status:"pendente",author:"Funcionário Tesaka"});
+ LB.enquetes.forEach(q=>{q.kind=q.kind||"multipla";q.answers=q.answers||[]});
+ LB.polos.forEach(p=>{p.location=p.location||p.city});
+ lbSave();
+}
+/* ---------- Institucionais: acesso e ações ---------- */
+const LB_INST_WINDOWS=[
+ ["noticias","📰","Notícias Tesaka","Criar notícia para LoComunite e Tesakapédia","tesaka"],
+ ["vagas","💼","Vagas","Criar vaga para QGroup > Vagas","rh"],
+ ["polos","📍","Polos e Localização","Criar polo e distribuir membros","rh"],
+ ["portal","🏛","Portal Transparência","Persona Non Grata, Casos Evangélicos e Políticos","qgroup"],
+ ["denuncias","🚨","Denúncias","Receber e responder pela Carta","qgroup"],
+ ["tv","📺","TV Singular","Grade FAST TV e enquetes","tv"],
+ ["enquetes","🗳","Enquetes","Enquetes de múltipla escolha ou escrita",""],
+ ["wiki","📚","Tesakapédia","Aprovar tópicos novos ou alterados","tesaka"],
+ ["emails","✉","Criar e-mails .my","@mygroup.my, @tesschool.my e @doctor.my",""]];
+function lbInstAccess(id){
+ const m=lbMe();if(!m)return{ok:false,reason:"Sem sessão."};
+ if(m.role==="Advancer")return{ok:true};
+ const w=LB_INST_WINDOWS.find(x=>x[0]===id);const team=w?w[4]:"";
+ if(!team)return{ok:true};
+ if(m.teamId===team)return{ok:true};
+ return{ok:false,team,reason:`Esta tela institucional é da equipe ${lbTeam(team).name}. Você é da equipe ${lbTeam(m.teamId).name}, por isso ela fica sem acesso, como no LobaiteOS original.`};
+}
+function lbInstDeny(id){const a=lbInstAccess(id);return a.ok?null:{ok:false,error:a.reason}}
+function lbInstCreateNews(title,body){
+ const d=lbInstDeny("noticias");if(d)return d;
+ if(!lbCanPublishNews())return{ok:false,error:"Publica notícia só Advancer ou SubAdvancer da equipe Tesaka."};
+ if(!title||!body)return{ok:false,error:"Escreva título e texto."};
+ const n={id:uid(),title,body,teamId:"tesaka",author:lbMe().name,t:Date.now()};
+ LB.noticias.unshift(n);
+ LB.tesakapedia.unshift({id:uid(),title,body,status:"publicado",author:lbMe().name});
+ lbSave();lbEmit("noticia.publicada","Tesaka Notícias","Notícia publicada: "+title,body,{teamId:"tesaka",app:"locomunite"});
+ return{ok:true,noticia:n};
+}
+function lbInstCreateVaga(title,desc){
+ const d=lbInstDeny("vagas");if(d)return d;
+ if(!title)return{ok:false,error:"Informe o título da vaga."};
+ const v={id:uid(),title,desc:desc||"",teamId:lbMe().teamId,status:"aberta",t:Date.now()};
+ LB.vagas.unshift(v);lbSave();
+ lbEmit("vaga.publicada","QGroup","Vaga publicada: "+title,"Visível em LoComunite > QGroup > Vagas.",{teamId:v.teamId,app:"locomunite"});
+ return{ok:true,vaga:v};
+}
+function lbInstCreatePolo(name,city,location){
+ const d=lbInstDeny("polos");if(d)return d;
+ if(!name)return{ok:false,error:"Informe o nome do polo."};
+ const p={id:uid(),name,city:city||"",location:location||city||"",teamId:"polos",active:true};
+ LB.polos.unshift(p);lbSave();
+ lbEmit("polo.criado","Polos","Polo criado: "+name,"Visível em LoComunite > QGroup > Quem Somos e Pontilhismo.",{teamId:"polos",app:"locomunite"});
+ return{ok:true,polo:p};
+}
+function lbInstDistributeMember(userId,teamId){
+ const d=lbInstDeny("polos");if(d)return d;
+ const u=LB.users.find(x=>x.id===userId);if(!u||!LB.teams.some(t=>t.id===teamId))return{ok:false,error:"Usuário ou equipe inválido."};
+ u.teamId=teamId;lbSave();
+ lbEmit("membro.distribuido","Polos","Membro distribuído: "+u.name,"Nova equipe: "+lbTeam(teamId).name,{teamId,app:"teamchat"});
+ return{ok:true,user:u};
+}
+function lbInstPortalRow(table,name,note){
+ const d=lbInstDeny("portal");if(d)return d;
+ if(!LB.portalTables[table])return{ok:false,error:"Tabela de transparência inválida."};
+ if(!name)return{ok:false,error:"Informe o nome da linha."};
+ const row={id:uid(),name,note:note||"",t:Date.now(),by:lbMe().name};
+ LB.portalTables[table].unshift(row);lbSave();
+ lbEmit("transparencia.linha","Portal da Transparência",table+": "+name,note||"Nova linha na tabela "+table,{teamId:lbMe().teamId,app:"locomunite"});
+ return{ok:true,row};
+}
+function lbInstCreateDenuncia(title,body,anonymous){
+ if(!title)return{ok:false,error:"Descreva a denúncia."};
+ const den={id:uid(),title,body:body||title,teamId:lbMe().teamId,status:"pendente",anonymous:!!anonymous,
+  from:anonymous?null:lbMe().id,t:Date.now()};
+ LB.denuncias.unshift(den);lbSave();
+ lbEmit("denuncia.recebida","Portal da Transparência","Denúncia recebida",anonymous?"Registro anônimo aguardando análise.":"Registro identificado de "+lbMe().name,{teamId:den.teamId,app:"teamchat"});
+ return{ok:true,denuncia:den};
+}
+function lbInstRespondDenuncia(id,text){
+ const d=lbInstDeny("denuncias");if(d)return d;
+ const den=LB.denuncias.find(x=>x.id===id);if(!den)return{ok:false,error:"Denúncia não encontrada."};
+ if(den.anonymous||!den.from)return{ok:false,error:"Denúncia anônima não recebe resposta pela Carta."};
+ if(!text)return{ok:false,error:"Escreva a resposta."};
+ den.status="respondida";den.response=text;
+ let conv=LB.carta.find(c=>c.from===den.from&&c.to===lbMe().id);
+ if(!conv){conv={id:uid(),from:den.from,to:lbMe().id,status:"ativa",t:Date.now(),messages:[]};LB.carta.unshift(conv)}
+ conv.status="ativa";
+ conv.messages.push({id:uid(),author:lbMe().id,body:"Resposta à sua denúncia “"+den.title+"”: "+text,t:Date.now()});
+ lbSave();
+ lbEmit("denuncia.respondida","Carta","Denúncia respondida pela Carta",den.title,{teamId:den.teamId,app:"carta"});
+ return{ok:true,denuncia:den,conv};
+}
+function lbInstTvProgram(title,time){
+ const d=lbInstDeny("tv");if(d)return d;
+ if(!title||!time)return{ok:false,error:"Informe programa e horário."};
+ const g={id:uid(),title,time,teamId:"tv"};LB.tvGrade.push(g);
+ LB.tvGrade.sort((a,b)=>a.time.localeCompare(b.time));lbSave();
+ lbEmit("tv.grade","TV Singular","Grade atualizada: "+time+" "+title,"FAST TV / TV Singular.",{teamId:"tv",app:"teamchat"});
+ return{ok:true,programa:g};
+}
+function lbInstCreateEnquete(question,options,kind,scope){
+ if(!question)return{ok:false,error:"Escreva a pergunta."};
+ const opts=(options||[]).map(x=>String(x).trim()).filter(Boolean);
+ if(kind!=="escrita"&&opts.length<2)return{ok:false,error:"Enquete de múltipla escolha precisa de pelo menos 2 opções."};
+ const q={id:uid(),question,options:opts,votes:opts.map(()=>0),answers:[],kind:kind||"multipla",teamId:lbMe().teamId,author:lbMe().name};
+ if(scope==="tv"){const d=lbInstDeny("tv");if(d)return d;LB.tvEnquetes.unshift(q)}
+ else LB.enquetes.unshift(q);
+ lbSave();lbEmit("enquete.criada",scope==="tv"?"TV Singular":"Enquetes","Enquete criada: "+question,"Responda no TeamChat > Institucionais.",{teamId:q.teamId,app:"teamchat"});
+ return{ok:true,enquete:q};
+}
+function lbInstVoteEnquete(id,choice,scope){
+ const list=scope==="tv"?LB.tvEnquetes:LB.enquetes;
+ const q=list.find(x=>x.id===id);if(!q)return{ok:false,error:"Enquete não encontrada."};
+ if(q.kind==="escrita"){if(!String(choice||"").trim())return{ok:false,error:"Escreva sua resposta."};
+  q.answers=q.answers||[];q.answers.push({author:lbMe().id,body:String(choice).trim(),t:Date.now()})}
+ else{const i=Number(choice);if(!(i>=0&&i<q.options.length))return{ok:false,error:"Opção inválida."};q.votes[i]++}
+ lbSave();return{ok:true,enquete:q};
+}
+function lbInstWikiPropose(title,body){
+ if(!title||!body)return{ok:false,error:"Escreva título e texto do tópico."};
+ const w={id:uid(),title,body,status:"pendente",author:lbMe().name};
+ LB.tesakapedia.unshift(w);lbSave();
+ lbEmit("wiki.topico","Tesakapédia","Tópico aguardando aprovação: "+title,"Equipe Tesaka aprova em Institucionais.",{teamId:"tesaka",app:"teamchat"});
+ return{ok:true,topico:w};
+}
+function lbInstWikiApprove(id){
+ const d=lbInstDeny("wiki");if(d)return d;
+ const w=LB.tesakapedia.find(x=>x.id===id);if(!w)return{ok:false,error:"Tópico não encontrado."};
+ w.status="publicado";lbSave();
+ lbEmit("wiki.aprovado","Tesakapédia","Tópico aprovado: "+w.title,w.body,{teamId:"tesaka",app:"locomunite"});
+ return{ok:true,topico:w};
+}
+function lbInstCreateEmail(name,email,role,teamId){
+ email=String(email||"").trim().toLowerCase();
+ if(!name||!/^[^@\s]+@(mygroup|tesschool|doctor)\.my$/.test(email))
+  return{ok:false,error:"Use @mygroup.my, @tesschool.my ou @doctor.my."};
+ if(LB.users.some(u=>u.email===email))return{ok:false,error:"E-mail já existe."};
+ const domain=email.split("@")[1];
+ const finalRole=domain==="tesschool.my"?(role==="Responsável"?"Responsável":"Funcionário")
+  :domain==="doctor.my"?"Funcionário":(role||"Funcionário");
+ const u={id:uid(),name,email,role:finalRole,teamId:teamId||lbMe().teamId,online:false,active:true};
+ LB.users.push(u);lbSave();
+ lbEmit("email.criado","ADM","Conta .my criada: "+email,
+  domain==="mygroup.my"?"Equipe "+lbTeam(u.teamId).name:"Domínio de outro sistema; não entra no LobaiteOS.",
+  {teamId:u.teamId,app:"adm"});
+ return{ok:true,user:u};
+}
 /* ---------- LoComunite ---------- */
 function buildLoComunite(win){
  if(!lbGuard(win))return;let tab="portal";
@@ -6335,10 +6535,14 @@ function buildLoComunite(win){
    LB.events.filter(e=>lbCanSeeTeam(e.teamId)).map(e=>lbCard(e.title,`<span class="phase-tag">${esc(e.source)}</span> <span class="muted small">${lbWhen(e.t)} · ${esc(lbTeam(e.teamId).name)}</span><p>${esc(e.body)}</p>`)).join("");
    $("[data-sim]",main).onclick=()=>{lbSimulateIncoming("Portal da Transparência");render()};
   }else if(tab==="qgroup"){
-   main.innerHTML="<h3>QGroup</h3>"+LB.alertas.filter(a=>lbCanSeeTeam(a.teamId)).map(a=>lbCard(a.title,`<span class="muted small">${esc(a.status)} · ${lbWhen(a.t)}</span>`)).join("")+
+   main.innerHTML="<h3>QGroup</h3><h4>Alertas</h4>"+LB.alertas.filter(a=>lbCanSeeTeam(a.teamId)).map(a=>lbCard(a.title,`<span class="muted small">${esc(a.status)} · ${lbWhen(a.t)}</span>`)).join("")+
+   "<h4>Vagas</h4>"+LB.vagas.filter(v=>v.status==="aberta").map(v=>lbCard(v.title,`${esc(v.desc||"")} <span class="muted small">equipe ${esc(lbTeam(v.teamId).name)}</span>`)).join("")+
+   "<h4>Quem Somos</h4>"+LB.polos.filter(p=>p.active).map(p=>lbCard(p.name,`${esc(p.city)} · ${esc(p.location||"")}`)).join("")+
+   "<h4>Pontilhismo</h4><p class='muted small'>Pontos e polos no mapa institucional (demonstração local).</p>"+
+   LB.polos.map(p=>lbCard("📍 "+p.name,`${esc(p.location||p.city)} · ${p.active?"ativo":"inativo"}`)).join("")+
    LB.events.filter(e=>e.source==="QGroup"&&lbCanSeeTeam(e.teamId)).map(e=>lbCard(e.title,esc(e.body))).join("");
   }else if(tab==="polos"){
-   main.innerHTML="<h3>Polos</h3>"+LB.polos.map(p=>lbCard(p.name,`${esc(p.city)} · ${p.active?"ativo":"inativo"} · equipe ${esc(lbTeam(p.teamId).name)}`)).join("");
+   main.innerHTML="<h3>Polos</h3>"+LB.polos.map(p=>lbCard(p.name,`${esc(p.city)} · ${esc(p.location||"")} · ${p.active?"ativo":"inativo"} · equipe ${esc(lbTeam(p.teamId).name)}`)).join("");
   }else if(tab==="noticias"){
    main.innerHTML=`<h3>Tesaka Notícias</h3><p class="muted small">Publicar: Advancer ou SubAdvancer da equipe Tesaka. Demais usuários leem.</p>
    ${lbCanPublishNews()?'<div class="composer"><input type="text" data-nt placeholder="Título" style="width:100%"><textarea data-nb rows="3" placeholder="Texto da notícia" style="width:100%"></textarea><button class="btn primary small" data-pub>Publicar</button></div>':""}`+
@@ -6357,152 +6561,332 @@ function buildLoComunite(win){
   }};
  render();logEvent("app","Abriu o LoComunite (teste)");
 }
-/* ---------- TeamChat ---------- */
-function lbMsgList(msgs,channel){
- return msgs.filter(m=>m.channel===channel).slice().reverse().map(m=>lbCard(lbUser(m.author).name,
-  `<span class="muted small">${lbWhen(m.t)}</span><p>${esc(m.body)}</p>`)).join("")||'<p class="muted">Sem mensagens ainda.</p>';
+/* ---------- TeamChat (layout azul do original) ---------- */
+function lbTcShell(win,tabs,active,render,subtitle){
+ win.body.innerHTML=`<div class="tc-app">
+  <div class="tc-head"><div class="tc-logo">💬</div><div><strong>TeamChat</strong>
+   <small>${esc(subtitle||"Equipes, projetos e institucionais")} · teste local</small></div>
+   <span class="tc-me">${esc(lbMe().name)} · ${esc(lbMe().role)} · ${esc(lbTeam(lbMe().teamId).name)}</span></div>
+  <div class="tc-tabs">${tabs.map(t=>`<button class="tc-tab ${t.id===active?"sel":""}" data-tab="${t.id}">${esc(t.label)}</button>`).join("")}</div>
+  <div class="tc-main" data-lb-main></div></div>`;
+ $$("[data-tab]",win.body).forEach(b=>b.onclick=()=>render(b.dataset.tab));
+ return $("[data-lb-main]",win.body);
 }
-function buildTeamChat(win){
- if(!lbGuard(win))return;let tab="conversa",channel=lbMe().teamId,inst="noticias";
- const render=(t=tab)=>{tab=t;const main=lbTabs(win,[
-  {id:"conversa",label:"Conversa"},{id:"projetos",label:"Projetos"},{id:"gerais",label:"Gerais"},
-  {id:"institucionais",label:"Institucionais"},{id:"turmas",label:"Turmas"}],tab,render);
+function lbTcBubbles(msgs,channel){
+ const list=msgs.filter(m=>m.channel===channel).slice().reverse();
+ if(!list.length)return '<p class="muted">Sem mensagens ainda. Escreva a primeira abaixo.</p>';
+ return list.map(m=>{const mine=m.author===lbMe().id;const u=lbUser(m.author);
+  return `<div class="tc-msg ${mine?"mine":""}"><span class="tc-avatar">${esc(lbInitials(u.name))}</span>
+   <div class="tc-bubble"><strong>${esc(u.name)}</strong> <small>${esc(u.role)} · ${lbWhen(m.t)}</small>
+   <p>${esc(m.body)}</p></div></div>`}).join("");
+}
+function lbTcUserRow(u,actions){
+ return `<div class="tc-user"><span class="tc-avatar">${esc(lbInitials(u.name))}</span>
+  <div class="tc-user-info"><strong>${esc(u.name)}</strong>
+  <small>${esc(u.email)} · ${esc(u.role)} · ${esc(lbTeam(u.teamId).name)}</small></div>
+  <span class="tc-presence ${u.online?"on":""}">${u.online?"● online":"○ offline"}</span>
+  <span class="row">${actions||""}</span></div>`;
+}
+function buildTeamChat(win,arg){
+ if(!lbGuard(win))return;
+ let tab=(arg&&arg.tab)||"conversa",channel=(arg&&arg.channel)||lbMe().teamId,inst=null;
+ const render=(t=tab)=>{tab=t;
+  const main=lbTcShell(win,[
+   {id:"conversa",label:"Conversa"},{id:"projetos",label:"Projetos"},{id:"gerais",label:"Gerais"},
+   {id:"institucionais",label:"Institucionais"},{id:"turmas",label:"Turmas"}],tab,render);
   if(tab==="conversa"){
-   const chans=[...lbVisibleTeams().map(x=>({id:x.id,label:"# "+x.name})),{id:"dm-"+lbMe().id,label:"DMs da equipe"}];
-   main.innerHTML=`<div class="row">${chans.map(c=>`<button class="btn small ${channel===c.id?"primary":""}" data-ch="${c.id}">${esc(c.label)}</button>`).join("")}</div>
-   <div data-msgs>${lbMsgList(LB.teamMsgs,channel)}</div>
-   <div class="composer"><textarea data-body rows="2" placeholder="Mensagem como ${esc(lbMe().name)}…" style="width:100%"></textarea>
-   <button class="btn primary small" data-send>Enviar</button></div>`;
+   const chans=[...lbVisibleTeams().map(x=>({id:x.id,label:"# "+x.name})),
+    ...LB.users.filter(u=>u.id!==lbMe().id&&lbCanSeeTeam(u.teamId))
+      .map(u=>({id:"dm:"+[lbMe().id,u.id].sort().join(":"),label:"@ "+u.name}))];
+   if(!chans.some(c=>c.id===channel))channel=chans[0].id;
+   main.innerHTML=`<div class="tc-split"><aside class="tc-side"><h5>CANAIS DA EQUIPE</h5>
+    ${chans.map(c=>`<button class="tc-side-item ${channel===c.id?"sel":""}" data-ch="${esc(c.id)}">${esc(c.label)}</button>`).join("")}
+    <h5>PRESENÇA SIMULADA</h5>${LB.users.filter(u=>lbCanSeeTeam(u.teamId)).map(u=>`<div class="tc-presence-row">${u.online?"🟢":"⚪"} ${esc(u.name)}</div>`).join("")}</aside>
+    <section class="tc-chat"><div class="tc-chat-head">${esc(chans.find(c=>c.id===channel).label)}</div>
+    <div class="tc-msgs">${lbTcBubbles(LB.teamMsgs,channel)}</div>
+    <div class="tc-composer"><textarea data-body rows="2" placeholder="Mensagem como ${esc(lbMe().name)}…"></textarea>
+    <button class="tc-send" data-send>Enviar</button></div></section></div>`;
    $$("[data-ch]",main).forEach(b=>b.onclick=()=>{channel=b.dataset.ch;render()});
    $("[data-send]",main).onclick=()=>{const v=$("[data-body]",main).value.trim();if(!v)return;
     LB.teamMsgs.unshift({id:uid(),channel,author:lbMe().id,body:v,t:Date.now(),reactions:{},thread:[]});lbSave();render()};
   }else if(tab==="projetos"){
    const tasks=LB.tasks.filter(x=>lbCanSeeTeam(x.teamId));
-   main.innerHTML=`<h3>Projetos e tarefas</h3><p class="muted small">Funcionário não cria nem edita tarefa. Anexar arquivo marca a tarefa como feita.</p>
-   ${lbMe().role!=="Funcionário"?`<div class="composer"><input data-tt placeholder="Nova tarefa" style="width:60%">
+   main.innerHTML=`<div class="tc-pane"><h3>Projetos e tarefas</h3>
+   <p class="muted small">Funcionário não cria nem edita tarefa. A tarefa só vira feita quando o arquivo é anexado.</p>
+   ${lbMe().role!=="Funcionário"?`<div class="tc-form"><input data-tt placeholder="Nova tarefa">
      <select data-team>${lbVisibleTeams().map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select>
-     <button class="btn primary small" data-new>Criar tarefa</button></div>`:""}`+
-   tasks.map(x=>lbCard(x.title,`<span class="muted small">${esc(x.status)} · ${esc(lbTeam(x.teamId).name)} · responsável ${esc(lbUser(x.assignee).name)}${x.attachment?" · anexo "+esc(x.attachment):""}</span>`,
-    x.status!=="feita"?`<div class="row"><label class="btn small">Anexar arquivo e concluir<input type="file" hidden data-attach="${x.id}"></label></div>`:"")).join("");
+     <button class="tc-btn" data-new>Criar tarefa</button></div>`:""}
+   ${tasks.map(x=>`<div class="tc-card"><strong>${esc(x.title)}</strong>
+     <small>${esc(x.status)} · ${esc(lbTeam(x.teamId).name)} · responsável ${esc(lbUser(x.assignee).name)}${x.attachment?" · anexo "+esc(x.attachment):""}</small>
+     ${x.status!=="feita"?`<label class="tc-btn ghost">Anexar arquivo e concluir<input type="file" hidden data-attach="${x.id}"></label>`:""}</div>`).join("")||'<p class="muted">Nenhuma tarefa.</p>'}</div>`;
    const nw=$("[data-new]",main);if(nw)nw.onclick=()=>{const v=$("[data-tt]",main).value.trim();if(!v)return;
     const r=lbCreateTask(v,$("[data-team]",main).value,lbMe().id);if(!r.ok)toast(r.error);render()};
    $$("[data-attach]",main).forEach(inp=>inp.onchange=()=>{lbAttachTask(inp.dataset.attach,inp.files[0]?.name||"arquivo.txt");render()});
   }else if(tab==="gerais"){
-   main.innerHTML="<h3>Gerais</h3>"+LB.events.filter(e=>lbCanSeeTeam(e.teamId)).slice(0,30).map(e=>lbCard(e.title,`<span class="muted small">${esc(e.source)} · ${lbWhen(e.t)}</span><p>${esc(e.body)}</p>`)).join("");
+   const users=lbGeraisUsers();
+   main.innerHTML=`<div class="tc-pane"><h3>Gerais — usuários ${lbIsAdv()?"@mygroup.my do sistema":"da equipe "+esc(lbTeam(lbMe().teamId).name)}</h3>
+   <p class="muted small">${users.length} usuário(s) · presença simulada neste teste local.</p>
+   ${users.map(u=>lbTcUserRow(u,
+     u.id!==lbMe().id?`<button class="tc-btn small" data-msg="${u.id}">Mensagem</button>
+     ${u.role==="SubAdvancer"?`<button class="tc-btn small ghost" data-carta="${u.id}">Carta</button>`:""}`:"")).join("")}</div>`;
+   $$("[data-msg]",main).forEach(b=>b.onclick=()=>{channel="dm:"+[lbMe().id,b.dataset.msg].sort().join(":");tab="conversa";render()});
+   $$("[data-carta]",main).forEach(b=>b.onclick=()=>{const r=lbOpenCarta(b.dataset.carta);
+    toast(r.ok?(r.conv.status==="ativa"?"Carta ativa imediatamente.":"Carta em lista de espera; você já pode escrever."):r.error);
+    if(r.ok)openApp("carta",{convId:r.conv.id})});
   }else if(tab==="turmas"){
-   main.innerHTML="<h3>Turmas = Equipes</h3>"+lbVisibleTeams().map(team=>lbCard(team.name,
-    `<p>${esc(team.desc)}</p>`+LB.users.filter(u=>u.teamId===team.id).map(u=>`<div>${u.online?"🟢":"⚪"} ${esc(u.name)} <span class="muted small">${esc(u.role)} · ${esc(u.email)} · presença simulada</span></div>`).join(""))).join("");
+   main.innerHTML=`<div class="tc-pane"><h3>Turmas = Equipes</h3>`+lbVisibleTeams().map(team=>
+    `<div class="tc-card"><strong>${esc(team.name)}</strong><small>${esc(team.desc)}</small>
+     ${LB.users.filter(u=>u.teamId===team.id).map(u=>lbTcUserRow(u)).join("")}</div>`).join("")+"</div>";
   }else{
-   const wins=[["noticias","Notícias"],["vagas","Vagas"],["polos","Polos"],["portal","Portal"],["denuncias","Denúncias"],["tv","TV Singular"],["enquetes","Enquetes"],["wiki","Tesakapédia"],["emails","Criar e-mails .my"]];
-   main.innerHTML=`<h3>Institucionais — serviços do SubAdvancer</h3><div class="lb-grid">${wins.map(w=>`<button class="btn ${inst===w[0]?"primary":""}" data-inst="${w[0]}">${w[1]}</button>`).join("")}</div><div data-inst-body></div>`;
-   $$("[data-inst]",main).forEach(b=>b.onclick=()=>{inst=b.dataset.inst;render()});
-   const body=$("[data-inst-body]",main);
-   if(inst==="noticias")body.innerHTML=LB.noticias.map(n=>lbCard(n.title,esc(n.body))).join("");
-   else if(inst==="vagas")body.innerHTML=LB.vagas.filter(v=>lbCanSeeTeam(v.teamId)).map(v=>lbCard(v.title,esc(lbTeam(v.teamId).name)+" · "+esc(v.status))).join("")+
-     (lbIsAdv()||lbIsSub()?'<div class="composer"><input data-v placeholder="Nova vaga"><button class="btn small primary" data-addv>Publicar vaga</button></div>':""),
-     body.querySelector("[data-addv]")&&(body.querySelector("[data-addv]").onclick=()=>{const v=body.querySelector("[data-v]").value.trim();if(!v)return;
-      LB.vagas.unshift({id:uid(),title:v,teamId:lbMe().teamId,status:"aberta"});lbSave();
-      lbEmit("vaga.publicada","Polos","Vaga publicada: "+v,"Equipe "+lbTeam(lbMe().teamId).name,{app:"teamchat"});render()});
-   else if(inst==="polos")body.innerHTML=LB.polos.map(p=>lbCard(p.name,esc(p.city))).join("");
-   else if(inst==="portal")body.innerHTML=LB.events.filter(e=>lbCanSeeTeam(e.teamId)).map(e=>lbCard(e.title,esc(e.body))).join("");
-   else if(inst==="denuncias")body.innerHTML=LB.denuncias.filter(d=>lbCanSeeTeam(d.teamId)).map(d=>lbCard(d.title,esc(d.status)+(d.anonymous?" · anônima":""))).join("")+
-     '<div class="composer"><input data-d placeholder="Nova denúncia"><button class="btn small primary" data-addd>Enviar denúncia</button></div>',
-     body.querySelector("[data-addd]").onclick=()=>{const v=body.querySelector("[data-d]").value.trim();if(!v)return;
-      LB.denuncias.unshift({id:uid(),title:v,teamId:lbMe().teamId,status:"pendente",anonymous:true,t:Date.now()});lbSave();
-      lbEmit("denuncia.recebida","Portal da Transparência","Denúncia recebida","Registro anônimo aguardando análise.",{app:"teamchat"});render()};
-   else if(inst==="tv")body.innerHTML=LB.tvGrade.map(g=>lbCard(g.time+" — "+g.title,"TV Singular")).join("");
-   else if(inst==="enquetes")body.innerHTML=LB.enquetes.map((q,qi)=>lbCard(q.question,q.options.map((o,oi)=>`<button class="btn small" data-vote="${qi}:${oi}">${esc(o)} (${q.votes[oi]||0})</button>`).join(" "))).join(""),
-     $$("[data-vote]",body).forEach(b=>b.onclick=()=>{const[qi,oi]=b.dataset.vote.split(":").map(Number);LB.enquetes[qi].votes[oi]++;lbSave();render()});
-   else if(inst==="wiki")body.innerHTML=LB.tesakapedia.map(w=>lbCard(w.title,esc(w.body))).join("")+
-     '<div class="composer"><input data-wt placeholder="Título"><textarea data-wb placeholder="Texto" style="width:100%"></textarea><button class="btn small primary" data-addw>Adicionar à Tesakapédia</button></div>',
-     body.querySelector("[data-addw]").onclick=()=>{const t=body.querySelector("[data-wt]").value.trim(),x=body.querySelector("[data-wb]").value.trim();if(!t||!x)return;
-      LB.tesakapedia.unshift({id:uid(),title:t,body:x});lbSave();render()};
-   else body.innerHTML=`<p class="muted">Criar conta demo @mygroup.my neste teste local. Domínios @tesschool.my e @doctor.my pertencem a outros sistemas.</p>
-     <div class="composer"><input data-en placeholder="Nome"><input data-ee placeholder="nome@mygroup.my">
-     <select data-er><option>Funcionário</option><option>SubAdvancer</option></select>
-     <button class="btn small primary" data-adde>Criar e-mail .my</button></div>`,
-     body.querySelector("[data-adde]").onclick=()=>{const name=body.querySelector("[data-en]").value.trim(),email=body.querySelector("[data-ee]").value.trim().toLowerCase();
-      if(!name||!email.endsWith("@mygroup.my"))return toast("Use nome e e-mail @mygroup.my.");
-      if(LB.users.some(u=>u.email===email))return toast("E-mail já existe.");
-      LB.users.push({id:uid(),name,email,role:body.querySelector("[data-er]").value,teamId:lbMe().teamId,online:false,active:true});lbSave();
-      lbEmit("email.criado","ADM","Conta .my criada: "+email,"Equipe "+lbTeam(lbMe().teamId).name,{app:"adm"});render()};
+   if(!inst){
+    main.innerHTML=`<div class="tc-pane"><h3>Institucionais — serviços do SubAdvancer</h3>
+    <p class="muted small">As 9 janelas do original, com trava por equipe. Advancer acessa todas.</p>
+    <div class="tc-inst-grid">${LB_INST_WINDOWS.map(w=>{const a=lbInstAccess(w[0]);
+     return `<button class="tc-inst ${a.ok?"":"locked"}" data-inst="${w[0]}"><span>${w[1]} ${esc(w[2])}</span>
+      <small>${esc(w[3])}${a.ok?"":" · sem acesso para sua equipe"}</small></button>`}).join("")}</div></div>`;
+    $$("[data-inst]",main).forEach(b=>b.onclick=()=>{inst=b.dataset.inst;render()});
+    return;
+   }
+   const w=LB_INST_WINDOWS.find(x=>x[0]===inst);const access=lbInstAccess(inst);
+   const head=`<div class="tc-inst-head"><button class="tc-btn ghost small" data-back>← Institucionais</button>
+     <h3>${w[1]} ${esc(w[2])}</h3></div>`;
+   if(!access.ok){
+    main.innerHTML=`<div class="tc-pane">${head}<div class="tc-denied"><strong>Sem acesso</strong><p>${esc(access.reason)}</p></div></div>`;
+    $("[data-back]",main).onclick=()=>{inst=null;render()};return;
+   }
+   const done=r=>{if(r&&!r.ok)toast(r.error);render()};
+   if(inst==="noticias"){
+    main.innerHTML=`<div class="tc-pane">${head}
+    ${lbCanPublishNews()?`<div class="tc-form col"><input data-nt placeholder="Título da notícia">
+      <textarea data-nb rows="3" placeholder="Texto da notícia"></textarea>
+      <button class="tc-btn" data-pub>Publicar notícia</button></div>`
+     :'<p class="muted small">Publica só Advancer ou SubAdvancer da equipe Tesaka. Você pode ler.</p>'}
+    ${LB.noticias.map(n=>`<div class="tc-card"><strong>${esc(n.title)}</strong>
+      <small>${esc(n.author)} · ${lbWhen(n.t)}</small><p>${esc(n.body)}</p></div>`).join("")}</div>`;
+    const pub=$("[data-pub]",main);if(pub)pub.onclick=()=>done(lbInstCreateNews($("[data-nt]",main).value.trim(),$("[data-nb]",main).value.trim()));
+   }else if(inst==="vagas"){
+    main.innerHTML=`<div class="tc-pane">${head}
+    <div class="tc-form"><input data-vt placeholder="Título da vaga"><input data-vd placeholder="Descrição">
+    <button class="tc-btn" data-add>Publicar vaga</button></div>
+    <p class="muted small">A vaga aparece em LoComunite &gt; QGroup &gt; Vagas.</p>
+    ${LB.vagas.map(v=>`<div class="tc-card"><strong>${esc(v.title)}</strong><small>${esc(lbTeam(v.teamId).name)} · ${esc(v.status)}</small><p>${esc(v.desc||"")}</p></div>`).join("")}</div>`;
+    $("[data-add]",main).onclick=()=>done(lbInstCreateVaga($("[data-vt]",main).value.trim(),$("[data-vd]",main).value.trim()));
+   }else if(inst==="polos"){
+    const semEquipe=LB.users.filter(u=>!u.teamId);
+    main.innerHTML=`<div class="tc-pane">${head}
+    <div class="tc-form"><input data-pn placeholder="Nome do polo"><input data-pc placeholder="Cidade">
+    <input data-pl placeholder="Localização"><button class="tc-btn" data-add>Criar polo</button></div>
+    <p class="muted small">O polo aparece em LoComunite &gt; QGroup &gt; Quem Somos e Pontilhismo.</p>
+    ${LB.polos.map(p=>`<div class="tc-card"><strong>${esc(p.name)}</strong><small>${esc(p.city)} · ${esc(p.location||"")} · ${p.active?"ativo":"inativo"}</small></div>`).join("")}
+    <h4>Distribuição de membros</h4>
+    <div class="tc-form"><select data-du>${LB.users.filter(u=>u.email.endsWith("@mygroup.my")).map(u=>`<option value="${u.id}">${esc(u.name)} (${esc(lbTeam(u.teamId).name)})</option>`).join("")}</select>
+    <select data-dt>${LB.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select>
+    <button class="tc-btn" data-dist>Distribuir</button></div>
+    ${semEquipe.length?`<p class="muted small">${semEquipe.length} usuário(s) sem equipe aguardando distribuição.</p>`:""}</div>`;
+    $("[data-add]",main).onclick=()=>done(lbInstCreatePolo($("[data-pn]",main).value.trim(),$("[data-pc]",main).value.trim(),$("[data-pl]",main).value.trim()));
+    $("[data-dist]",main).onclick=()=>done(lbInstDistributeMember($("[data-du]",main).value,$("[data-dt]",main).value));
+   }else if(inst==="portal"){
+    main.innerHTML=`<div class="tc-pane">${head}
+    ${Object.keys(LB.portalTables).map(table=>`<h4>${esc(table)}</h4>
+      <div class="tc-form"><input data-pn="${esc(table)}" placeholder="Nome"><input data-pnote="${esc(table)}" placeholder="Observação">
+      <button class="tc-btn" data-addrow="${esc(table)}">Adicionar linha</button></div>
+      <table class="tc-table"><tr><th>Nome</th><th>Observação</th><th>Data</th></tr>
+      ${LB.portalTables[table].map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.note)}</td><td>${lbWhen(r.t)}</td></tr>`).join("")}</table>`).join("")}</div>`;
+    $$("[data-addrow]",main).forEach(b=>b.onclick=()=>{const table=b.dataset.addrow;
+     done(lbInstPortalRow(table,main.querySelector(`[data-pn="${table}"]`).value.trim(),main.querySelector(`[data-pnote="${table}"]`).value.trim()))});
+   }else if(inst==="denuncias"){
+    main.innerHTML=`<div class="tc-pane">${head}
+    <div class="tc-form col"><input data-dt placeholder="Título da denúncia">
+    <textarea data-db rows="2" placeholder="Relato"></textarea>
+    <label><input type="checkbox" data-da checked> Denúncia anônima (sem resposta pela Carta)</label>
+    <button class="tc-btn" data-add>Enviar denúncia</button></div>
+    ${LB.denuncias.map(d=>`<div class="tc-card"><strong>${esc(d.title)}</strong>
+      <small>${esc(d.status)} · ${d.anonymous?"anônima":"identificada: "+esc(lbUser(d.from).name)} · ${lbWhen(d.t)}</small>
+      <p>${esc(d.body||"")}</p>
+      ${!d.anonymous&&d.status!=="respondida"?`<div class="tc-form"><input data-resp="${d.id}" placeholder="Resposta pela Carta">
+        <button class="tc-btn small" data-respond="${d.id}">Responder pela Carta</button></div>`
+       :d.anonymous?'<small class="muted">Anônima: não recebe resposta pela Carta.</small>':""}</div>`).join("")}</div>`;
+    $("[data-add]",main).onclick=()=>done(lbInstCreateDenuncia($("[data-dt]",main).value.trim(),$("[data-db]",main).value.trim(),$("[data-da]",main).checked));
+    $$("[data-respond]",main).forEach(b=>b.onclick=()=>done(lbInstRespondDenuncia(b.dataset.respond,main.querySelector(`[data-resp="${b.dataset.respond}"]`).value.trim())));
+   }else if(inst==="tv"){
+    main.innerHTML=`<div class="tc-pane">${head}<h4>Grade de programação FAST TV</h4>
+    <div class="tc-form"><input data-tt type="time" value="21:00"><input data-tp placeholder="Programa">
+    <button class="tc-btn" data-add>Adicionar à grade</button></div>
+    <table class="tc-table"><tr><th>Horário</th><th>Programa</th></tr>
+    ${LB.tvGrade.map(g=>`<tr><td>${esc(g.time)}</td><td>${esc(g.title)}</td></tr>`).join("")}</table>
+    <h4>Enquetes da TV Singular</h4>
+    <div class="tc-form"><input data-eq placeholder="Pergunta"><input data-eo placeholder="Opções separadas por vírgula">
+    <select data-ek><option value="multipla">Múltipla escolha</option><option value="escrita">Escrita</option></select>
+    <button class="tc-btn" data-addeq>Criar enquete TV</button></div>
+    ${LB.tvEnquetes.map(q=>lbTcEnquete(q,"tv")).join("")}</div>`;
+    $("[data-add]",main).onclick=()=>done(lbInstTvProgram($("[data-tp]",main).value.trim(),$("[data-tt]",main).value));
+    $("[data-addeq]",main).onclick=()=>done(lbInstCreateEnquete($("[data-eq]",main).value.trim(),$("[data-eo]",main).value.split(","),$("[data-ek]",main).value,"tv"));
+    lbTcBindEnquetes(main,"tv",render);
+   }else if(inst==="enquetes"){
+    main.innerHTML=`<div class="tc-pane">${head}
+    <p class="muted small">Enquetes respondidas localmente, estilo Taz.AI (simulado e rotulado).</p>
+    <div class="tc-form"><input data-eq placeholder="Pergunta"><input data-eo placeholder="Opções separadas por vírgula">
+    <select data-ek><option value="multipla">Múltipla escolha</option><option value="escrita">Escrita</option></select>
+    <button class="tc-btn" data-addeq>Criar enquete</button></div>
+    ${LB.enquetes.map(q=>lbTcEnquete(q,"geral")).join("")}</div>`;
+    $("[data-addeq]",main).onclick=()=>done(lbInstCreateEnquete($("[data-eq]",main).value.trim(),$("[data-eo]",main).value.split(","),$("[data-ek]",main).value,"geral"));
+    lbTcBindEnquetes(main,"geral",render);
+   }else if(inst==="wiki"){
+    main.innerHTML=`<div class="tc-pane">${head}
+    <div class="tc-form col"><input data-wt placeholder="Título do tópico">
+    <textarea data-wb rows="3" placeholder="Texto do tópico"></textarea>
+    <button class="tc-btn" data-propose>Enviar tópico para aprovação</button></div>
+    <h4>Aguardando aprovação</h4>
+    ${LB.tesakapedia.filter(w=>w.status==="pendente").map(w=>`<div class="tc-card"><strong>${esc(w.title)}</strong>
+      <small>por ${esc(w.author||"")}</small><p>${esc(w.body)}</p>
+      <button class="tc-btn small" data-approve="${w.id}">Aprovar tópico</button></div>`).join("")||'<p class="muted">Nenhum tópico pendente.</p>'}
+    <h4>Publicados</h4>
+    ${LB.tesakapedia.filter(w=>w.status!=="pendente").map(w=>`<div class="tc-card"><strong>${esc(w.title)}</strong><p>${esc(w.body)}</p></div>`).join("")}</div>`;
+    $("[data-propose]",main).onclick=()=>done(lbInstWikiPropose($("[data-wt]",main).value.trim(),$("[data-wb]",main).value.trim()));
+    $$("[data-approve]",main).forEach(b=>b.onclick=()=>done(lbInstWikiApprove(b.dataset.approve)));
+   }else{
+    main.innerHTML=`<div class="tc-pane">${head}
+    <p class="muted small">Cria conta demo local. @mygroup.my entra no LobaiteOS; @tesschool.my e @doctor.my pertencem a TesSchool/TesClinica.</p>
+    <div class="tc-form"><input data-en placeholder="Nome"><input data-ee placeholder="nome@mygroup.my">
+    <select data-er><option>Funcionário</option><option>SubAdvancer</option><option>Responsável</option></select>
+    <select data-et>${LB.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select>
+    <button class="tc-btn" data-add>Criar e-mail .my</button></div>
+    ${LB.users.map(u=>lbTcUserRow(u)).join("")}</div>`;
+    $("[data-add]",main).onclick=()=>done(lbInstCreateEmail($("[data-en]",main).value.trim(),$("[data-ee]",main).value,$("[data-er]",main).value,$("[data-et]",main).value));
+   }
+   const back=$("[data-back]",main);if(back)back.onclick=()=>{inst=null;render()};
   }};
  render();logEvent("app","Abriu o TeamChat (teste)");
 }
-/* ---------- ADM ---------- */
+function lbTcEnquete(q,scope){
+ if(q.kind==="escrita")return `<div class="tc-card"><strong>${esc(q.question)}</strong>
+  <small>Enquete escrita</small>
+  ${(q.answers||[]).map(a=>`<div>✍ ${esc(lbUser(a.author).name)}: ${esc(a.body)}</div>`).join("")}
+  <div class="tc-form"><input data-answer="${q.id}" placeholder="Sua resposta">
+  <button class="tc-btn small" data-vote="${scope}:${q.id}:escrita">Responder</button></div></div>`;
+ return `<div class="tc-card"><strong>${esc(q.question)}</strong><small>Múltipla escolha</small>
+  <div class="row">${q.options.map((o,i)=>`<button class="tc-btn small ghost" data-vote="${scope}:${q.id}:${i}">${esc(o)} (${q.votes[i]||0})</button>`).join("")}</div></div>`;
+}
+function lbTcBindEnquetes(main,scope,render){
+ $$("[data-vote]",main).forEach(b=>b.onclick=()=>{const[s,id,choice]=b.dataset.vote.split(":");
+  const value=choice==="escrita"?main.querySelector(`[data-answer="${id}"]`).value:choice;
+  const r=lbInstVoteEnquete(id,value,s);if(!r.ok)toast(r.error);render()});
+}
+/* ---------- ADM (somente Advancer: Turmas e Usuários) ---------- */
 function buildADM(win){
- if(!lbGuard(win))return;let tab="equipes";
- const tabs=[["equipes","👥","Equipes","Equipes permanentes"],["usuarios","🧑","Usuários","Contas .my e papéis"],
-  ["polos","📍","Polos","Polos ativos"],["vagas","💼","Vagas","Vagas abertas"],["denuncias","🚨","Denúncias","Relatos pendentes"],
-  ["alertas","⚠","Alertas","Alertas ativos"],["noticias","📰","Notícias","Tesaka Notícias"],["enquetes","🗳","Enquetes","Votações"],
-  ["aprovacoes","✅","Aprovações","Pedidos pendentes"],["relatorios","📊","Relatórios","Resumo por equipe"],
-  ["config","⚙","Configurações","Exportar, importar e simulação"],["auditoria","🧾","Auditoria","Registro de ações"]];
+ if(!lbAdvGuard(win,"ADM"))return;let tab="turmas";
  const render=(t=tab)=>{tab=t;
   win.body.innerHTML=`<div class="app-col"><div class="lb-adm-head"><h3 style="margin:0">ADM · NexaOS Lobaite (teste)</h3>
-   <div>${LB.teams.length} Equipes · ${LB.users.length} Usuários · ${LB.polos.length} Polos · ${LB.vagas.filter(v=>v.status==="aberta").length} Vagas ·
-   ${LB.denuncias.filter(d=>d.status==="pendente").length} denúncias pendentes · ${LB.alertas.filter(a=>a.status==="ativo").length} alertas ativos</div>
-   <small>Você: ${esc(lbMe().name)} · ${esc(lbMe().role)} · ${esc(lbTeam(lbMe().teamId).name)}. Travas por papel e equipe aplicadas.</small></div>
-   <div class="lb-adm-grid">${tabs.map(x=>`<button class="lb-adm-tab ${tab===x[0]?"sel":""}" data-tab="${x[0]}"><span>${x[1]} ${x[2]}</span><small>${x[3]}</small></button>`).join("")}</div>
+   <div>${LB.teams.length} Turmas (Equipes) · ${LB.users.filter(u=>u.email.endsWith("@mygroup.my")).length} Usuários @mygroup.my</div>
+   <small>Somente Advancer. As demais funções vivem em TeamChat &gt; Institucionais e no LoComunite.</small></div>
+   <div class="lb-tabs">
+    <button class="btn small ${tab==="turmas"?"primary":""}" data-tab="turmas">👥 Turmas</button>
+    <button class="btn small ${tab==="usuarios"?"primary":""}" data-tab="usuarios">🧑 Usuários</button></div>
    <div class="main-pane" data-lb-main></div></div>`;
   $$("[data-tab]",win.body).forEach(b=>b.onclick=()=>render(b.dataset.tab));
-  const main=$("[data-lb-main]",win.body);const canManage=lbIsAdv()||lbIsSub();
-  if(tab==="equipes")main.innerHTML=lbVisibleTeams().map(team=>lbCard(team.name,`${esc(team.desc)}<br>${LB.users.filter(u=>u.teamId===team.id).length} usuário(s)`)).join("");
-  else if(tab==="usuarios")main.innerHTML=LB.users.filter(u=>lbCanSeeTeam(u.teamId)).map(u=>lbCard(u.name,`${esc(u.email)} · ${esc(u.role)} · ${esc(lbTeam(u.teamId).name)} · ${u.active?"ativo":"desativado"}`,
-    canManage&&lbCanManageTeam(u.teamId)&&u.id!==lbMe().id?`<button class="btn small" data-toggle="${u.id}">${u.active?"Desativar":"Ativar"}</button>`:"")).join(""),
-    $$("[data-toggle]",main).forEach(b=>b.onclick=()=>{const u=LB.users.find(x=>x.id===b.dataset.toggle);u.active=!u.active;lbSave();
-     lbEmit("usuario.alterado","ADM","Usuário "+(u.active?"ativado":"desativado")+": "+u.name,u.email,{teamId:u.teamId,app:"adm"});render()});
-  else if(tab==="polos")main.innerHTML=LB.polos.map(p=>lbCard(p.name,esc(p.city))).join("");
-  else if(tab==="vagas")main.innerHTML=LB.vagas.filter(v=>lbCanSeeTeam(v.teamId)).map(v=>lbCard(v.title,esc(lbTeam(v.teamId).name)+" · "+esc(v.status))).join("");
-  else if(tab==="denuncias")main.innerHTML=LB.denuncias.filter(d=>lbCanSeeTeam(d.teamId)).map(d=>lbCard(d.title,esc(d.status),
-    d.status==="pendente"&&canManage?`<button class="btn small primary" data-res="${d.id}">Marcar analisada</button>`:"")).join(""),
-    $$("[data-res]",main).forEach(b=>b.onclick=()=>{const d=LB.denuncias.find(x=>x.id===b.dataset.res);d.status="analisada";lbSave();
-     lbEmit("denuncia.analisada","Portal da Transparência","Denúncia analisada",d.title,{teamId:d.teamId,app:"adm"});render()});
-  else if(tab==="alertas")main.innerHTML=LB.alertas.filter(a=>lbCanSeeTeam(a.teamId)).map(a=>lbCard(a.title,esc(a.status))).join("")+
-    (canManage?'<div class="composer"><input data-al placeholder="Novo alerta"><button class="btn small primary" data-addal>Publicar alerta</button></div>':""),
-    main.querySelector("[data-addal]")&&(main.querySelector("[data-addal]").onclick=()=>{const v=main.querySelector("[data-al]").value.trim();if(!v)return;
-     LB.alertas.unshift({id:uid(),title:v,teamId:lbMe().teamId,status:"ativo",t:Date.now()});lbSave();
-     lbEmit("alerta.criado","QGroup","Alerta: "+v,"Publicado pelo ADM.",{app:"adm"});render()});
-  else if(tab==="noticias")main.innerHTML=LB.noticias.map(n=>lbCard(n.title,esc(n.body))).join("");
-  else if(tab==="enquetes")main.innerHTML=LB.enquetes.map(q=>lbCard(q.question,q.options.map((o,i)=>esc(o)+": "+(q.votes[i]||0)).join(" · "))).join("");
-  else if(tab==="aprovacoes")main.innerHTML=LB.approvals.filter(a=>lbCanSeeTeam(a.teamId)).map(a=>lbCard(a.title,esc(a.status),
-    a.status==="pendente"&&lbCanManageTeam(a.teamId)?`<button class="btn small primary" data-ok="${a.id}">Aprovar</button> <button class="btn small danger" data-no="${a.id}">Recusar</button>`:"")).join(""),
-    $$("[data-ok]",main).forEach(b=>b.onclick=()=>{lbDecideApproval(b.dataset.ok,"aprovar");render()}),
-    $$("[data-no]",main).forEach(b=>b.onclick=()=>{lbDecideApproval(b.dataset.no,"recusar");render()});
-  else if(tab==="relatorios"){const r=lbReportData("todas");
-    main.innerHTML=lbCard("Resumo das equipes visíveis",`Tarefas ${r.tarefas.feitas}/${r.tarefas.total} feitas · Despesas aprovadas ${lbMoney(r.financeiro.despesasAprovadas)} · A receber ${lbMoney(r.financeiro.aReceber)}`,
-    '<button class="btn small primary" data-openrel>Abrir Relatório</button>'),
-    main.querySelector("[data-openrel]").onclick=()=>openApp("relatorio");}
-  else if(tab==="config")main.innerHTML=`<h3>Configurações do teste</h3>
-    <p class="muted">Estado local separado em <code>nexa_lobaite_*</code>. Exportar/importar prepara a futura ligação com a API real.</p>
-    <div class="row"><button class="btn small" data-export>Exportar estado JSON</button>
-    <label class="btn small">Importar estado JSON<input type="file" accept=".json" hidden data-import></label>
-    <button class="btn small" data-sim>Simular aviso institucional</button>
-    ${lbIsAdv()?'<button class="btn small danger" data-reset>Restaurar dados demo</button>':""}</div>`,
-    main.querySelector("[data-export]").onclick=()=>{download("nexaos-lobaite-estado.json",lbExportState(),"application/json");toast("Estado exportado.")},
-    main.querySelector("[data-import]").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const r=lbImportState(t);toast(r.ok?"Estado importado.":r.error);render()})},
-    main.querySelector("[data-sim]").onclick=()=>{lbSimulateIncoming("Aprovações");render()},
-    main.querySelector("[data-reset]")&&(main.querySelector("[data-reset]").onclick=()=>confirmBox("Restaurar demo","Substituir os dados locais de teste pelos dados iniciais?",[{label:"Cancelar"},{label:"Restaurar",cls:"danger",fn:()=>{LB=lbSeed();lbSave();render()}}]));
-  else main.innerHTML=LB.audit.slice(0,60).map(a=>lbCard(a.action,`<span class="muted small">${esc(a.actor)} · ${lbWhen(a.t)}</span>`)).join("");
- };
+  const main=$("[data-lb-main]",win.body);
+  if(tab==="turmas"){
+   const semEquipe=LB.users.filter(u=>!u.teamId&&u.email.endsWith("@mygroup.my"));
+   main.innerHTML=`<p class="muted small">5 equipes permanentes, sem excluir nem renomear. Turma = Equipe, 1 usuário = 1 equipe.</p>`+
+   LB.teams.map(team=>{const members=LB.users.filter(u=>u.teamId===team.id);
+    const gerente=members.find(u=>u.role==="SubAdvancer");
+    return lbCard(team.name,`<p>${esc(team.desc)}</p>
+     <small>Gerente: ${gerente?esc(gerente.name):"—"} · ${members.length} membro(s)</small>`+
+     members.map(u=>`<div>${u.online?"🟢":"⚪"} ${esc(u.name)} <span class="muted small">${esc(u.role)} · ${esc(u.email)}${u.active?"":" · desativado"}</span></div>`).join(""))}).join("")+
+   `<h4>Usuários sem equipe</h4>`+(semEquipe.length?semEquipe.map(u=>lbCard(u.name,esc(u.email),
+     `<span class="row"><select data-alloc-team="${u.id}">${LB.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select>
+      <button class="btn small primary" data-alloc="${u.id}">Alocar</button></span>`)).join("")
+    :'<p class="muted">Nenhum usuário sem equipe.</p>');
+   $$("[data-alloc]",main).forEach(b=>b.onclick=()=>{
+    const r=lbInstDistributeMember(b.dataset.alloc,main.querySelector(`[data-alloc-team="${b.dataset.alloc}"]`).value);
+    if(!r.ok)toast(r.error);render()});
+  }else{
+   main.innerHTML=`<div class="composer"><input data-un placeholder="Nome">
+    <input data-ue placeholder="nome@mygroup.my">
+    <select data-ur><option>Funcionário</option><option>SubAdvancer</option><option>Advancer</option></select>
+    <select data-ut>${LB.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select>
+    <button class="btn small primary" data-create>Criar usuário demo</button></div>
+   <table class="tc-table"><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th>Equipe</th><th>Status</th><th></th></tr>
+   ${LB.users.filter(u=>u.email.endsWith("@mygroup.my")).map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td>
+     <td>${esc(u.role)}</td><td>${esc(lbTeam(u.teamId).name)}</td><td>${u.active?"ativo":"desativado"}</td>
+     <td>${u.id!==lbMe().id?`<button class="btn small" data-toggle="${u.id}">${u.active?"Desativar":"Ativar"}</button>`:""}</td></tr>`).join("")}</table>
+   <h4>Estado do teste</h4>
+   <div class="row"><button class="btn small" data-export>Exportar estado JSON</button>
+   <label class="btn small">Importar estado JSON<input type="file" accept=".json" hidden data-import></label>
+   <button class="btn small" data-sim>Simular aviso institucional</button>
+   <button class="btn small danger" data-reset>Restaurar dados demo</button></div>`;
+   $("[data-create]",main).onclick=()=>{
+    const r=lbInstCreateEmail($("[data-un]",main).value.trim(),$("[data-ue]",main).value,$("[data-ur]",main).value,$("[data-ut]",main).value);
+    if(!r.ok)toast(r.error);render()};
+   $$("[data-toggle]",main).forEach(b=>b.onclick=()=>{const u=LB.users.find(x=>x.id===b.dataset.toggle);
+    u.active=!u.active;lbSave();
+    lbEmit("usuario.alterado","ADM","Usuário "+(u.active?"ativado":"desativado")+": "+u.name,u.email,{teamId:u.teamId,app:"adm"});render()});
+   $("[data-export]",main).onclick=()=>{download("nexaos-lobaite-estado.json",lbExportState(),"application/json");toast("Estado exportado.")};
+   $("[data-import]",main).onchange=e=>{const f=e.target.files[0];if(!f)return;
+    f.text().then(t=>{const r=lbImportState(t);toast(r.ok?"Estado importado.":r.error);render()})};
+   $("[data-sim]",main).onclick=()=>{lbSimulateIncoming("Aprovações");render()};
+   $("[data-reset]",main).onclick=()=>confirmBox("Restaurar demo","Substituir os dados locais de teste pelos dados iniciais?",
+    [{label:"Cancelar"},{label:"Restaurar",cls:"danger",fn:()=>{LB=lbSeed();lbMigrate();render()}}]);
+  }};
  render();logEvent("app","Abriu o ADM (teste)");
 }
-/* ---------- Carta ---------- */
-function buildCarta(win){
- if(!lbGuard(win))return;let active=LB.carta.find(c=>c.from===lbMe().id)?.id||"";
- const render=()=>{const main=lbTabs(win,[{id:"carta",label:"Carta"}], "carta",render);
+/* ---------- Carta (layout do original) ---------- */
+function buildCarta(win,arg){
+ if(!lbGuard(win))return;
+ let active=(arg&&arg.convId)||LB.carta.find(c=>c.from===lbMe().id||c.to===lbMe().id)?.id||"";
+ const render=()=>{
   const subs=LB.users.filter(u=>u.role==="SubAdvancer");
-  const conv=LB.carta.find(c=>c.id===active);
-  main.innerHTML=`<h3>Carta</h3><p class="muted">SubAdvancer online: conversa abre ativa imediatamente, sem espera. Respostas são simuladas e rotuladas neste teste.</p>
-  <div class="lb-grid">${subs.map(u=>`<button class="btn" data-sub="${u.id}">${u.online?"🟢":"⚪"} ${esc(u.name)}<br><small>${esc(lbTeam(u.teamId).name)}${u.online?" · online":" · offline"}</small></button>`).join("")}</div>
-  ${conv?`<h4>Conversa ativa com ${esc(lbUser(conv.to).name)}</h4><div>${conv.messages.map(m=>lbCard(lbUser(m.author).name,`<span class="muted small">${lbWhen(m.t)}</span><p>${esc(m.body)}</p>`)).join("")}</div>
-  <div class="composer"><textarea data-body rows="2" style="width:100%" placeholder="Escreva sua carta…"></textarea>
-  <button class="btn primary small" data-send>Enviar</button></div>`:'<p class="muted">Escolha um SubAdvancer online.</p>'}`;
-  $$("[data-sub]",main).forEach(b=>b.onclick=()=>{const r=lbOpenCarta(b.dataset.sub);if(!r.ok)return toast(r.error);active=r.conv.id;render()});
-  const send=$("[data-send]",main);if(send)send.onclick=()=>{const v=$("[data-body]",main).value.trim();if(!v)return;
+  const convs=LB.carta.filter(c=>c.from===lbMe().id||c.to===lbMe().id);
+  const conv=LB.carta.find(c=>c.id===active)||convs[0];
+  if(conv)active=conv.id;
+  const other=conv?(conv.from===lbMe().id?lbUser(conv.to):lbUser(conv.from)):null;
+  win.body.innerHTML=`<div class="carta-app">
+   <aside class="carta-side"><div class="carta-side-head"><strong>✉ Carta</strong>
+    <small>Fale direto com um SubAdvancer</small></div>
+    <button class="tc-btn carta-call" data-call>Falar com SubAdvancer online</button>
+    <h5>CONVERSAS</h5>
+    ${convs.map(c=>{const o=c.from===lbMe().id?lbUser(c.to):lbUser(c.from);
+     const last=c.messages[c.messages.length-1];
+     return `<button class="carta-conv ${conv&&c.id===conv.id?"sel":""}" data-conv="${c.id}">
+      <span class="tc-avatar">${esc(lbInitials(o.name))}</span>
+      <span><strong>${esc(o.name)}</strong><small>${esc(lbTeam(o.teamId).name)} · ${c.status==="ativa"?"conversa ativa":"lista de espera"}</small>
+      <small>${esc(last?last.body.slice(0,42):"Sem mensagens")}</small></span></button>`}).join("")||'<p class="muted small">Nenhuma conversa ainda.</p>'}
+    <h5>SUBADVANCERS</h5>
+    ${subs.map(u=>`<button class="carta-conv" data-sub="${u.id}">
+      <span class="tc-avatar">${esc(lbInitials(u.name))}</span>
+      <span><strong>${esc(u.name)}</strong><small>${esc(lbTeam(u.teamId).name)} · ${u.online?"🟢 online, aprova na hora":"⚪ offline, lista de espera"}</small></span></button>`).join("")}
+   </aside>
+   <section class="carta-main">
+   ${conv?`<div class="carta-head"><span class="tc-avatar">${esc(lbInitials(other.name))}</span>
+     <div><strong>${esc(other.name)}</strong>
+     <small>${esc(other.role)} · equipe ${esc(lbTeam(other.teamId).name)} · ${other.online?"🟢 online":"⚪ offline"} ·
+     ${conv.status==="ativa"?"conversa ativa":"lista de espera, você já pode escrever"}</small></div></div>
+    <div class="carta-msgs">${conv.messages.map(m=>{const mine=m.author===lbMe().id;
+      return `<div class="tc-msg ${mine?"mine":""}"><span class="tc-avatar">${esc(lbInitials(lbUser(m.author).name))}</span>
+       <div class="tc-bubble"><strong>${esc(lbUser(m.author).name)}</strong> <small>${lbWhen(m.t)}</small>
+       <p>${esc(m.body)}</p></div></div>`}).join("")||'<p class="muted">Escreva a primeira mensagem abaixo.</p>'}</div>
+    <div class="carta-foot"><div class="tc-composer"><textarea data-body rows="2" placeholder="Escreva sua carta…"></textarea>
+     <button class="tc-send" data-send>Enviar</button></div>
+     <small>Sem convite: a conversa com SubAdvancer online abre ativa imediatamente. Respostas são simuladas neste teste local.</small></div>`
+   :`<div class="carta-empty"><h3>Carta</h3><p class="muted">Escolha um SubAdvancer ao lado ou toque em
+     “Falar com SubAdvancer online”. Sem convite, sem espera quando ele está online.</p></div>`}
+   </section></div>`;
+  $$("[data-conv]",win.body).forEach(b=>b.onclick=()=>{active=b.dataset.conv;render()});
+  $$("[data-sub]",win.body).forEach(b=>b.onclick=()=>{const r=lbOpenCarta(b.dataset.sub);
+   if(!r.ok)return toast(r.error);active=r.conv.id;
+   toast(r.conv.status==="ativa"?"Carta aprovada imediatamente.":"Você entrou na lista de espera e já pode escrever.");render()});
+  $("[data-call]",win.body).onclick=()=>{const r=lbRequestCarta();
+   if(!r.ok)return toast(r.error);active=r.conv.id;
+   toast("Atendimento com "+lbUser(r.conv.to).name+" aprovado imediatamente.");render()};
+  const send=$("[data-send]",win.body);
+  if(send)send.onclick=()=>{const v=$("[data-body]",win.body).value.trim();if(!v||!conv)return;
    conv.messages.push({id:uid(),author:lbMe().id,body:v,t:Date.now()});lbSave();
-   lbEmit("carta.mensagem","Carta","Nova mensagem de Carta","Para "+lbUser(conv.to).name,{teamId:lbUser(conv.to).teamId,app:"carta",toast:false});
-   render();setTimeout(()=>{conv.messages.push({id:uid(),author:conv.to,body:"Recebido. Vou verificar e retorno por aqui. (resposta simulada local)",t:Date.now()});lbSave();
-    if(document.body.contains(win.body))render()},900)};
+   lbEmit("carta.mensagem","Carta","Nova mensagem de Carta","Para "+other.name,
+    {teamId:other.teamId,app:"carta",toast:false});
+   render();
+   if(conv.status==="ativa")setTimeout(()=>{conv.messages.push({id:uid(),author:other.id,
+     body:"Recebido. Vou verificar e retorno por aqui. (resposta simulada local)",t:Date.now()});lbSave();
+     if(document.body.contains(win.body))render()},900)};
  };
  render();logEvent("app","Abriu a Carta (teste)");
 }
@@ -6522,69 +6906,95 @@ function buildNotificacao(win){
  };
  render();logEvent("app","Abriu Notificação (teste)");
 }
-/* ---------- Relatório ---------- */
+/* ---------- Relatório e financeiro básico (somente Advancer) ---------- */
+function lbBasicShell(win,title){
+ win.body.innerHTML=`<div class="app-col"><div class="fin-head"><strong>${esc(title)}</strong>
+  <small>Somente Advancer · teste local</small></div>
+  <div class="main-pane" data-lb-main></div></div>`;
+ return $("[data-lb-main]",win.body);
+}
+function lbFinTable(entries,extra){
+ if(!entries.length)return '<p class="muted">Nenhum lançamento.</p>';
+ return `<table class="tc-table"><tr><th>Descrição</th><th>Tipo</th><th>Equipe</th><th>Status</th><th>Valor</th><th></th></tr>
+ ${entries.map(f=>`<tr><td>${esc(f.desc)}<br><small>${esc(f.category)} · ${esc(f.account)}</small></td>
+  <td>${esc(f.kind)}</td><td>${esc(lbTeam(f.teamId).name)}</td><td>${esc(f.status)}</td>
+  <td>${lbMoney(f.amount)}</td><td>${extra?extra(f):""}</td></tr>`).join("")}</table>`;
+}
+function lbFinForm(main,kind,render){
+ const form=document.createElement("div");form.className="tc-form";
+ form.innerHTML=`<input data-desc placeholder="Descrição">
+  <input data-amount type="number" min="0" step="0.01" placeholder="Valor">
+  <input data-cat placeholder="Categoria">
+  <select data-team>${LB.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select>
+  <button class="tc-btn" data-add>Registrar</button>`;
+ main.append(form);
+ form.querySelector("[data-add]").onclick=()=>{
+  const r=lbAddFinance(kind,form.querySelector("[data-desc]").value.trim(),
+   form.querySelector("[data-amount]").value,form.querySelector("[data-cat]").value.trim(),
+   form.querySelector("[data-team]").value);
+  if(!r.ok)return toast(r.error);render()};
+}
 function buildRelatorio(win){
- if(!lbGuard(win))return;let team="todas";
- const render=()=>{const main=lbTabs(win,[{id:"r",label:"Relatório"}],"r",render);const r=lbReportData(team);
-  const html=`<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório NexaOS Lobaite</title><body style="font-family:sans-serif;padding:32px"><h1>Relatório NexaOS Lobaite (teste)</h1><p>Gerado em ${esc(r.geradoEm)} · Equipes: ${esc(r.equipes.join(", "))}</p><h2>Tarefas</h2><p>${r.tarefas.feitas} de ${r.tarefas.total} feitas</p><h2>Financeiro</h2><p>Receitas ${lbMoney(r.financeiro.receitas)} · Despesas aprovadas ${lbMoney(r.financeiro.despesasAprovadas)} · A receber ${lbMoney(r.financeiro.aReceber)}</p><h2>Carta e aprovações</h2><p>${r.carta} conversa(s) de Carta · ${r.aprovacoes.length} aprovação(ões)</p></body></html>`;
-  main.innerHTML=`<div class="row"><select data-team><option value="todas">Todas as equipes visíveis</option>
-   ${lbVisibleTeams().map(t=>`<option value="${t.id}" ${team===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select>
-   <button class="btn small" data-html>Exportar HTML</button><button class="btn small" data-json>Exportar JSON</button>
-   <button class="btn small" data-files>Salvar nos Files</button><button class="btn small" data-pdf>Abrir no PDF</button></div>
-   ${lbCard("Tarefas",`${r.tarefas.feitas} de ${r.tarefas.total} feitas`)}
-   ${lbCard("Financeiro",`Receitas ${lbMoney(r.financeiro.receitas)} · Despesas aprovadas ${lbMoney(r.financeiro.despesasAprovadas)} · A receber ${lbMoney(r.financeiro.aReceber)}`)}
-   ${lbCard("Carta, aprovações e transparência",`${r.carta} conversa(s) · ${r.aprovacoes.length} aprovação(ões) · ${r.transparencia.length} registro(s) recentes`)}`;
+ if(!lbAdvGuard(win,"Relatório"))return;let team="todas";
+ const render=()=>{const main=lbBasicShell(win,"Relatório");const r=lbReportData(team);
+  const html=`<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório NexaOS Lobaite</title><body style="font-family:sans-serif;padding:32px"><h1>Relatório NexaOS Lobaite (teste)</h1><p>Equipes: ${esc(r.equipes.join(", "))}</p><p>Tarefas: ${r.tarefas.feitas}/${r.tarefas.total}</p><p>Receitas ${lbMoney(r.financeiro.receitas)} · Despesas aprovadas ${lbMoney(r.financeiro.despesasAprovadas)} · A receber ${lbMoney(r.financeiro.aReceber)}</p></body></html>`;
+  main.innerHTML=`<div class="tc-form"><select data-team><option value="todas">Todas as equipes</option>
+   ${LB.teams.map(t=>`<option value="${t.id}" ${team===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select>
+   <button class="btn small" data-html>Exportar HTML</button>
+   <button class="btn small" data-json>Exportar JSON</button>
+   <button class="btn small" data-files>Salvar nos Files</button></div>
+  <table class="tc-table"><tr><th>Resumo</th><th>Valor</th></tr>
+  <tr><td>Equipes</td><td>${esc(r.equipes.join(", "))}</td></tr>
+  <tr><td>Tarefas feitas</td><td>${r.tarefas.feitas} de ${r.tarefas.total}</td></tr>
+  <tr><td>Receitas</td><td>${lbMoney(r.financeiro.receitas)}</td></tr>
+  <tr><td>Despesas aprovadas</td><td>${lbMoney(r.financeiro.despesasAprovadas)}</td></tr>
+  <tr><td>A receber</td><td>${lbMoney(r.financeiro.aReceber)}</td></tr>
+  <tr><td>Conversas de Carta</td><td>${r.carta}</td></tr>
+  <tr><td>Aprovações</td><td>${r.aprovacoes.length}</td></tr>
+  <tr><td>Registros de transparência</td><td>${r.transparencia.length}</td></tr></table>
+  <h4>Lançamentos</h4>${lbFinTable(r.financeiro.lancamentos)}`;
   $("[data-team]",main).onchange=e=>{team=e.target.value;render()};
   $("[data-html]",main).onclick=()=>download("relatorio-lobaite.html",html,"text/html");
   $("[data-json]",main).onclick=()=>download("relatorio-lobaite.json",JSON.stringify(r,null,2),"application/json");
-  $("[data-files]",main).onclick=()=>{writeFileAt(["Documents","Relatorio-Lobaite.html"],html);toast("Salvo em Documents/Relatorio-Lobaite.html")};
-  $("[data-pdf]",main).onclick=()=>{writeFileAt(["Documents","Relatorio-Lobaite.txt"],
-   `Relatório NexaOS Lobaite (teste)\nEquipes: ${r.equipes.join(", ")}\nTarefas: ${r.tarefas.feitas}/${r.tarefas.total}\nReceitas: ${lbMoney(r.financeiro.receitas)}\nDespesas aprovadas: ${lbMoney(r.financeiro.despesasAprovadas)}\nA receber: ${lbMoney(r.financeiro.aReceber)}\n`);
-   openApp("pdf",["Documents","Relatorio-Lobaite.txt"])};
+  $("[data-files]",main).onclick=()=>{writeFileAt(["Documents","Relatorio-Lobaite.html"],html);
+   toast("Salvo em Documents/Relatorio-Lobaite.html")};
  };
  render();logEvent("app","Abriu Relatório (teste)");
 }
-/* ---------- Financeiro compartilhado ---------- */
-function lbFinanceForm(main,kind,render){
- main.innerHTML+=`<div class="composer"><input data-desc placeholder="Descrição" style="width:40%">
- <input data-amount type="number" min="0" step="0.01" placeholder="Valor">
- <input data-cat placeholder="Categoria">
- <select data-team>${lbVisibleTeams().map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select>
- <button class="btn primary small" data-add>Registrar</button></div>`;
- $("[data-add]",main).onclick=()=>{const r=lbAddFinance(kind,$("[data-desc]",main).value.trim(),$("[data-amount]",main).value,$("[data-cat]",main).value.trim(),$("[data-team]",main).value);
-  if(!r.ok)return toast(r.error);render()};
-}
-function lbFinanceList(entries,extra){
- return entries.length?entries.map(f=>lbCard(f.desc,`<span class="muted small">${esc(f.kind)} · ${esc(f.status)} · ${esc(lbTeam(f.teamId).name)} · ${esc(f.account)}</span><p><strong>${lbMoney(f.amount)}</strong> · ${esc(f.category)}</p>`,extra?extra(f):"")).join(""):'<p class="muted">Nenhum lançamento.</p>';
-}
 function buildContabilidade(win){
- if(!lbGuard(win))return;
- const render=()=>{const main=lbTabs(win,[{id:"c",label:"Contabilidade"}],"c",render);
-  const entries=LB.finance.filter(f=>lbCanSeeTeam(f.teamId));
-  const balances=LB.accounts.map(acc=>{const total=entries.filter(f=>f.account===acc&&["paga","aprovada","aberta"].includes(f.status)).reduce((s,f)=>s+(f.kind==="despesa"?-f.amount:f.amount),0);
-   return lbCard(acc,lbMoney(total))}).join("");
-  main.innerHTML=`<h3>Balancete (lançamentos compartilhados)</h3><div class="lb-grid">${balances}</div><h3>Lançamentos</h3>`+lbFinanceList(entries);
-  if(lbIsAdv()||lbIsSub())lbFinanceForm(main,"receita",render);
- };
+ if(!lbAdvGuard(win,"Contabilidade"))return;
+ const render=()=>{const main=lbBasicShell(win,"Contabilidade");
+  const entries=LB.finance;
+  main.innerHTML=`<h4>Balancete simples</h4>
+  <table class="tc-table"><tr><th>Conta</th><th>Saldo</th></tr>
+  ${LB.accounts.map(acc=>{const total=entries.filter(f=>f.account===acc&&["paga","aprovada","aberta"].includes(f.status))
+    .reduce((s,f)=>s+(f.kind==="despesa"?-f.amount:f.amount),0);
+   return `<tr><td>${esc(acc)}</td><td>${lbMoney(total)}</td></tr>`}).join("")}</table>
+  <h4>Lançamentos compartilhados</h4>${lbFinTable(entries)}`;
+  lbFinForm(main,"receita",render)};
  render();logEvent("app","Abriu Contabilidade (teste)");
 }
 function buildDespesas(win){
- if(!lbGuard(win))return;
- const render=()=>{const main=lbTabs(win,[{id:"d",label:"Despesas"}],"d",render);
-  main.innerHTML="<h3>Despesas</h3><p class='muted small'>Despesa de Funcionário nasce pendente e gera aprovação no LoComunite/ADM e registro de transparência.</p>"+
-   lbFinanceList(LB.finance.filter(f=>f.kind==="despesa"&&lbCanSeeTeam(f.teamId)));
-  lbFinanceForm(main,"despesa",render)};
+ if(!lbAdvGuard(win,"Despesas"))return;
+ const render=()=>{const main=lbBasicShell(win,"Despesas");
+  const list=LB.finance.filter(f=>f.kind==="despesa");
+  main.innerHTML=`<p>Total aprovado: <strong>${lbMoney(list.filter(f=>f.status==="aprovada").reduce((s,f)=>s+f.amount,0))}</strong>
+   · Pendente: <strong>${lbMoney(list.filter(f=>f.status==="pendente").reduce((s,f)=>s+f.amount,0))}</strong></p>
+   ${lbFinTable(list)}`;
+  lbFinForm(main,"despesa",render)};
  render();logEvent("app","Abriu Despesas (teste)");
 }
 function buildFaturamento(win){
- if(!lbGuard(win))return;
- const render=()=>{const main=lbTabs(win,[{id:"f",label:"Faturamento"}],"f",render);
-  const inv=LB.finance.filter(f=>f.kind==="fatura"&&lbCanSeeTeam(f.teamId));
-  main.innerHTML=`<h3>Faturamento</h3><p>Total a receber: <strong>${lbMoney(inv.filter(f=>f.status==="aberta").reduce((s,f)=>s+f.amount,0))}</strong></p>`+
-   lbFinanceList(inv,f=>f.status==="aberta"&&lbCanManageTeam(f.teamId)?`<button class="btn small primary" data-pay="${f.id}">Dar baixa</button>`:"");
-  $$("[data-pay]",main).forEach(b=>b.onclick=()=>{const f=LB.finance.find(x=>x.id===b.dataset.pay);f.status="paga";f.account="Receitas";lbSave();
-   lbEmit("fatura.baixada","Faturamento","Fatura baixada: "+f.desc,lbMoney(f.amount)+" refletido na Contabilidade.",{teamId:f.teamId,app:"faturamento"});render()});
-  lbFinanceForm(main,"fatura",render)};
+ if(!lbAdvGuard(win,"Faturamento"))return;
+ const render=()=>{const main=lbBasicShell(win,"Faturamento");
+  const inv=LB.finance.filter(f=>f.kind==="fatura");
+  main.innerHTML=`<p>Total a receber: <strong>${lbMoney(inv.filter(f=>f.status==="aberta").reduce((s,f)=>s+f.amount,0))}</strong></p>
+   ${lbFinTable(inv,f=>f.status==="aberta"?`<button class="btn small primary" data-pay="${f.id}">Dar baixa</button>`:"")}`;
+  $$("[data-pay]",main).forEach(b=>b.onclick=()=>{const f=LB.finance.find(x=>x.id===b.dataset.pay);
+   f.status="paga";f.account="Receitas";lbSave();
+   lbEmit("fatura.baixada","Faturamento","Fatura baixada: "+f.desc,
+    lbMoney(f.amount)+" refletido na Contabilidade.",{teamId:f.teamId,app:"faturamento"});render()});
+  lbFinForm(main,"fatura",render)};
  render();logEvent("app","Abriu Faturamento (teste)");
 }
 /* ---------- Connect (RocketOS) ---------- */
@@ -6619,10 +7029,16 @@ function buildConnectRocket(win){
  };
  render();logEvent("app","Abriu Connect (RocketOS) (teste)");
 }
+lbMigrate();
 window.__LB_TEST__={get state(){return LB},login:lbLogin,validateLogin:lbValidateLogin,me:lbMe,
  createTask:lbCreateTask,attachTask:lbAttachTask,openCarta:lbOpenCarta,addFinance:lbAddFinance,
  decideApproval:lbDecideApproval,report:lbReportData,exportState:lbExportState,importState:lbImportState,
- simulateIncoming:lbSimulateIncoming,emit:lbEmit};
+ simulateIncoming:lbSimulateIncoming,emit:lbEmit,canOpenApp:lbCanOpenApp,geraisUsers:lbGeraisUsers,
+ instAccess:lbInstAccess,instNews:lbInstCreateNews,instVaga:lbInstCreateVaga,instPolo:lbInstCreatePolo,
+ instDistribute:lbInstDistributeMember,instPortalRow:lbInstPortalRow,instDenuncia:lbInstCreateDenuncia,
+ instRespondDenuncia:lbInstRespondDenuncia,instTv:lbInstTvProgram,instEnquete:lbInstCreateEnquete,
+ instVote:lbInstVoteEnquete,instWikiPropose:lbInstWikiPropose,instWikiApprove:lbInstWikiApprove,
+ instEmail:lbInstCreateEmail,requestCarta:lbRequestCarta};
 
 /* ---------- Inicialização ---------- */
 function enterDesktop(){
