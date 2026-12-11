@@ -408,3 +408,24 @@ nem servidor; sincronização/comunidade/e-mail reais exigiriam backend.
 - Connect/Mail/Workspaces: dados locais em `localStorage`, sem conta,
   sem sincronização e sem outras pessoas. Exportar JSON (Connect e
   projetos) e `.eml` (Mail) é o jeito de levar os dados.
+
+## Edição Lobaite (teste) — `lobaite/`
+
+Versão de **teste**, separada do 7Play/LobaiteOS original, publicada no mesmo
+site em `/lobaite/` com link para alternar com o NexaOS da raiz. Dados locais
+de demonstração (prefixo `nexa_lobaite_`), login por e-mail `@mygroup.my` com
+contas demo por papel/equipe e sem convidado; `@tesschool.my` e
+`@doctor.my` são recusados com explicação, e Responsável não entra.
+
+Mantém todos os apps do NexaOS (PDF e Code são os do Nexa; nada de
+duplicados) e adiciona LoComunite, TeamChat (5 abas, Institucionais com as 9
+janelas), ADM (12 abas), Carta (SubAdvancer online aprova na hora),
+Notificação, Relatório, Contabilidade, Despesas e Faturamento com financeiro
+compartilhado. O Connect é fundido com o RocketOS: aparência do Connect,
+canais por Equipe/Turma, DMs, tópicos, reações e presença simulada.
+
+Tudo o que acontece nos apps gera registro no Portal da Transparência e
+notificação, e avisos institucionais simulados entram pelo mesmo barramento
+local rotulado — **não** há ligação com servidor real nesta edição. O desenho
+para ligar na API futura está em `lobaite/ADAPTADOR.md`. O `NexaOS.zip` do
+repositório inclui raiz + `lobaite/` e é atualizado a cada versão.
