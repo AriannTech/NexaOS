@@ -1,4 +1,4 @@
-# Nexa OS — fase 4
+# Nexa OS — fase 5
 
 Sistema operacional web **original**, inspirado na exploração de um sistema
 web de referência. Sem marca, logo, papel de parede, textos ou código de
@@ -19,7 +19,7 @@ separado do 7OS/Tesaka.
 - Para regenerar o arquivo único depois de editar as fontes:
   `python3 build.py`.
 
-## O que funciona de verdade (fases 1, 2, 3 e 4)
+## O que funciona de verdade (fases 1 a 5)
 
 - **Esqueleto:** splash, boas-vindas com convidado local, desktop com
   papel de parede original, barra superior com menu Nexa OS, relógio ao
@@ -51,17 +51,30 @@ separado do 7OS/Tesaka.
   8 temas originais, transição por slide, modo apresentação em tela cheia
   (clique, setas, Esc), salvar no FS virtual (`.pres`), exportar JSON,
   imprimir.
-- **Code:** árvore do FS virtual, abas, numeração de linhas, novo
-  arquivo/pasta, salvar (Ctrl+S), 5 temas do editor, barra de status e
-  terminal integrado (mesmo motor do app Terminal).
-- **App Builder:** abas Editor/Info/Manifest, editor HTML com preview ao
-  vivo em iframe sandbox (auto-executar), Mobile/Tablet/Desktop, console
-  que captura logs do preview, REPL, Info (nome, descrição, ícone,
-  gradiente, tamanho, versão), Manifest JSON editável com
-  copiar/exportar/importar, 6 modelos originais (relógio, pomodoro, notas
-  rápidas, gorjeta, lista de tarefas, adivinhar número) e
-  **Instalar**, que coloca o app criado no lançador e no dock como janela
-  real.
+- **Code (avançado na fase 5):** árvore do FS virtual, abas com
+  indicador de alteração, destaque de sintaxe próprio (JS, HTML, CSS,
+  JSON, Markdown, Python básico) com rolagem sincronizada, 5 temas,
+  busca por nome e conteúdo com resultado clicável na linha, paleta de
+  comandos (Ctrl+Shift+P), ir para arquivo (Ctrl+P), painel de
+  problemas (JS/JSON/Python), executar JS em sandbox com console,
+  prévia HTML/Markdown, validar/formatar JSON e Python em subconjunto
+  local testado (print, variáveis, if/else, for range, while, listas,
+  def simples; sem bibliotecas). Versões locais estilo Git (init,
+  status, diff, commit, log, branch, checkout, restaurar arquivo,
+  exportar histórico) e terminal integrado ampliado.
+- **App Builder (avançado na fase 5):** abas Editor/Arquivos do app/
+  Info e permissões/Manifest, preview ao vivo em iframe sandbox com a
+  ponte `window.nexa` (`nexa.fs.readFile/writeFile/list/delete/exists`,
+  `nexa.storage.get/set`, `nexa.notify`, `nexa.info`) restrita à pasta
+  privada `Home/.apps/<id>/`, com permissões de leitura/escrita
+  ligáveis e diálogo de instalação mostrando o que é pedido. Assistente
+  local por regras (sem IA em nuvem) que gera apps por palavra-chave e
+  faz edições simples (modo escuro/claro, título, cor), 12 modelos
+  originais (notas e contador usam a ponte), buscar/substituir, ir para
+  linha, formatar, rascunho automático recuperável, pacote
+  `.nexa.json` com validação de manifesto e página HTML única para
+  baixar. **Instalar** coloca o app no lançador e no dock como janela
+  real, copiando a pasta privada do rascunho.
 - **Notes:** grade/lista, criar/editar/excluir, busca, fixar, persistência.
 - **Tasks:** Lista e Quadro (kanban), adicionar/concluir/excluir, mover
   entre colunas, modelos simples.
@@ -70,9 +83,12 @@ separado do 7OS/Tesaka.
 - **Calculator:** básica e científica (sen/cos/tan/log/ln/raiz/potência/
   π/e), histórico.
 - **Terminal:** `help`, `ls`, `cd`, `pwd`, `cat`, `touch`, `mkdir`, `rm`
-  (vai para a lixeira), `echo`, `clear`, `date`, `whoami`, `hostname`,
-  `neofetch`, `history`, `open` — sobre o FS virtual, com histórico por
-  setas e Tab completando nomes.
+  (vai para a lixeira), `cp`, `mv`, `echo` (inclusive `echo texto >
+  arquivo` e `>>`), `grep`, `find`, `tree`, `wc`, `head`, `tail`,
+  `clear`, `date`, `whoami`, `hostname`, `neofetch`, `history`, `open` e
+  `git init/status/add/commit -m/log/branch/checkout` sobre as versões
+  locais (sem servidor) — sobre o FS virtual, com histórico por setas,
+  Tab completando nomes e aspas nos argumentos.
 - **App Center:** catálogo com 39 itens (nomes/categorias da exploração,
   descrições curtas originais em português), filtro por categoria, busca,
   ordenação Populares/Recentes/A–Z, paginação, modal de detalhes e
@@ -218,12 +234,12 @@ nem servidor; sincronização/comunidade/e-mail reais exigiriam backend.
 | App | Estado | Observação |
 |---|---|---|
 | Activity Monitor | Funcional | Processos/armazenamento reais; PID e gráfico ilustrativos |
-| App Builder | Funcional | Editor, preview, manifesto, instalar app próprio |
+| App Builder | Funcional | Ponte window.nexa, permissões, assistente local, pacote |
 | App Center | Catálogo | 39 itens de inspiração; sites públicos abrem no Browser |
 | Browser | Funcional local | Iframe; sites podem bloquear incorporação |
 | Calculator | Funcional | Básica e científica |
 | Calendar | Funcional local | Eventos ligáveis a projetos |
-| Code | Funcional | Editor + terminal integrado |
+| Code | Funcional | Sintaxe, busca, executar, Python subconjunto, versões locais |
 | Connect | Local/demonstração | Comunidade só neste navegador |
 | Data | Funcional | Planilha com fórmulas |
 | Draw | Funcional | Canvas com camadas |
@@ -243,13 +259,35 @@ nem servidor; sincronização/comunidade/e-mail reais exigiriam backend.
 | Workspaces | Funcional local | Projetos sobre Tasks/Notes/Calendar/Files |
 | Write | Funcional | Documentos com ribbon |
 
-## Fases seguintes (ainda não construído)
+## Fase 5 (App Builder e Code avançados)
 
-- **Fase 5 (opcional):** recursos avançados de App Builder/Code
-  (IA, Git, linguagens, acesso dos apps ao FS virtual).
-- Fora do escopo sem conta/backend: IA do sistema, comunidade real,
-  e-mail real e sincronização em nuvem. Connect e Mail são locais e
-  rotulados como tal; nada disso é fingido.
+- **Ponte `window.nexa`:** apps no preview e instalados falam com o
+  sistema por `postMessage` assíncrono e só acessam a própria pasta
+  `Home/.apps/<id>/` (visível no Files com "Mostrar ocultos") e o
+  armazenamento privado. Caminhos que tentam sair da pasta (`../`) são
+  bloqueados e permissões desligadas rejeitam com erro claro. Apps
+  instalados antes da fase 5 ganham permissões padrão e continuam
+  abrindo.
+- **Assistente local:** regras e modelos por palavra-chave em português,
+  rotulado como sem IA em nuvem. Quando não reconhece o pedido, diz e
+  sugere o que sabe fazer — não finge modelo de linguagem.
+- **Python:** subconjunto próprio e testado (print, variáveis,
+  aritmética, comparações, if/elif/else, for range, while, listas e
+  métodos simples, def/return, len/str/int/float/abs/min/max/sum/
+  sorted). `import`, classes, `input()` e bibliotecas ficam fora, com
+  erro claro.
+- **Versões locais estilo Git:** snapshots por pasta do FS virtual em
+  `localStorage`, com status, diff por linhas, commit, log, branches,
+  checkout e restauração de arquivo. **Sem servidor:** não há remoto,
+  push/pull nem colaboração sem conta; exportar o histórico em JSON é
+  o jeito de levar os dados. Mídia grande (data URL) fica fora dos
+  snapshots.
+
+## Fora do escopo sem conta/backend
+
+- IA em nuvem, Git remoto autenticado, comunidade real, e-mail real e
+  sincronização em nuvem continuam fora. Nada disso é fingido na
+  interface, e nenhuma senha ou token é pedido ou guardado.
 
 ## Ressalvas honestas
 
@@ -260,7 +298,10 @@ nem servidor; sincronização/comunidade/e-mail reais exigiriam backend.
   offline).
 - A calculadora usa avaliação controlada da expressão digitada.
 - Apps instalados pelo App Builder rodam em iframe `sandbox` só com
-  scripts; eles não acessam o FS virtual nesta fase.
+  scripts e só acessam a própria pasta privada pela ponte
+  `window.nexa`, conforme as permissões; nunca o FS inteiro. Arquivos
+  do app até ~500 KB e armazenamento privado até ~400 KB (limites do
+  `localStorage`).
 - No Data, inserir/excluir linha/coluna desloca as células, mas não
   reescreve as referências dentro das fórmulas; confira fórmulas que
   apontam para áreas deslocadas. Gráfico é de barras simples, a partir

@@ -1,5 +1,5 @@
 "use strict";
-/* Nexa OS — fase 4 (Browser, Connect, Mail, Pods, Workspaces) sobre as fases 1-3. Obra original inspirada em sistemas web; sem marca, textos ou código de terceiros. */
+/* Nexa OS — fase 5 (App Builder e Code avançados) sobre as fases 1-4. Obra original inspirada em sistemas web; sem marca, textos ou código de terceiros. */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -36,7 +36,7 @@ function file(name,content=""){return{id:uid(),name,type:"file",content,created:
 function defaultFS(){
   const home=folder("Home",[
     file("Bem-vindo.txt","Bem-vindo ao Nexa OS!\n\nEste é o seu sistema de arquivos virtual, salvo no navegador.\nAbra este arquivo no Write ou no Code, crie pastas no Files e experimente o Terminal com o comando help.\n"),
-    file("README.md","# Nexa OS\n\nSistema web original, fase 4.\n\n- Files, Write, Presentation, Code e App Builder\n- Data, Activity Monitor e Settings avançado\n- Draw, Photos, Music, Video e PDF\n- Browser, Connect, Mail, Pods e Workspaces (locais, sem conta)\n- Notes, Tasks, Calendar, Calculator, Terminal e App Center\n"),
+    file("README.md","# Nexa OS\n\nSistema web original, fase 5.\n\n- Files, Write, Presentation, Code e App Builder avançados (ponte window.nexa, versões locais)\n- Data, Activity Monitor e Settings avançado\n- Draw, Photos, Music, Video e PDF\n- Browser, Connect, Mail, Pods e Workspaces (locais, sem conta)\n- Notes, Tasks, Calendar, Calculator, Terminal e App Center\n"),
   ]);
   return folder("Raiz",[home,folder("Desktop"),folder("Documents",[file("Exemplo.csv","Produto;Quantidade;Preço\nItem A;2;10\nItem B;3;5\n"),file("Ideias.txt","Ideias para o Nexa OS:\n- mais temas\n- novos apps na fase 2\n")]),
     folder("Downloads"),folder("Music"),folder("Pictures"),folder("Videos"),folder("Trash")]);
@@ -236,8 +236,7 @@ function openApp(id,arg){
     win.body.innerHTML=`<div class="start-screen"><div class="g" style="font-size:52px">${iconHTML(app)}</div><h2>${esc(app.name)}</h2>
     <p class="muted">${esc(app.desc||"")} — previsto para a <strong>fase ${app.phase}</strong> do Nexa OS.</p>
     <p class="muted small">Esta janela é apenas informativa: o app ainda não foi construído, para não fingir que funciona.</p></div>`},{w:480,h:380});
-  if(app.custom)return openWindow(id,app.name,win=>{
-    const f=el("iframe","preview");f.setAttribute("sandbox","allow-scripts");f.srcdoc=app.html;win.body.append(f)},{w:app.width||760,h:app.height||540,multi:false});
+  if(app.custom)return openWindow(id,app.name,win=>openCustomApp(win,app),{w:app.width||760,h:app.height||540,multi:false});
   if(app.catalog)return openWindow(id,app.name,win=>{
     const webUrl=(typeof CATALOG_WEB!=="undefined"&&CATALOG_WEB[app.name])||"";
     win.body.innerHTML=`<div class="start-screen">${iconHTML(app)}<h2>${esc(app.name)}</h2><p class="muted">${esc(app.desc||"")}</p>
@@ -279,7 +278,7 @@ function download(name,content,type="text/plain"){
 
 /* ---------- Files ---------- */
 function buildFiles(win,startPath){
-  let path=startPath?[...startPath]:["Home"],view="icons",sort="name",query="",selected=null;
+  let path=startPath?[...startPath]:["Home"],view="icons",sort="name",query="",selected=null,showHidden=false;
   win.body.innerHTML=`<div class="app-col"><div class="toolbar">
     <button class="btn small" data-act="back">← Voltar</button><span class="crumb"></span><span class="spacer"></span>
     <input type="search" placeholder="Buscar por nome…" data-q>
@@ -287,6 +286,7 @@ function buildFiles(win,startPath){
     <select data-sort><option value="name">Nome</option><option value="kind">Tipo</option><option value="date">Data</option><option value="size">Tamanho</option></select>
     <button class="btn small" data-act="newfolder">Nova pasta</button><button class="btn small" data-act="newfile">Novo arquivo</button>
     <label class="btn small">Enviar<input type="file" multiple hidden data-upload></label>
+    <label class="small"><input type="checkbox" data-hidden> Mostrar ocultos</label>
     <button class="btn small danger hidden" data-act="empty">Esvaziar lixeira</button></div>
     <div class="split" style="flex:1"><aside class="sidebar"></aside><div class="main-pane"></div></div></div>`;
   const side=$(".sidebar",win.body),main=$(".main-pane",win.body);
@@ -302,6 +302,7 @@ function buildFiles(win,startPath){
     let list;
     if(query){const q=query.toLowerCase();list=allFiles().filter(f=>f.node.name.toLowerCase().includes(q)).map(f=>({node:f.node,path:f.path}))}
     else{const dir=nodeAt(path);list=(dir?dir.children:[]).map(n=>({node:n,path:[...path,n.name]}))}
+    if(!showHidden&&!path.includes(".apps"))list=list.filter(a=>!a.node.name.startsWith("."));
     const key={name:a=>a.node.name.toLowerCase(),kind:a=>a.node.type+ a.node.name,date:a=>-a.node.modified,size:a=>-(a.node.content||"").length}[sort];
     return list.sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0);
   }
@@ -361,6 +362,7 @@ function buildFiles(win,startPath){
   });
   $("[data-q]",win.body).oninput=e=>{query=e.target.value.trim();render()};
   $("[data-view]",win.body).onchange=e=>{view=e.target.value;render()};
+  $("[data-hidden]",win.body).onchange=e=>{showHidden=e.target.checked;render()};
   $("[data-sort]",win.body).onchange=e=>{sort=e.target.value;render()};
   $("[data-upload]",win.body).onchange=e=>{
     const dir=nodeAt(path[0]==="Trash"?["Downloads"]:path);
@@ -627,64 +629,6 @@ function buildPresentation(win,openPath){
 }
 
 /* ---------- Terminal (motor compartilhado) ---------- */
-function createTerminal(container){
-  let cwd=["Home"];const hist=[];let hi=0;
-  container.innerHTML="";
-  const term=el("div","term");container.append(term);
-  const print=t=>{term.append(document.createTextNode(t+"\n"));term.scrollTop=term.scrollHeight};
-  print("Nexa OS Terminal 1.0 — digite 'help' para ver os comandos.");
-  function promptLine(){
-    const line=el("div");line.innerHTML=`<span class="prompt">convidado@nexa:/${esc(cwd.join("/"))}$</span> `;
-    const inp=el("input");inp.setAttribute("aria-label","Comando");line.append(inp);term.append(line);inp.focus();
-    term.scrollTop=term.scrollHeight;
-    inp.addEventListener("keydown",e=>{
-      if(e.key==="Enter"){const v=inp.value;inp.disabled=true;if(v.trim()){hist.push(v);hi=hist.length}run(v.trim());promptLine()}
-      if(e.key==="ArrowUp"){e.preventDefault();if(hi>0)inp.value=hist[--hi]||""}
-      if(e.key==="ArrowDown"){e.preventDefault();inp.value=hi<hist.length-1?hist[++hi]:""}
-      if(e.key==="Tab"){e.preventDefault();const parts=inp.value.split(/\s+/);const last=parts[parts.length-1];
-        const dir=nodeAt(cwd);const hit=dir&&dir.children.find(c=>c.name.startsWith(last));
-        if(hit){parts[parts.length-1]=hit.name;inp.value=parts.join(" ")}}
-      if(e.key==="l"&&e.ctrlKey){e.preventDefault();term.innerHTML="";promptLine()}
-    });
-  }
-  function resolve(p){
-    if(!p)return cwd;let parts=p.startsWith("/")?[]:[...cwd];
-    p.split("/").filter(Boolean).forEach(s=>{if(s==="..")parts.pop();else if(s!==".")parts.push(s)});
-    return parts;
-  }
-  function run(cmdline){
-    if(!cmdline)return;
-    const [cmd,...args]=cmdline.split(/\s+/);const arg=args.join(" ");
-    const dir=nodeAt(cwd);
-    switch(cmd){
-      case "help":print("Comandos: help, ls [pasta], cd <pasta>, pwd, cat <arquivo>, touch <arquivo>, mkdir <pasta>,\nrm <nome>, echo <texto>, clear, date, whoami, hostname, neofetch, history, open <arquivo>");
-        break;
-      case "ls":{const d=nodeAt(resolve(arg));if(!d)print("ls: não encontrado: "+arg);
-        else if(d.type==="file")print(d.name);else print(d.children.map(c=>c.type==="folder"?c.name+"/":c.name).join("  ")||"(vazio)");break}
-      case "cd":{const p=resolve(arg||"Home");const d=nodeAt(p);
-        if(d&&d.type==="folder")cwd=p;else print("cd: pasta não encontrada: "+arg);break}
-      case "pwd":print("/"+cwd.join("/"));break;
-      case "cat":{const d=nodeAt(resolve(arg));print(d&&d.type==="file"?d.content||"(vazio)":"cat: arquivo não encontrado: "+arg);break}
-      case "touch":if(arg&&dir){if(!dir.children.some(c=>c.name===arg))dir.children.push(file(arg,""));saveFS();print("criado: "+arg)}break;
-      case "mkdir":if(arg&&dir){if(!dir.children.some(c=>c.name===arg))dir.children.push(folder(arg));saveFS();print("pasta criada: "+arg)}break;
-      case "rm":{const i=dir?dir.children.findIndex(c=>c.name===arg):-1;
-        if(i>=0){const [gone]=dir.children.splice(i,1);nodeAt(["Trash"]).children.push(gone);saveFS();print("movido para a lixeira: "+arg)}
-        else print("rm: não encontrado: "+arg);break}
-      case "echo":print(arg);break;
-      case "clear":term.innerHTML="";break;
-      case "date":print(new Date().toLocaleString("pt-BR"));break;
-      case "whoami":print("convidado");break;
-      case "hostname":print("nexa-os");break;
-      case "history":print(hist.map((h,i)=>`${i+1}  ${h}`).join("\n")||"(sem histórico)");break;
-      case "open":{const p=resolve(arg);if(nodeAt(p))openFilePath(p);else print("open: não encontrado: "+arg);break}
-      case "neofetch":print("◆ Nexa OS (fase 3)\n  Usuário: convidado (sessão local)\n  Shell: nexa-term 1.0\n  Arquivos: "+allFiles().length+" no sistema virtual\n  Data: "+new Date().toLocaleString("pt-BR"));break;
-      default:print(`comando não encontrado: ${cmd} (digite 'help')`);
-    }
-  }
-  term.addEventListener("click",()=>{const i=$("input:not([disabled])",term);if(i)i.focus()});
-  promptLine();
-  return term;
-}
 function buildTerminal(win){
   win.body.innerHTML=`<div class="app-col"><div class="toolbar"><strong>Terminal</strong><span class="muted small">mesmo motor do painel do Code · ↑/↓ histórico · Tab completa</span></div>
     <div data-term style="flex:1;display:flex;flex-direction:column;min-height:0"></div></div>`;
@@ -692,88 +636,6 @@ function buildTerminal(win){
 }
 
 /* ---------- Code ---------- */
-function buildCode(win,openPath){
-  let tabs=[],active=null,theme=load("code-theme","claro");
-  win.body.innerHTML=`<div class="app-col">
-    <div class="toolbar"><strong>Code</strong>
-    <button class="btn small" data-a="newfile">Novo arquivo</button><button class="btn small" data-a="newfolder">Nova pasta</button>
-    <button class="btn small" data-a="save">Salvar</button><span class="spacer"></span>
-    <label class="small">Tema <select data-theme>
-      <option value="claro">Claro</option><option value="dark">Escuro</option><option value="emerald">Esmeralda</option>
-      <option value="cobalt">Cobalto</option><option value="dracula">Drácula</option></select></label>
-    <button class="btn small" data-a="term">Terminal</button></div>
-    <div class="split" style="flex:1;min-height:0">
-      <aside class="sidebar"><h5>EXPLORADOR</h5><div class="tree"></div></aside>
-      <div class="app-col" style="flex:1;min-width:0">
-        <div class="tabs"></div>
-        <div class="editor-wrap"><div class="line-nums">1</div><textarea class="code" spellcheck="false" placeholder="Abra um arquivo na árvore ao lado, ou crie um novo."></textarea></div>
-        <div data-termwrap class="hidden" style="height:210px;display:flex;flex-direction:column;border-top:1px solid rgba(120,140,160,.3)"></div>
-        <div class="statusbar"><span data-file>Nenhum arquivo</span><span>UTF-8</span><span data-pos>Ln 1, Col 1</span></div>
-      </div></div></div>`;
-  const tree=$(".tree",win.body),tabsEl=$(".tabs",win.body),ta=$("textarea.code",win.body),nums=$(".line-nums",win.body);
-  $("[data-theme]",win.body).value=theme;applyTheme();
-  function applyTheme(){ta.className="code"+(theme==="claro"?"":" "+theme);save("code-theme",theme)}
-  function renderTree(){
-    tree.innerHTML="";
-    const walk=(node,path,depth)=>{
-      (node.children||[]).forEach(c=>{const p=[...path,c.name];
-        const d=el("div","t-item"+(active&&active.join("/")===p.join("/")?" sel":""),
-          `${"&nbsp;".repeat(depth*3)}${c.type==="folder"?"▸":"▢"} ${esc(c.name)}`);
-        d.onclick=()=>{if(c.type==="file")openTab(p)};
-        d.oncontextmenu=e=>{e.preventDefault();contextMenu(e.clientX,e.clientY,[
-          ...(c.type==="file"?[{label:"Abrir",fn:()=>openTab(p)}]:[]),
-          {label:"Novo arquivo aqui",fn:()=>newFile(c.type==="folder"?p:path)},
-          {label:"Mover para a lixeira",fn:()=>{const parent=nodeAt(path);parent.children=parent.children.filter(x=>x!==c);
-            nodeAt(["Trash"]).children.push(c);saveFS();renderTree()}}])};
-        tree.append(d);if(c.type==="folder")walk(c,p,depth+1)});
-    };
-    walk(FS,[],0);
-  }
-  function openTab(path){
-    if(!tabs.some(t=>t.join("/")===path.join("/")))tabs.push(path);
-    active=path;const n=nodeAt(path);ta.value=n?n.content||"":"";renderTabs();renderTree();updateNums();
-    $("[data-file]",win.body).textContent=path.join("/");addRecent(path);
-  }
-  function renderTabs(){
-    tabsEl.innerHTML="";
-    tabs.forEach(p=>{const b=el("button",active&&active.join("/")===p.join("/")?"sel":"",
-      esc(p[p.length-1])+' <span data-close>✕</span>');
-      b.onclick=e=>{if(e.target.dataset.close!==undefined&&e.target.textContent==="✕"){
-          tabs=tabs.filter(t=>t!==p);if(active===p){active=tabs[0]||null;if(active)openTab(active);else{ta.value="";renderTabs()}}else renderTabs()}
-        else openTab(p)};
-      tabsEl.append(b)});
-  }
-  function updateNums(){const n=ta.value.split("\n").length;nums.innerHTML=Array.from({length:n},(_,i)=>i+1).join("<br>");nums.scrollTop=ta.scrollTop}
-  ta.addEventListener("input",updateNums);
-  ta.addEventListener("scroll",()=>nums.scrollTop=ta.scrollTop);
-  ta.addEventListener("keyup",()=>{const up=ta.value.slice(0,ta.selectionStart);
-    $("[data-pos]",win.body).textContent=`Ln ${up.split("\n").length}, Col ${up.split("\n").pop().length+1}`});
-  ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();
-    ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");updateNums()}
-    if((e.ctrlKey||e.metaKey)&&e.key==="s"){e.preventDefault();saveFile()}});
-  function saveFile(){if(!active)return toast("Abra ou crie um arquivo primeiro.");
-    const n=nodeAt(active);if(n){n.content=ta.value;n.modified=Date.now();saveFS();toast("Salvo: "+active.join("/"))}}
-  function newFile(inPath){
-    modal("Novo arquivo",`<label>Nome</label><input type="text" value="novo.js">
-      <label>Pasta</label><select>${["Home","Documents","Desktop"].map(d=>`<option ${inPath&&inPath[0]===d?"selected":""}>${d}</option>`).join("")}</select>`,ov=>{
-      const name=$("input",ov).value.trim();if(!name)return false;
-      const dir=nodeAt(inPath&&nodeAt(inPath)&&nodeAt(inPath).type==="folder"?inPath:[$("select",ov).value]);
-      const real=uniqueName(dir,name);dir.children.push(file(real,""));saveFS();renderTree();
-      openTab([...(inPath&&nodeAt(inPath)&&nodeAt(inPath).type==="folder"?inPath:[$("select",ov).value]),real])});
-  }
-  win.body.addEventListener("click",e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
-    if(a==="save")saveFile();if(a==="newfile")newFile(null);
-    if(a==="newfolder")modal("Nova pasta",'<label>Nome</label><input type="text" value="projeto">',ov=>{
-      const v=$("input",ov).value.trim();if(!v)return false;const home=nodeAt(["Home"]);
-      home.children.push(folder(uniqueName(home,v)));saveFS();renderTree()});
-    if(a==="term"){const w=$("[data-termwrap]",win.body);w.classList.toggle("hidden");
-      if(!w.children.length)createTerminal(w)}});
-  $("[data-theme]",win.body).onchange=e=>{theme=e.target.value;applyTheme()};
-  renderTree();
-  if(openPath&&nodeAt(openPath))openTab(openPath);
-  else{const readme=["Home","README.md"];if(nodeAt(readme))openTab(readme)}
-}
-
 /* ---------- App Builder ---------- */
 const BUILDER_TEMPLATES=[
  {name:"Relógio",desc:"Relógio digital ao vivo",html:`<!DOCTYPE html><html><body style="font-family:sans-serif;background:#0f172a;color:#fff;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><div id="h" style="font-size:64px;font-weight:800"></div><div id="d"></div></div><script>setInterval(()=>{const n=new Date();h.textContent=n.toLocaleTimeString('pt-BR');d.textContent=n.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})},500)<\/script></body></html>`},
@@ -783,114 +645,6 @@ const BUILDER_TEMPLATES=[
  {name:"Lista de tarefas",desc:"Adicione e conclua itens",html:`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:28px"><h1>Tarefas</h1><input id="i" placeholder="Nova tarefa"><button onclick="add()">Adicionar</button><ul id="l"></ul><script>function add(){if(!i.value)return;const li=document.createElement('li');li.textContent=i.value;li.onclick=()=>li.style.textDecoration='line-through';l.append(li);i.value=''}<\/script></body></html>`},
  {name:"Adivinhe o número",desc:"Jogo de 1 a 100",html:`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:32px;text-align:center"><h1>Adivinhe o número</h1><p>Entre 1 e 100</p><input id="g" type="number"><button onclick="chutar()">Chutar</button><p id="m"></p><script>const alvo=1+Math.floor(Math.random()*100);let n=0;function chutar(){n++;m.textContent=g.value==alvo?'Acertou em '+n+' tentativas!':g.value<alvo?'Maior…':'Menor…'}<\/script></body></html>`},
 ];
-function buildAppBuilder(win){
-  let info={name:"Meu App",desc:"Um app criado no Nexa OS",icon:"◆",from:"#0e7c86",to:"#db2777",width:760,height:540,version:"1.0.0"};
-  let code=BUILDER_TEMPLATES[0].html,viewport="desktop",autoRun=true;
-  win.body.innerHTML=`<div class="app-col">
-    <div class="toolbar"><strong>App Builder</strong>
-      <button class="btn small" data-a="templates">Modelos</button>
-      <label class="small"><input type="checkbox" data-auto checked> Auto-executar</label>
-      <span class="spacer"></span>
-      <button class="btn small" data-a="run">▶ Executar</button>
-      <button class="btn primary small" data-a="install">Instalar no Nexa OS</button></div>
-    <div class="tabs" data-tabs><button data-tab="editor" class="sel">Editor</button><button data-tab="info">Info</button><button data-tab="manifest">Manifest</button></div>
-    <div class="split" style="flex:1;min-height:0">
-      <div class="app-col" style="flex:1;min-width:0" data-left></div>
-      <div class="app-col" style="flex:1;min-width:0;border-left:1px solid rgba(120,140,160,.25)">
-        <div class="toolbar"><strong>Preview</strong><span class="spacer"></span>
-          ${["mobile","tablet","desktop"].map(v=>`<button class="btn small" data-vp="${v}">${{mobile:"Mobile",tablet:"Tablet",desktop:"Desktop"}[v]}</button>`).join("")}
-          <button class="btn small" data-a="reload">Recarregar</button></div>
-        <div data-previewwrap style="flex:1;display:flex;justify-content:center;background:rgba(120,140,160,.15);min-height:0"></div>
-        <div style="height:150px;border-top:1px solid rgba(120,140,160,.3);display:flex;flex-direction:column">
-          <div class="toolbar"><strong>Console</strong><span class="spacer"></span><button class="btn small" data-a="clearconsole">Limpar</button></div>
-          <div data-console style="flex:1;overflow:auto;padding:8px 12px;font-family:monospace;font-size:12.5px;white-space:pre-wrap"></div>
-          <div class="toolbar"><input type="text" data-repl placeholder="JavaScript no preview… (Enter executa)" style="flex:1"></div>
-        </div>
-      </div></div>
-    <div class="statusbar"><span data-status></span></div></div>`;
-  const left=$("[data-left]",win.body),consoleEl=$("[data-console]",win.body);
-  const log=m=>{consoleEl.textContent+=m+"\n";consoleEl.scrollTop=consoleEl.scrollHeight};
-  let frame=null;
-  function runPreview(){
-    const wrap=$("[data-previewwrap]",win.body);wrap.innerHTML="";
-    frame=el("iframe","preview");frame.setAttribute("sandbox","allow-scripts");
-    frame.style.width=viewport==="mobile"?"375px":viewport==="tablet"?"768px":"100%";
-    frame.style.maxWidth="100%";
-    const hook=`<script>(function(){const send=(t,a)=>parent.postMessage({nexaConsole:t,msg:a.map(x=>{try{return typeof x==='object'?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(' ')},'*');
-      ['log','warn','error','info'].forEach(k=>{const o=console[k];console[k]=(...a)=>{send(k,a);o(...a)}});
-      addEventListener('error',e=>send('error',[e.message]));
-      addEventListener('message',e=>{if(e.data&&e.data.nexaEval!=null){try{send('log',['→ '+eval(e.data.nexaEval)])}catch(err){send('error',[err.message])}}});})();<\/script>`;
-    frame.srcdoc=code.includes("</body>")?code.replace("</body>",hook+"</body>"):code+hook;
-    wrap.append(frame);
-    $("[data-status]",win.body).textContent=`${code.split("\n").length} linhas · ${code.length} caracteres · ${autoRun?"auto-executar ligado":"manual"}`;
-  }
-  const onMsg=e=>{if(e.data&&e.data.nexaConsole&&frame&&e.source===frame.contentWindow)log(`[${e.data.nexaConsole}] ${e.data.msg}`)};
-  addEventListener("message",onMsg);
-  function manifest(){return{nexa:1,name:info.name,description:info.desc,icon:info.icon,
-    iconGradient:[info.from,info.to],version:info.version,width:+info.width,height:+info.height,html:code}}
-  function showTab(tab){
-    $$("[data-tabs] button",win.body).forEach(b=>b.classList.toggle("sel",b.dataset.tab===tab));
-    if(tab==="editor"){
-      left.innerHTML=`<div class="editor-wrap"><div class="line-nums"></div><textarea class="code dark" spellcheck="false"></textarea></div>`;
-      const ta=$("textarea",left),nums=$(".line-nums",left);ta.value=code;
-      const upd=()=>{nums.innerHTML=Array.from({length:ta.value.split("\n").length},(_,i)=>i+1).join("<br>");nums.scrollTop=ta.scrollTop};
-      ta.oninput=()=>{code=ta.value;upd();if(autoRun)runPreview()};
-      ta.onscroll=()=>nums.scrollTop=ta.scrollTop;upd();
-    }else if(tab==="info"){
-      left.innerHTML=`<div class="main-pane">
-        <p>${iconHTML({icon:info.icon,grad:`linear-gradient(135deg,${info.from},${info.to})`})}</p>
-        ${[["name","Nome","text"],["desc","Descrição","text"],["icon","Ícone (emoji ou símbolo)","text"],
-           ["width","Largura da janela","number"],["height","Altura da janela","number"],["version","Versão","text"]]
-          .map(([k,l,t])=>`<label style="display:block;margin:10px 0 4px;font-weight:600">${l}</label>
-            <input type="${t}" data-info="${k}" value="${esc(info[k])}" style="width:100%;padding:8px;border-radius:8px">`).join("")}
-        <label style="display:block;margin:12px 0 4px;font-weight:600">Gradiente do ícone</label>
-        <input type="color" data-info="from" value="${info.from}"> <input type="color" data-info="to" value="${info.to}">
-        <p class="muted small">Ao instalar, o app entra no lançador e no dock e abre como janela real, em iframe isolado.</p></div>`;
-      $$("[data-info]",left).forEach(i=>i.oninput=()=>{info[i.dataset.info]=i.value});
-    }else{
-      left.innerHTML=`<div class="toolbar"><button class="btn small" data-m="copy">Copiar</button>
-        <button class="btn small" data-m="export">Exportar</button>
-        <label class="btn small">Importar<input type="file" accept=".json" hidden data-mfile></label></div>
-        <textarea class="code" spellcheck="false" data-manifest></textarea>`;
-      const ta=$("[data-manifest]",left);ta.value=JSON.stringify(manifest(),null,2);
-      ta.onchange=()=>{try{const m=JSON.parse(ta.value);code=m.html||code;
-        Object.assign(info,{name:m.name||info.name,desc:m.description||"",icon:m.icon||"◆",
-          width:m.width||760,height:m.height||540,version:m.version||"1.0.0"});
-        if(m.iconGradient){info.from=m.iconGradient[0];info.to=m.iconGradient[1]}runPreview();toast("Manifest aplicado.")}
-        catch(e){toast("JSON inválido no manifest.")}};
-      $("[data-m=copy]",left).onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(ta.value);toast("Manifest copiado.")};
-      $("[data-m=export]",left).onclick=()=>download(info.name.replace(/\s+/g,"-")+".nexa.json",ta.value,"application/json");
-      $("[data-mfile]",left).onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{ta.value=t;ta.onchange()})};
-    }
-  }
-  $$("[data-tabs] button",win.body).forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-  win.body.addEventListener("click",e=>{
-    const vp=e.target.closest("[data-vp]")?.dataset.vp;if(vp){viewport=vp;runPreview();return}
-    const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
-    if(a==="run"||a==="reload")runPreview();
-    if(a==="clearconsole")consoleEl.textContent="";
-    if(a==="templates")modal("Modelos originais",BUILDER_TEMPLATES.map((t,i)=>
-      `<button class="side-item" data-t="${i}"><strong>${esc(t.name)}</strong>&nbsp;<span class="muted">${esc(t.desc)}</span></button>`).join(""),null),
-      $$("[data-t]").forEach(b=>b.onclick=()=>{code=BUILDER_TEMPLATES[+b.dataset.t].html;
-        info.name=BUILDER_TEMPLATES[+b.dataset.t].name;$("#modal-root").innerHTML="";showTab("editor");runPreview()});
-    if(a==="install"){
-      const app={id:"custom-"+uid(),name:info.name||"Meu App",icon:info.icon||"◆",
-        grad:`linear-gradient(135deg,${info.from},${info.to})`,custom:true,desc:info.desc,
-        html:code,width:+info.width||760,height:+info.height||540};
-      installed.push(app);save("installed",installed);renderDock();renderQuick();
-      logEvent("app","Instalou "+app.name+" (App Builder)");toast(`“${app.name}” instalado no lançador e no dock.`);openApp(app.id);
-    }
-  });
-  $("[data-auto]",win.body).onchange=e=>{autoRun=e.target.checked;runPreview()};
-  $("[data-repl]",win.body).addEventListener("keydown",e=>{
-    if(e.key==="Enter"&&frame){log("> "+e.target.value);
-      frame.contentWindow.postMessage({nexaEval:e.target.value},"*");e.target.value=""}});
-  showTab("editor");runPreview();
-  const origClose=win.el; // remove listener quando a janela fechar
-  new MutationObserver(()=>{if(!document.body.contains(origClose)){removeEventListener("message",onMsg)}})
-    .observe($("#windows"),{childList:true});
-}
-
 /* ---------- Data (planilha) — fase 2 ---------- */
 /*DATA-ENGINE-START*/
 function colName(c){let n="";c++;while(c>0){const m=(c-1)%26;n=String.fromCharCode(65+m)+n;c=Math.floor((c-1)/26)}return n}
@@ -1613,13 +1367,13 @@ const WALLS=[["aurora","Aurora","linear-gradient(150deg,#0b2a4a,#126e82,#3aa17e,
 /* ---------- Activity Monitor — fase 2 ---------- */
 function storageBreakdown(){
   const cats={"Arquivos (FS virtual)":["fs"],"Notas":["notes"],"Tarefas":["tasks"],"Eventos":["events"],
-    "Apps instalados":["installed","catalog"],"Fotos/Música/Vídeo/PDF":["photos","photoFavs","photoHidden","music","musicFavs","radio","videos","videoFavs","pdfs"],"Browser/Connect/Mail/Pods/Projetos":["browser","connect","mail","pods","projects"],"Configurações":["settings"],"Recentes":["recents"],
+    "Apps instalados":["installed","catalog"],"Fotos/Música/Vídeo/PDF":["photos","photoFavs","photoHidden","music","musicFavs","radio","videos","videoFavs","pdfs"],"Browser/Connect/Mail/Pods/Projetos":["browser","connect","mail","pods","projects"],"Apps criados (.apps, versões, rascunho)":["vcs","builder_draft"],"Configurações":["settings","code-theme"],"Recentes":["recents"],
     "Registro de eventos":["eventlog"],"Downloads":["downloads"],"Outros":[]};
   const rows=Object.entries(cats).map(([label,keys])=>({label,bytes:0,keys}));
   let total=0;
   Object.keys(localStorage).filter(k=>k.startsWith("nexa_")).forEach(k=>{
     const bytes=new Blob([localStorage.getItem(k)||""]).size;total+=bytes;
-    const short=k.slice(5);const row=rows.find(r=>r.keys.includes(short))||rows[rows.length-1];row.bytes+=bytes});
+    const short=k.slice(5);const row=rows.find(r=>r.keys.includes(short)||(r.label.startsWith("Apps criados")&&short.startsWith("appstorage_")))||rows[rows.length-1];row.bytes+=bytes});
   return{rows,total};
 }
 function countFS(node=FS){let files=0,folders=0;(node.children||[]).forEach(c=>{
@@ -1723,7 +1477,7 @@ function buildSettings(win){
     if(section==="sobre"){
       main.innerHTML=`<div style="text-align:center;padding:18px">
         <div class="splash-logo small">◆</div><h2 style="margin:6px 0">Nexa OS</h2>
-        <p class="muted">Versão fase 3 — Draw, Photos, Music, Video e PDF.</p>
+        <p class="muted">Versão fase 5 — App Builder e Code avançados, sobre os 25 apps das fases 1 a 4.</p>
         <p>Sistema operacional web original, em HTML, CSS e JS, rodando localmente no navegador.
         Sem marca, logo, papel de parede ou textos de terceiros.</p>
         <p><a href="https://github.com/AriannTech/NexaOS" target="_blank" rel="noopener">Repositório do projeto</a></p>
@@ -3621,6 +3375,1765 @@ function buildWorkspaces(win){
     if(e.target.closest("[data-a=new]"))newProject()});
   $("[data-arch]",win.body).onchange=e=>{showArchived=e.target.checked;openId=null;render()};
   render();logEvent("app","Abriu o Workspaces");
+}
+
+
+/* ---------- Fase 5: App Builder e Code avançados (tudo local, sem conta) ---------- */
+/*PHASE5-ENGINE-START*/
+function normText(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function normalizeAppPath(input){
+  if(input==null)input="";
+  const raw=String(input).replace(/\\/g,"/").trim();
+  if(raw.includes("\0"))return null;
+  const parts=[];
+  for(const seg of raw.split("/")){
+    if(seg===""||seg===".")continue;
+    if(seg===".."){if(!parts.length)return null;parts.pop();continue}
+    if(seg.length>120)return null;
+    parts.push(seg);
+  }
+  return parts;
+}
+function checkAppPermission(perms,op,path){
+  const p=perms||{};
+  const need=(op==="read"||op==="list"||op==="exists"||op==="storageGet")?"read":"write";
+  if(p[need]===false)return{ok:false,error:"Permissão negada: este app não tem permissão de "+(need==="read"?"leitura":"escrita")+" da pasta própria. Ative em App Builder › Info › Permissões."};
+  const segs=normalizeAppPath(path);
+  if(segs===null)return{ok:false,error:"Caminho bloqueado: apps só acessam a própria pasta privada (Home/.apps/<app>/)."};
+  return{ok:true,segments:segs};
+}
+function validateManifest(m){
+  const errors=[],warnings=[];
+  if(!m||typeof m!=="object"||Array.isArray(m))return{ok:false,errors:["O manifesto precisa ser um objeto JSON."],warnings,normalized:null};
+  if(m.nexa!==1)warnings.push("Campo \"nexa\" ausente ou diferente de 1; tratando como pacote Nexa OS.");
+  const name=String(m.name||"").trim();
+  if(!name)errors.push("Nome do app é obrigatório.");
+  if(name.length>60)errors.push("Nome do app passa de 60 caracteres.");
+  const html=typeof m.html==="string"?m.html:"";
+  if(!html.trim())errors.push("Código HTML do app está vazio.");
+  if(html.length>600000)errors.push("Código HTML passa de 600 KB (limite do armazenamento local).");
+  const width=Number(m.width||760),height=Number(m.height||540);
+  if(!(width>=280&&width<=2400))errors.push("Largura da janela deve ficar entre 280 e 2400.");
+  if(!(height>=220&&height<=1800))errors.push("Altura da janela deve ficar entre 220 e 1800.");
+  const version=String(m.version||"1.0.0");
+  if(!/^\d+\.\d+(\.\d+)?$/.test(version))warnings.push("Versão fora do formato x.y.z: "+version);
+  const perms=m.permissions&&typeof m.permissions==="object"?m.permissions:{};
+  const normalized={nexa:1,name:name||"Meu App",description:String(m.description||""),
+    icon:String(m.icon||"◆").slice(0,4),
+    iconGradient:Array.isArray(m.iconGradient)&&m.iconGradient.length>=2?[String(m.iconGradient[0]),String(m.iconGradient[1])]:["#0e7c86","#db2777"],
+    version,width:Math.round(width)||760,height:Math.round(height)||540,
+    permissions:{read:perms.read!==false,write:perms.write!==false},html};
+  return{ok:!errors.length,errors,warnings,normalized};
+}
+function splitArgs(line){
+  const out=[];let cur="",q=null;
+  for(let i=0;i<String(line).length;i++){const ch=line[i];
+    if(q){if(ch===q)q=null;else if(ch==="\\"&&q==='"'&&i+1<line.length)cur+=line[++i];else cur+=ch}
+    else if(ch==='"'||ch==="'")q=ch;
+    else if(/\s/.test(ch)){if(cur!==""){out.push(cur);cur=""}}
+    else cur+=ch}
+  if(cur!=="")out.push(cur);
+  return out;
+}
+function fuzzyScore(query,text){
+  const q=normText(query),t=normText(text);if(!q)return 1;
+  let qi=0,score=0,last=-2;
+  for(let i=0;i<t.length&&qi<q.length;i++)if(t[i]===q[qi]){score+=i===last+1?3:1;if(i===0||/[\/._-]/.test(t[i-1]))score+=2;last=i;qi++}
+  return qi===q.length?score-Math.abs(t.length-q.length)*0.01:-1;
+}
+function diffLines(a,b){
+  const A=String(a??"").split("\n"),B=String(b??"").split("\n");
+  const n=A.length,m=B.length;
+  if(n*m>400000){ // fallback simples para arquivos grandes
+    const out=[];const setB=new Set(B),setA=new Set(A);
+    A.forEach(l=>{if(!setB.has(l))out.push({type:"-",text:l})});
+    B.forEach(l=>{if(!setA.has(l))out.push({type:"+",text:l})});
+    return out;
+  }
+  const dp=Array.from({length:n+1},()=>new Uint32Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const out=[];let i=0,j=0;
+  while(i<n&&j<m){if(A[i]===B[j]){out.push({type:" ",text:A[i]});i++;j++}
+    else if(dp[i+1][j]>=dp[i][j+1]){out.push({type:"-",text:A[i]});i++}
+    else{out.push({type:"+",text:B[j]});j++}}
+  while(i<n)out.push({type:"-",text:A[i++]});
+  while(j<m)out.push({type:"+",text:B[j++]});
+  return out;
+}
+function vcsHeadFiles(repo){
+  if(!repo)return{};
+  const id=repo.branches[repo.current];const c=id&&repo.commits[id];
+  return c?Object.assign({},c.files):{};
+}
+function vcsStatus(repo,currentFiles){
+  const head=vcsHeadFiles(repo),staged=(repo&&repo.staged)||{};
+  const paths=new Set([...Object.keys(head),...Object.keys(currentFiles||{}),...Object.keys(staged)]);
+  const changes=[];
+  [...paths].sort().forEach(p=>{
+    const inHead=p in head,inCur=p in (currentFiles||{}),inStaged=p in staged;
+    let state=null;
+    if(inStaged)state=staged[p]===null?"excluído (preparado)":(inHead?"modificado (preparado)":"novo (preparado)");
+    else if(!inHead&&inCur)state="novo";
+    else if(inHead&&!inCur)state="excluído";
+    else if(inHead&&inCur&&head[p]!==currentFiles[p])state="modificado";
+    if(state)changes.push({path:p,state});
+  });
+  return{branch:repo?repo.current:null,changes,clean:!changes.length};
+}
+function vcsCommit(repo,message,files,now){
+  if(!repo)throw new Error("repositório não inicializado");
+  const msg=String(message||"").trim();if(!msg)throw new Error("mensagem de commit vazia");
+  const parent=repo.branches[repo.current]||null;
+  const id="c"+Math.abs([...msg+JSON.stringify(files)+(now||Date.now())].reduce((a,ch)=>(a*31+ch.charCodeAt(0))|0,7)).toString(36)+(now||Date.now()).toString(36);
+  const commit={id,message:msg,time:now||Date.now(),parent,branch:repo.current,files:Object.assign({},files)};
+  repo.commits[id]=commit;repo.branches[repo.current]=id;repo.staged={};
+  return commit;
+}
+function vcsCommitStaged(repo,message,now){
+  const files=vcsHeadFiles(repo);
+  Object.entries(repo.staged||{}).forEach(([p,v])=>{if(v===null)delete files[p];else files[p]=v});
+  return vcsCommit(repo,message,files,now);
+}
+function vcsBranch(repo,name){
+  const n=String(name||"").trim();
+  if(!/^[A-Za-z0-9._/-]+$/.test(n))throw new Error("nome de branch inválido");
+  if(repo.branches[n]!==undefined)throw new Error("branch já existe: "+n);
+  repo.branches[n]=repo.branches[repo.current]||null;
+  return n;
+}
+function vcsCheckout(repo,name){
+  if(repo.branches[name]===undefined)throw new Error("branch não encontrada: "+name);
+  repo.current=name;repo.staged={};
+  return vcsHeadFiles(repo);
+}
+function vcsLog(repo){
+  const out=[];let id=repo&&repo.branches[repo.current];const seen=new Set();
+  while(id&&repo.commits[id]&&!seen.has(id)){seen.add(id);out.push(repo.commits[id]);id=repo.commits[id].parent}
+  return out;
+}
+/* --- Python: subconjunto honesto e testado (sem bibliotecas) --- */
+function runPython(code){
+  const out=[];
+  const lines=String(code).split("\n");
+  // tokeniza uma linha em blocos por indentação
+  function parseBlock(start,indent){
+    const stmts=[];let i=start;
+    while(i<lines.length){
+      const raw=lines[i];
+      if(!raw.trim()||raw.trim().startsWith("#")){i++;continue}
+      const ind=raw.match(/^ */)[0].length;
+      if(ind<indent)break;
+      if(ind>indent)throw new Error("indentação inesperada na linha "+(i+1));
+      const text=raw.trim();
+      if(/^(if|elif|else|for|while|def)\b/.test(text)&&text.endsWith(":")){
+        const [body,next]=parseBlock(i+1,indent+ (lines[i+1]!==undefined?Math.max(1,(lines[nextNonEmpty(i+1)]||"").match(/^ */)[0].length-indent):4));
+        stmts.push({text,body,line:i+1});i=next;continue;
+      }
+      stmts.push({text,line:i+1});i++;
+    }
+    return[stmts,i];
+  }
+  function nextNonEmpty(i){while(i<lines.length&&!lines[i].trim())i++;return i}
+  const [program]=parseBlock(0,0);
+  const globals={};
+  const truthy=v=>!(v===false||v===null||v===undefined||v===0||v===""||(Array.isArray(v)&&!v.length));
+  function fmt(v){
+    if(v===true)return"True";if(v===false)return"False";if(v===null||v===undefined)return"None";
+    if(Array.isArray(v))return"["+v.map(x=>typeof x==="string"?"'"+x+"'":fmt(x)).join(", ")+"]";
+    return String(v);
+  }
+  // avaliador de expressões: números, strings, listas, nomes, chamadas, operadores
+  function evalExpr(src,env,line){
+    let i=0;const s=String(src);
+    const skip=()=>{while(s[i]===" ")i++};
+    const peek=()=>s[i];
+    function parseOr(){let v=parseAnd();for(;;){skip();if(s.startsWith(" or ",i)||s.slice(i,i+3)===" or"&&!/[A-Za-z0-9_]/.test(s[i+3]||" ")){i+=3;const r=parseAnd();v=truthy(v)?v:r}else return v}}
+    function parseAnd(){let v=parseNot();for(;;){skip();if(s.slice(i,i+4)===" and"&&!/[A-Za-z0-9_]/.test(s[i+4]||" ")){i+=4;const r=parseNot();v=truthy(v)?r:v}else return v}}
+    function parseNot(){skip();if(s.slice(i,i+4)==="not "){i+=4;return!truthy(parseNot())}return parseCmp()}
+    function parseCmp(){let v=parseAdd();for(;;){skip();const m=/^(==|!=|>=|<=|>|<)/.exec(s.slice(i));
+      if(!m)return v;i+=m[0].length;const r=parseAdd();
+      v=m[0]==="=="?v===r:m[0]==="!="?v!==r:m[0]===">="?v>=r:m[0]==="<="?v<=r:m[0]===">"?v>r:v<r}}
+    function parseAdd(){let v=parseTerm();for(;;){skip();if(peek()==="+"){i++;const r=parseTerm();
+        v=(Array.isArray(v)&&Array.isArray(r))?v.concat(r):(typeof v==="string"||typeof r==="string")?fmt(v)+fmt(r):v+r}
+      else if(peek()==="-"){i++;v=v-parseTerm()}else return v}}
+    function parseTerm(){let v=parseFactor();for(;;){skip();
+      if(s.startsWith("//",i)){i+=2;v=Math.floor(v/parseFactor())}
+      else if(peek()==="*"){i++;const r=parseFactor();
+        v=typeof v==="string"&&typeof r==="number"?v.repeat(Math.max(0,r)):Array.isArray(v)&&typeof r==="number"?Array.from({length:r},()=>v).flat():v*r}
+      else if(peek()==="/"){i++;const d=parseFactor();if(d===0)throw new Error("ZeroDivisionError na linha "+line);v=v/d}
+      else if(peek()==="%"){i++;v=v%parseFactor()}
+      else return v}}
+    function parseFactor(){let v=parseUnary();skip();if(s.startsWith("**",i)){i+=2;v=Math.pow(v,parseFactor())}return v}
+    function parseUnary(){skip();if(peek()==="-"){i++;return-parseUnary()}if(peek()==="+"){i++;return+parseUnary()}return parsePostfix()}
+    function parsePostfix(){
+      let v=parseAtom();
+      for(;;){skip();
+        if(peek()==="["){i++;skip();
+          if(peek()===":"){i++;let end=null;skip();if(peek()!=="]")end=parseOr();skip();
+            if(peek()!=="]")throw new Error("falta ] na linha "+line);i++;
+            v=typeof v==="string"||Array.isArray(v)?v.slice(0,end==null?undefined:end):(()=>{throw new Error("não fatiável na linha "+line)})();continue}
+          const idx=parseOr();skip();
+          if(peek()===":"){i++;let end=null;skip();if(peek()!=="]")end=parseOr();skip();
+            if(peek()!=="]")throw new Error("falta ] na linha "+line);i++;
+            v=v.slice(idx,end==null?undefined:end);continue}
+          if(peek()!=="]")throw new Error("falta ] na linha "+line);i++;
+          v=Array.isArray(v)||typeof v==="string"?v[idx<0?v.length+idx:idx]:undefined;continue}
+        if(peek()==="."){const m=/^\.([A-Za-z_][A-Za-z0-9_]*)\s*\(/.exec(s.slice(i));
+          if(m){i+=m[0].length;const args=parseArgs();
+            if(Array.isArray(v)&&m[1]==="append"){v.push(args[0]);v=null;continue}
+            if(Array.isArray(v)&&m[1]==="pop"){v=v.pop();continue}
+            if(typeof v==="string"&&m[1]==="upper"){v=v.toUpperCase();continue}
+            if(typeof v==="string"&&m[1]==="lower"){v=v.toLowerCase();continue}
+            if(typeof v==="string"&&m[1]==="strip"){v=v.trim();continue}
+            if(typeof v==="string"&&m[1]==="split"){v=v.split(args[0]??/\s+/).filter(x=>x!=="");continue}
+            if(typeof v==="string"&&m[1]==="join"){v=(args[0]||[]).map(fmt).join(v);continue}
+            throw new Error("método não suportado neste subconjunto: ."+m[1]+" (linha "+line+")")}}
+        return v;
+      }
+    }
+    function parseArgs(){const args=[];skip();if(peek()===")"){i++;return args}
+      for(;;){args.push(parseOr());skip();if(peek()===","){i++;continue}break}
+      skip();if(peek()!==")")throw new Error("falta ) na linha "+line);i++;return args}
+    function parseAtom(){
+      skip();
+      if(peek()==="("){i++;const v=parseOr();skip();if(peek()!==")")throw new Error("falta ) na linha "+line);i++;return v}
+      if(peek()==="["){i++;const arr=[];skip();if(peek()==="]"){i++;return arr}
+        for(;;){arr.push(parseOr());skip();if(peek()===","){i++;continue}break}
+        skip();if(peek()!=="]")throw new Error("falta ] na linha "+line);i++;return arr}
+      if(peek()==='"'||peek()==="'"){const q=s[i++];let out2="";
+        while(i<s.length&&s[i]!==q){if(s[i]==="\\"){i++;out2+={n:"\n",t:"\t","\\":"\\","'":"'",'"':'"'}[s[i]]??s[i];i++}else out2+=s[i++]}
+        if(s[i]!==q)throw new Error("string não fechada na linha "+line);i++;return out2}
+      const rest=s.slice(i);let m=/^\d+(\.\d+)?/.exec(rest);
+      if(m){i+=m[0].length;return Number(m[0])}
+      m=/^[A-Za-z_][A-Za-z0-9_]*/.exec(rest);
+      if(m){const name=m[0];i+=name.length;skip();
+        if(peek()==="("){i++;const args=parseArgs();return callBuiltin(name,args,env,line)}
+        if(name==="True")return true;if(name==="False")return false;if(name==="None")return null;
+        if(name in env)return env[name];
+        if(name in globals)return globals[name];
+        throw new Error("NameError: '"+name+"' não definido (linha "+line+")")}
+      throw new Error("sintaxe não suportada perto de '"+rest.slice(0,16)+"' (linha "+line+")");
+    }
+    function callBuiltin(name,args,env2,line2){
+      switch(name){
+        case "print":out.push(args.map(fmt).join(" "));return null;
+        case "len":return (args[0]||"").length;
+        case "range":{const[a,b,c]=args.length===1?[0,args[0],1]:[args[0],args[1],args[2]||1];
+          const r=[];if(c>0)for(let x=a;x<b;x+=c)r.push(x);else if(c<0)for(let x=a;x>b;x+=c)r.push(x);return r}
+        case "str":return fmt(args[0]);
+        case "int":return Math.trunc(Number(args[0]));
+        case "float":return Number(args[0]);
+        case "abs":return Math.abs(args[0]);
+        case "min":return Math.min(...(Array.isArray(args[0])?args[0]:args));
+        case "max":return Math.max(...(Array.isArray(args[0])?args[0]:args));
+        case "sum":return (args[0]||[]).reduce((a,b)=>a+b,0);
+        case "sorted":return[...(args[0]||[])].sort((a,b)=>a<b?-1:a>b?1:0);
+        case "input":throw new Error("input() não é suportado neste subconjunto local (linha "+line2+")");
+        default:{
+          const fn=(name in env2?env2[name]:globals[name]);
+          if(fn&&fn.__pyFn)return callPyFn(fn,args,line2);
+          throw new Error("NameError: função '"+name+"' não definida neste subconjunto (linha "+line2+")")}
+      }
+    }
+    const v=parseOr();skip();
+    if(i<s.length)throw new Error("sintaxe não suportada perto de '"+s.slice(i,i+16)+"' (linha "+line+")");
+    return v;
+  }
+  function callPyFn(fn,args,line){
+    const env=Object.assign({},fn.closure);
+    fn.params.forEach((p,idx)=>{env[p]=args[idx]});
+    const r=execBlock(fn.body,env);
+    return r&&r.__return!==undefined?r.__return:null;
+  }
+  let steps=0;
+  function execBlock(stmts,env){
+    for(let idx=0;idx<stmts.length;idx++){
+      if(++steps>200000)throw new Error("limite de passos excedido (possível laço infinito)");
+      const st=stmts[idx],text=st.text;
+      let m;
+      if(m=/^def\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*:$/.exec(text)){
+        env[m[1]]={__pyFn:true,params:m[2].split(",").map(x=>x.trim()).filter(Boolean),body:st.body,closure:Object.assign({},env)};
+        continue;
+      }
+      if(/^if\b.*:$/.test(text)){
+        let done=false;
+        if(truthy(evalExpr(text.slice(2,-1).trim(),env,st.line))){const r=execBlock(st.body,env);if(r)return r;done=true}
+        let j=idx+1;
+        while(j<stmts.length&&/^(elif|else)\b/.test(stmts[j].text)){
+          const branch=stmts[j];
+          if(!done){
+            if(branch.text.startsWith("else")){const r=execBlock(branch.body,env);if(r)return r;done=true}
+            else if(truthy(evalExpr(branch.text.slice(4,-1).trim(),env,branch.line))){const r=execBlock(branch.body,env);if(r)return r;done=true}
+          }
+          j++;
+        }
+        idx=j-1;continue;
+      }
+      if(m=/^for\s+([A-Za-z_]\w*)\s+in\s+(.+):$/.exec(text)){
+        const seq=evalExpr(m[2],env,st.line);
+        const items=Array.isArray(seq)?seq:typeof seq==="string"?[...seq]:null;
+        if(!items)throw new Error("for sobre valor não iterável na linha "+st.line);
+        for(const item of items){env[m[1]]=item;const r=execBlock(st.body,env);
+          if(r&&r.__break)break;if(r&&r.__return!==undefined)return r}
+        continue;
+      }
+      if(/^while\b.*:$/.test(text)){
+        let guard=0;
+        while(truthy(evalExpr(text.slice(5,-1).trim(),env,st.line))){
+          if(++guard>100000)throw new Error("limite de iterações do while excedido (linha "+st.line+")");
+          const r=execBlock(st.body,env);
+          if(r&&r.__break)break;if(r&&r.__return!==undefined)return r;
+        }
+        continue;
+      }
+      if(text==="break")return{__break:true};
+      if(text==="continue")continue;
+      if(text==="pass")continue;
+      if(m=/^return\b\s*(.*)$/.exec(text))return{__return:m[1]?evalExpr(m[1],env,st.line):null};
+      if((m=/^([A-Za-z_]\w*)\s*(\+=|-=|\*=|\/=|=)\s*(.+)$/.exec(text))&&!/==/.test(text)){
+        const val=evalExpr(m[3],env,st.line);
+        if(m[2]==="=")env[m[1]]=val;
+        else{const cur=m[1] in env?env[m[1]]:globals[m[1]];
+          env[m[1]]=m[2]==="+="?(typeof cur==="string"||typeof val==="string"?fmt(cur)+fmt(val):Array.isArray(cur)?cur.concat(val):cur+val)
+            :m[2]==="-="?cur-val:m[2]==="*="?cur*val:cur/val}
+        continue;
+      }
+      if(/^(import|from|class|try|with|lambda)\b/.test(text))
+        throw new Error("recurso fora do subconjunto Python local: '"+text.split(/\s+/)[0]+"' (linha "+st.line+")");
+      evalExpr(text,env,st.line);
+    }
+    return null;
+  }
+  execBlock(program,globals);
+  return out;
+}
+/* --- Assistente local do App Builder (regras, sem IA em nuvem) --- */
+function assistantTemplate(kind){
+  const page=(title,body,script,style="")=>`<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:sans-serif;padding:28px;background:#f8fafc;color:#17202b}button{padding:9px 16px;border-radius:9px;border:0;background:#0e7c86;color:#fff;font-weight:600;cursor:pointer}input,textarea{padding:9px;border-radius:9px;border:1px solid #cbd5e1;font:inherit}${style}</style></head><body>\n${body}\n<script>${script}<\/script></body></html>`;
+  switch(kind){
+    case "pomodoro":return{name:"Pomodoro",html:page("Pomodoro",`<h1>Pomodoro</h1><div id="t" style="font-size:72px;font-weight:800">25:00</div><button id="b">Iniciar</button> <button onclick="location.reload()">Reiniciar</button>`,`let s=1500,id;b.onclick=()=>{clearInterval(id);id=setInterval(()=>{s--;t.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(id);nexa.notify('Pomodoro','Tempo esgotado!')}},1000)}`)};
+    case "relogio":return{name:"Relógio",html:page("Relógio",`<div style="text-align:center"><div id="h" style="font-size:64px;font-weight:800"></div><div id="d"></div></div>`,`setInterval(()=>{const n=new Date();h.textContent=n.toLocaleTimeString('pt-BR');d.textContent=n.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})},500)`)};
+    case "notas":return{name:"Notas que salvam",html:page("Notas",`<h1>Notas</h1><textarea id="n" style="width:100%;height:55vh" placeholder="Escreva… salva na pasta privada do app"></textarea><p id="s"></p>`,`(async()=>{try{n.value=await nexa.fs.readFile('nota.txt')}catch(e){n.value=''}let t;n.oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{await nexa.fs.writeFile('nota.txt',n.value);s.textContent='Salvo em Home/.apps/'+(await nexa.info()).id+'/nota.txt'},400)}})()`)};
+    case "tarefas":return{name:"Lista de tarefas",html:page("Tarefas",`<h1>Tarefas</h1><input id="i" placeholder="Nova tarefa"> <button id="a">Adicionar</button><ul id="l"></ul>`,`let itens=[];async function salvar(){await nexa.storage.set('tarefas',itens)}function desenhar(){l.innerHTML='';itens.forEach((x,idx)=>{const li=document.createElement('li');li.textContent=x.t;li.style.textDecoration=x.ok?'line-through':'';li.onclick=async()=>{x.ok=!x.ok;await salvar();desenhar()};l.append(li)})}(async()=>{itens=await nexa.storage.get('tarefas')||[];desenhar()})();a.onclick=async()=>{if(!i.value.trim())return;itens.push({t:i.value.trim(),ok:false});i.value='';await salvar();desenhar()}`)};
+    case "calculadora":return{name:"Calculadora",html:page("Calculadora",`<h1>Calculadora</h1><input id="a" type="number" value="10"> <select id="op"><option>+</option><option>-</option><option>*</option><option>/</option></select> <input id="b" type="number" value="5"> <button id="c">Calcular</button><h2 id="r"></h2>`,`c.onclick=()=>{const x=+a.value,y=+b.value;r.textContent='Resultado: '+({'+':x+y,'-':x-y,'*':x*y,'/':y===0?'divisão por zero':x/y}[op.value])}`)};
+    case "gorjeta":return{name:"Gorjeta",html:page("Gorjeta",`<h1>Gorjeta</h1><label>Conta (R$) <input id="v" type="number" value="100"></label><br><br><label>Porcentagem <input id="p" type="number" value="10">%</label><h2 id="r"></h2>`,`function c(){r.textContent='Total: R$ '+(v.value*(1+p.value/100)).toFixed(2)}v.oninput=p.oninput=c;c()`)};
+    case "sorteio":return{name:"Sorteio",html:page("Sorteio",`<h1>Sorteio</h1><textarea id="n" rows="6" style="width:100%" placeholder="Um nome por linha"></textarea><br><br><button id="b">Sortear</button><h2 id="r"></h2>`,`b.onclick=()=>{const nomes=n.value.split('\\n').map(x=>x.trim()).filter(Boolean);r.textContent=nomes.length?'Sorteado: '+nomes[Math.floor(Math.random()*nomes.length)]:'Escreva pelo menos um nome.'}`)};
+    case "contador":return{name:"Contador persistente",html:page("Contador",`<h1>Contador</h1><div id="n" style="font-size:72px;font-weight:800">0</div><button id="mais">+1</button> <button id="menos">-1</button> <button id="zero">Zerar</button>`,`let v=0;async function mostrar(){n.textContent=v;await nexa.storage.set('contador',v)}(async()=>{v=await nexa.storage.get('contador')||0;n.textContent=v})();mais.onclick=()=>{v++;mostrar()};menos.onclick=()=>{v--;mostrar()};zero.onclick=()=>{v=0;mostrar()}`)};
+    case "quiz":return{name:"Quiz simples",html:page("Quiz",`<h1>Quiz</h1><p id="q"></p><div id="o"></div><p id="s"></p>`,`const perguntas=[{q:'Quanto é 7 × 8?',o:['54','56','64'],c:1},{q:'Capital do Brasil?',o:['São Paulo','Brasília','Rio de Janeiro'],c:1},{q:'Qual planeta é o planeta vermelho?',o:['Vênus','Júpiter','Marte'],c:2}];let i=0,pontos=0;function mostrar(){if(i>=perguntas.length){q.textContent='Fim! Pontos: '+pontos+'/'+perguntas.length;o.innerHTML='';return}q.textContent=perguntas[i].q;o.innerHTML='';perguntas[i].o.forEach((texto,idx)=>{const b=document.createElement('button');b.textContent=texto;b.style.margin='4px';b.onclick=()=>{if(idx===perguntas[i].c)pontos++;i++;mostrar()};o.append(b)})}mostrar()`)};
+    case "desenho":return{name:"Desenho",html:page("Desenho",`<h1>Desenho</h1><input type="color" id="c" value="#0e7c86"> <button id="limpar">Limpar</button><br><br><canvas id="cv" width="640" height="420" style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;touch-action:none"></canvas>`,`const x=cv.getContext('2d');let desenhando=false;cv.onpointerdown=e=>{desenhando=true;x.beginPath();x.moveTo(e.offsetX,e.offsetY)};cv.onpointermove=e=>{if(!desenhando)return;x.strokeStyle=c.value;x.lineWidth=4;x.lineCap='round';x.lineTo(e.offsetX,e.offsetY);x.stroke()};addEventListener('pointerup',()=>desenhando=false);limpar.onclick=()=>x.clearRect(0,0,cv.width,cv.height)`)};
+    case "adivinhar":return{name:"Adivinhe o número",html:page("Adivinhe",`<h1>Adivinhe o número</h1><p>Entre 1 e 100</p><input id="g" type="number"> <button id="b">Chutar</button><p id="m"></p>`,`const alvo=1+Math.floor(Math.random()*100);let n=0;b.onclick=()=>{n++;m.textContent=+g.value===alvo?'Acertou em '+n+' tentativas!':+g.value<alvo?'Maior…':'Menor…'}`)};
+    case "cronometro":return{name:"Cronômetro",html:page("Cronômetro",`<h1>Cronômetro</h1><div id="t" style="font-size:64px;font-weight:800">00:00.0</div><button id="b">Iniciar/Pausar</button> <button id="z">Zerar</button>`,`let inicio=0,acumulado=0,id=null;function mostrar(ms){t.textContent=String(Math.floor(ms/60000)).padStart(2,'0')+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')+'.'+Math.floor(ms/100)%10}b.onclick=()=>{if(id){acumulado+=Date.now()-inicio;clearInterval(id);id=null}else{inicio=Date.now();id=setInterval(()=>mostrar(acumulado+Date.now()-inicio),100)}};z.onclick=()=>{acumulado=0;mostrar(0)}`)};
+  }
+  return null;
+}
+function assistantGenerate(prompt,currentCode){
+  const p=normText(prompt);
+  if(!p.trim())return{ok:false,message:"Escreva um pedido, por exemplo: “crie um pomodoro” ou “modo escuro”."};
+  // edições simples sobre o código atual
+  if(currentCode){
+    if(/modo escuro|tema escuro|fundo preto/.test(p)){
+      const style='<style id="nexa-assistente">body{background:#111827!important;color:#f9fafb!important}input,textarea,select{background:#1f2937;color:#f9fafb;border-color:#4b5563}</style>';
+      const html=currentCode.includes('id="nexa-assistente"')?currentCode.replace(/<style id="nexa-assistente">[\s\S]*?<\/style>/,style)
+        :currentCode.includes("</head>")?currentCode.replace("</head>",style+"</head>"):style+currentCode;
+      return{ok:true,kind:"edit",html,message:"Apliquei o modo escuro ao código atual (regra local)."};
+    }
+    if(/modo claro|tema claro|fundo branco/.test(p)){
+      const html=currentCode.replace(/<style id="nexa-assistente">[\s\S]*?<\/style>/,"");
+      return{ok:true,kind:"edit",html,message:"Removi o estilo escuro do assistente e voltei ao claro."};
+    }
+    let m=/t[ií]tulo\s+(?:para\s+|seja\s+)?["']?([^"'\n]{1,60})["']?\s*$/i.exec(String(prompt).trim());
+    if(/titulo/.test(p)&&m){
+      const title=m[1].trim();
+      let html=currentCode.replace(/<title>[\s\S]*?<\/title>/i,"<title>"+title+"</title>");
+      if(!/<title>/i.test(currentCode))html=html.replace(/<head([^>]*)>/i,"<head$1><title>"+title+"</title>");
+      html=html.replace(/<h1([^>]*)>[\s\S]*?<\/h1>/i,"<h1$1>"+title+"</h1>");
+      return{ok:true,kind:"edit",html,message:"Troquei o título para “"+title+"”."};
+    }
+    const cores={azul:"#2563eb",verde:"#16a34a",vermelho:"#dc2626",roxo:"#7c3aed",rosa:"#db2777",laranja:"#ea580c",amarelo:"#eab308",preto:"#111827",branco:"#ffffff",cinza:"#6b7280",turquesa:"#0e7c86"};
+    m=/cor\s+(?:de fundo\s+)?(?:para\s+)?([a-z]+)/.exec(p);
+    if(m&&cores[m[1]]){
+      const style='<style id="nexa-assistente-cor">body{background:'+cores[m[1]]+'!important}</style>';
+      const html=currentCode.includes('id="nexa-assistente-cor"')?currentCode.replace(/<style id="nexa-assistente-cor">[\s\S]*?<\/style>/,style)
+        :currentCode.includes("</head>")?currentCode.replace("</head>",style+"</head>"):style+currentCode;
+      return{ok:true,kind:"edit",html,message:"Mudei a cor de fundo para "+m[1]+" ("+cores[m[1]]+")."};
+    }
+  }
+  const kinds=[["pomodoro",/pomodoro|foco/],["relogio",/relogio|hora/],["notas",/nota|bloco|diario/],
+    ["tarefas",/tarefa|lista|afazeres/],["gorjeta",/gorjeta/],["calculadora",/calculadora|calcular/],
+    ["sorteio",/sorteio|sortear|rifa/],["contador",/contador|contar/],["quiz",/quiz|perguntas|trivia/],
+    ["desenho",/desenho|desenhar|pintar|canvas/],["adivinhar",/adivinh|numero secreto|jogo/],
+    ["cronometro",/cronometro|temporizador/]];
+  for(const[kind,re]of kinds)if(re.test(p)){
+    const t=assistantTemplate(kind);
+    return{ok:true,kind:"template",name:t.name,html:t.html,
+      message:"Gerei “"+t.name+"” a partir de um modelo local por palavra-chave. Edite o código à vontade."};
+  }
+  return{ok:false,message:"Não reconheci esse pedido. Sou um assistente local por regras, sem IA em nuvem. Sei criar: pomodoro, relógio, notas que salvam, tarefas, calculadora, gorjeta, sorteio, contador persistente, quiz, desenho, adivinhar número e cronômetro; e editar: modo escuro/claro, título X, cor Y."};
+}
+function mdToHtml(md){
+  const escMd=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const inline=s=>escMd(s)
+    .replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g,"<em>$1</em>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const out=[];let inCode=false,inList=false,inOl=false;
+  const closeLists=()=>{if(inList){out.push("</ul>");inList=false}if(inOl){out.push("</ol>");inOl=false}};
+  for(const line of String(md).split("\n")){
+    if(/^```/.test(line)){closeLists();out.push(inCode?"</code></pre>":"<pre><code>");inCode=!inCode;continue}
+    if(inCode){out.push(escMd(line));continue}
+    let m;
+    if(m=/^(#{1,6})\s+(.*)$/.exec(line)){closeLists();out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`)}
+    else if(/^\s*[-*]\s+/.test(line)){if(!inList){closeLists();out.push("<ul>");inList=true}
+      out.push("<li>"+inline(line.replace(/^\s*[-*]\s+/,""))+"</li>")}
+    else if(/^\s*\d+[.)]\s+/.test(line)){if(!inOl){closeLists();out.push("<ol>");inOl=true}
+      out.push("<li>"+inline(line.replace(/^\s*\d+[.)]\s+/,""))+"</li>")}
+    else if(/^>\s?/.test(line)){closeLists();out.push("<blockquote>"+inline(line.replace(/^>\s?/,""))+"</blockquote>")}
+    else if(/^\s*(-{3,}|\*{3,})\s*$/.test(line)){closeLists();out.push("<hr>")}
+    else if(!line.trim())closeLists();
+    else{closeLists();out.push("<p>"+inline(line)+"</p>")}
+  }
+  if(inCode)out.push("</code></pre>");
+  closeLists();
+  return out.join("\n");
+}
+function highlightCode(code,lang){
+  const escH=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const src=String(code);
+  const wrap=(cls,text)=>'<span class="tok-'+cls+'">'+escH(text)+"</span>";
+  function tokenize(patterns){
+    let out="",i=0;
+    while(i<src.length){
+      let matched=false;
+      for(const[cls,re]of patterns){
+        re.lastIndex=i;const m=re.exec(src);
+        if(m&&m.index===i&&m[0].length){out+=cls?wrap(cls,m[0]):escH(m[0]);i+=m[0].length;matched=true;break}
+      }
+      if(!matched){out+=escH(src[i]);i++}
+    }
+    return out;
+  }
+  const str=/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)/y;
+  const num=/\b\d+(?:\.\d+)?\b/y;
+  if(lang==="json")return tokenize([["str",/"(?:\\.|[^"\\])*"(?=\s*:)/y],["str2",str],["num",num],
+    ["kw",/\b(true|false|null)\b/y],["pun",/[{}[\],:]/y]]);
+  if(lang==="html")return tokenize([["com",/<!--[\s\S]*?-->/y],["tag",/<\/?[A-Za-z][^>\s]*/y],
+    ["attr",/[A-Za-z-]+(?==)/y],["str",str],["pun",/\/?>|=/y]]);
+  if(lang==="css")return tokenize([["com",/\/\*[\s\S]*?\*\//y],["str",str],["num",/#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|em|rem|%|vh|vw|s|ms)?\b/y],
+    ["prop",/[a-z-]+(?=\s*:)/y],["sel",/[.#][A-Za-z][\w-]*/y],["pun",/[{}():;,]/y]]);
+  if(lang==="md")return tokenize([["kw",/^#{1,6}.*$/my],["str",/`[^`]+`/y],["num",/\*\*[^*]+\*\*/y],
+    ["tag",/\[[^\]]+\]\([^)]+\)/y]]);
+  if(lang==="py")return tokenize([["com",/#.*$/my],["str",str],["num",num],
+    ["kw",/\b(def|return|if|elif|else|for|while|in|and|or|not|True|False|None|break|continue|pass|import|from|class|lambda)\b/y],
+    ["fn",/\b(print|len|range|str|int|float|abs|min|max|sum|sorted|input)\b/y]]);
+  // js e genérico
+  return tokenize([["com",/\/\/.*$|\/\*[\s\S]*?\*\//my],["str",str],["num",num],
+    ["kw",/\b(const|let|var|function|return|if|else|for|while|new|class|extends|await|async|try|catch|throw|typeof|instanceof|of|in|switch|case|break|continue|this|null|undefined|true|false)\b/y],
+    ["fn",/[A-Za-z_$][\w$]*(?=\s*\()/y]]);
+}
+function langOf(name){
+  const ext=String(name||"").split(".").pop().toLowerCase();
+  return{js:"js",mjs:"js",html:"html",htm:"html",css:"css",json:"json",md:"md",markdown:"md",py:"py"}[ext]||"txt";
+}
+function formatCodeSimple(code,lang){
+  if(lang==="json"){try{return JSON.stringify(JSON.parse(code),null,2)}catch(e){return code}}
+  const lines=String(code).split("\n").map(l=>l.trim()).filter((l,i,a)=>l!==""||(a[i-1]&&a[i-1]!==""));
+  let depth=0;const out=[];
+  for(const line of lines){
+    let d=depth;
+    if(/^[}\])]/.test(line)||/^<\//.test(line))d=Math.max(0,depth-1);
+    out.push("  ".repeat(d)+line);
+    const opens=(line.match(/[{[(]/g)||[]).length,closes=(line.match(/[}\])]/g)||[]).length;
+    const tagOpen=/^<([A-Za-z][\w-]*)(?:\s[^>]*)?>$/.test(line)&&!/^<(br|hr|img|input|meta|link)\b/.test(line)?1:0;
+    const tagClose=/^<\//.test(line)?1:0;
+    depth=Math.max(0,depth+opens-closes+tagOpen-tagClose);
+  }
+  return out.join("\n");
+}
+/*PHASE5-ENGINE-END*/
+
+
+/* ---------- Ponte window.nexa para apps criados (fase 5) ---------- */
+function appSlug(name){return normText(name).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,32)||"app"}
+function ensureFolderPath(path){
+  let node=FS;
+  for(const seg of path){
+    let child=(node.children||[]).find(c=>c.name===seg);
+    if(!child){child=folder(seg);node.children.push(child)}
+    if(child.type!=="folder")throw new Error(seg+" não é uma pasta.");
+    node=child;
+  }
+  return node;
+}
+function privateAppFolder(appId,create=true){
+  const home=nodeAt(["Home"])||ensureFolderPath(["Home"]);
+  let apps=home.children.find(c=>c.name===".apps");
+  if(!apps){if(!create)return null;apps=folder(".apps");home.children.push(apps)}
+  let mine=apps.children.find(c=>c.name===appId);
+  if(!mine){if(!create)return null;mine=folder(appId);apps.children.push(mine);saveFS()}
+  return mine;
+}
+function migrateInstalled(){
+  let changed=false;
+  installed.forEach(a=>{
+    if(!a.permissions){a.permissions={read:true,write:true};changed=true}
+    if(!a.version){a.version="1.0.0";changed=true}
+  });
+  if(changed)save("installed",installed);
+}
+function appFsHost(appMeta,method,args){
+  const perms=appMeta.permissions||{read:true,write:true};
+  const opMap={"fs.readFile":"read","fs.list":"list","fs.exists":"exists","fs.writeFile":"write","fs.delete":"write",
+    "storage.get":"storageGet","storage.set":"storageSet","notify":"notify","info":"info"};
+  const op=opMap[method];
+  if(!op)throw new Error("Método desconhecido da ponte nexa: "+method);
+  if(op==="notify"){toast(String(args[0]||appMeta.name)+": "+String(args[1]||""));
+    logEvent("app","Notificação de "+appMeta.name+": "+String(args[1]||""));return true}
+  if(op==="info")return{id:appMeta.id,name:appMeta.name,version:appMeta.version||"1.0.0",
+    permissions:{read:perms.read!==false,write:perms.write!==false},
+    pasta:"Home/.apps/"+appMeta.id};
+  if(op==="storageGet"||op==="storageSet"){
+    const chk=checkAppPermission(perms,op,"");
+    if(!chk.ok)throw new Error(chk.error);
+    const key="appstorage_"+appMeta.id;
+    const data=load(key,{});
+    if(op==="storageGet")return args[0] in data?data[args[0]]:null;
+    data[String(args[0])]=args[1]===undefined?null:args[1];
+    if(JSON.stringify(data).length>400000)throw new Error("Armazenamento privado do app cheio (limite local de ~400 KB).");
+    save(key,data);return true;
+  }
+  const chk=checkAppPermission(perms,op,args[0]||"");
+  if(!chk.ok)throw new Error(chk.error);
+  const segs=chk.segments;
+  const root=privateAppFolder(appMeta.id,true);
+  const navigate=(create)=>{
+    let node=root;
+    for(const seg of segs){
+      let child=(node.children||[]).find(c=>c.name===seg);
+      if(!child){
+        if(!create)return null;
+        child=folder(seg);node.children.push(child);
+      }
+      node=child;
+    }
+    return node;
+  };
+  if(method==="fs.exists")return!!navigate(false);
+  if(method==="fs.list"){
+    const node=navigate(false);
+    if(!node)throw new Error("Pasta não encontrada na pasta privada: "+(args[0]||"/"));
+    if(node.type!=="folder")throw new Error("Não é uma pasta: "+args[0]);
+    return node.children.map(c=>({name:c.name,type:c.type,size:c.type==="file"?(c.content||"").length:0,modified:c.modified}));
+  }
+  if(method==="fs.readFile"){
+    const node=navigate(false);
+    if(!node||node.type!=="file")throw new Error("Arquivo não encontrado na pasta privada: "+args[0]);
+    return node.content||"";
+  }
+  if(method==="fs.writeFile"){
+    if(!segs.length)throw new Error("Informe o nome do arquivo.");
+    const content=String(args[1]??"");
+    if(content.length>500000)throw new Error("Arquivo grande demais para o armazenamento local (limite ~500 KB por arquivo do app).");
+    const parentSegs=segs.slice(0,-1);let parent=root;
+    for(const seg of parentSegs){
+      let child=parent.children.find(c=>c.name===seg);
+      if(!child){child=folder(seg);parent.children.push(child)}
+      if(child.type!=="folder")throw new Error(seg+" não é uma pasta.");
+      parent=child;
+    }
+    const name=segs[segs.length-1];
+    let node=parent.children.find(c=>c.name===name);
+    if(node&&node.type==="folder")throw new Error(name+" é uma pasta.");
+    if(!node){node=file(name,content);parent.children.push(node)}
+    else{node.content=content;node.modified=Date.now()}
+    saveFS();logEvent("app",appMeta.name+" gravou "+segs.join("/")+" na pasta privada");
+    return true;
+  }
+  if(method==="fs.delete"){
+    if(!segs.length)throw new Error("Não é possível apagar a pasta privada inteira.");
+    let parent=root;
+    for(const seg of segs.slice(0,-1)){
+      parent=(parent.children||[]).find(c=>c.name===seg);
+      if(!parent)throw new Error("Não encontrado: "+args[0]);
+    }
+    const i=parent.children.findIndex(c=>c.name===segs[segs.length-1]);
+    if(i<0)throw new Error("Não encontrado: "+args[0]);
+    parent.children.splice(i,1);saveFS();return true;
+  }
+  throw new Error("Método desconhecido: "+method);
+}
+function nexaClientScript(appMeta){
+  return `<script>(function(){
+  var pendentes={},seq=0;
+  var standalone=(window.parent===window);
+  function localCall(method,args){
+    var ns="nexa_standalone_"+${JSON.stringify(appMeta.id)}+"_";
+    if(method==="info")return Promise.resolve({id:${JSON.stringify(appMeta.id)},name:${JSON.stringify(appMeta.name)},version:${JSON.stringify(appMeta.version||"1.0.0")},permissions:${JSON.stringify(appMeta.permissions||{read:true,write:true})},pasta:"(página única: armazenamento do navegador)"});
+    if(method==="notify"){alert(String(args[0]||"")+"\\n"+String(args[1]||""));return Promise.resolve(true)}
+    if(method==="storage.get"){try{return Promise.resolve(JSON.parse(localStorage.getItem(ns+"storage")||"{}")[args[0]]??null)}catch(e){return Promise.resolve(null)}}
+    if(method==="storage.set"){var d={};try{d=JSON.parse(localStorage.getItem(ns+"storage")||"{}")}catch(e){}d[args[0]]=args[1];localStorage.setItem(ns+"storage",JSON.stringify(d));return Promise.resolve(true)}
+    if(method==="fs.readFile"){var v=localStorage.getItem(ns+"fs:"+args[0]);return v==null?Promise.reject(new Error("Arquivo não encontrado: "+args[0])):Promise.resolve(v)}
+    if(method==="fs.writeFile"){localStorage.setItem(ns+"fs:"+args[0],String(args[1]??""));return Promise.resolve(true)}
+    if(method==="fs.exists")return Promise.resolve(localStorage.getItem(ns+"fs:"+args[0])!=null);
+    if(method==="fs.delete"){localStorage.removeItem(ns+"fs:"+args[0]);return Promise.resolve(true)}
+    if(method==="fs.list"){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(ns+"fs:")===0)out.push({name:k.slice((ns+"fs:").length),type:"file",size:(localStorage.getItem(k)||"").length})}return Promise.resolve(out)}
+    return Promise.reject(new Error("Método desconhecido: "+method));
+  }
+  function call(method,args){
+    if(standalone)return localCall(method,args);
+    return new Promise(function(resolve,reject){
+      var id=++seq;pendentes[id]={resolve:resolve,reject:reject};
+      parent.postMessage({nexaCall:{id:id,method:method,args:args}},"*");
+      setTimeout(function(){if(pendentes[id]){delete pendentes[id];reject(new Error("A ponte nexa não respondeu (tempo esgotado)."))}},6000);
+    });
+  }
+  addEventListener("message",function(e){
+    if(e.data&&e.data.nexaResult&&pendentes[e.data.nexaResult.id]){
+      var p=pendentes[e.data.nexaResult.id];delete pendentes[e.data.nexaResult.id];
+      if(e.data.nexaResult.ok)p.resolve(e.data.nexaResult.value);
+      else p.reject(new Error(e.data.nexaResult.error||"Erro na ponte nexa"));
+    }
+  });
+  window.nexa={
+    fs:{
+      readFile:function(p){return call("fs.readFile",[p])},
+      writeFile:function(p,c){return call("fs.writeFile",[p,c])},
+      list:function(p){return call("fs.list",[p||""])},
+      delete:function(p){return call("fs.delete",[p])},
+      exists:function(p){return call("fs.exists",[p])}
+    },
+    storage:{
+      get:function(k){return call("storage.get",[k])},
+      set:function(k,v){return call("storage.set",[k,v])}
+    },
+    notify:function(t,txt){return call("notify",[t,txt])},
+    info:function(){return call("info",[])}
+  };
+})();<\/script>`;
+}
+function injectNexaBridge(html,appMeta,withConsole){
+  const consoleHook=withConsole?`<script>(function(){var send=function(t,a){parent.postMessage({nexaConsole:t,msg:a.map(function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")},"*")};
+    ["log","warn","error","info"].forEach(function(k){var o=console[k];console[k]=function(){send(k,[].slice.call(arguments));o.apply(console,arguments)}});
+    addEventListener("error",function(e){send("error",[e.message])});
+    addEventListener("unhandledrejection",function(e){send("error",[String(e.reason&&e.reason.message||e.reason)])});
+    addEventListener("message",function(e){if(e.data&&e.data.nexaEval!=null){try{send("log",["→ "+eval(e.data.nexaEval)])}catch(err){send("error",[err.message])}}});
+  })();<\/script>`:"";
+  const inject=nexaClientScript(appMeta)+consoleHook;
+  if(/<body[^>]*>/i.test(html))return html.replace(/<body[^>]*>/i,m=>m+inject);
+  if(/<head[^>]*>/i.test(html))return html.replace(/<head[^>]*>/i,m=>m+inject);
+  return inject+html;
+}
+function attachNexaBridge(frame,appMeta,onWrite){
+  const handler=e=>{
+    if(!frame.contentWindow||e.source!==frame.contentWindow)return;
+    const call=e.data&&e.data.nexaCall;
+    if(!call)return;
+    let result;
+    try{result={id:call.id,ok:true,value:appFsHost(appMeta,call.method,call.args||[])}}
+    catch(err){result={id:call.id,ok:false,error:err.message}}
+    frame.contentWindow.postMessage({nexaResult:result},"*");
+    if(result.ok&&/write|delete|storage\.set/.test(call.method)&&onWrite)onWrite(call);
+  };
+  addEventListener("message",handler);
+  return()=>removeEventListener("message",handler);
+}
+function openCustomApp(win,app){
+  migrateInstalled();
+  privateAppFolder(app.id,true);
+  const f=el("iframe","preview");f.setAttribute("sandbox","allow-scripts");
+  f.srcdoc=injectNexaBridge(app.html,app,false);
+  win.body.append(f);
+  const cleanup=attachNexaBridge(f,app);
+  win.onCleanup=cleanup;
+  logEvent("app","Abriu app criado "+app.name+" (pasta privada Home/.apps/"+app.id+")");
+}
+const BUILDER_TEMPLATES_V5=[
+  ...BUILDER_TEMPLATES.filter(t=>!["Notas rápidas","Lista de tarefas"].includes(t.name)),
+  {name:"Notas que salvam",desc:"Salva na pasta privada (nexa.fs)",kind:"notas"},
+  {name:"Lista de tarefas",desc:"Persiste com nexa.storage",kind:"tarefas"},
+  {name:"Contador persistente",desc:"Lembra o valor (nexa.storage)",kind:"contador"},
+  {name:"Sorteio",desc:"Sortear nomes",kind:"sorteio"},
+  {name:"Quiz simples",desc:"Perguntas e pontos",kind:"quiz"},
+  {name:"Desenho",desc:"Canvas para desenhar",kind:"desenho"},
+  {name:"Calculadora",desc:"Quatro operações",kind:"calculadora"},
+  {name:"Cronômetro",desc:"Iniciar, pausar, zerar",kind:"cronometro"},
+].map(t=>t.kind?{name:t.name,desc:t.desc,html:assistantTemplate(t.kind).html}:t);
+
+function buildAppBuilder(win){
+  migrateInstalled();
+  const savedDraft=load("builder_draft",null);
+  let info=savedDraft&&savedDraft.info?savedDraft.info:
+    {name:"Meu App",desc:"Um app criado no Nexa OS",icon:"◆",from:"#0e7c86",to:"#db2777",width:760,height:540,version:"1.0.0",
+     permissions:{read:true,write:true}};
+  if(!info.permissions)info.permissions={read:true,write:true};
+  let code=savedDraft&&savedDraft.code?savedDraft.code:BUILDER_TEMPLATES_V5[0].html;
+  let draftId=savedDraft&&savedDraft.draftId?savedDraft.draftId:"draft-"+uid();
+  let viewport="desktop",autoRun=true,currentTab="editor";
+  let saveTimer=null;
+  const persistDraft=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(()=>
+    save("builder_draft",{info,code,draftId,savedAt:Date.now()}),350)};
+  const draftMeta=()=>({id:draftId,name:info.name||"Meu App",version:info.version||"1.0.0",
+    permissions:{read:info.permissions.read!==false,write:info.permissions.write!==false}});
+  win.body.innerHTML=`<div class="app-col">
+    <div class="toolbar"><strong>App Builder</strong>
+      <button class="btn small" data-a="templates">Modelos (${BUILDER_TEMPLATES_V5.length})</button>
+      <button class="btn small" data-a="assistant">Assistente local</button>
+      <button class="btn small" data-a="newproject">Novo projeto</button>
+      <label class="small"><input type="checkbox" data-auto checked> Auto-executar</label>
+      <span class="spacer"></span>
+      <button class="btn small" data-a="exportpkg">Baixar pacote</button>
+      <button class="btn small" data-a="exporthtml">Baixar HTML único</button>
+      <button class="btn small" data-a="run">▶ Executar</button>
+      <button class="btn primary small" data-a="install">Instalar no Nexa OS</button></div>
+    <div class="tabs" data-tabs>
+      <button data-tab="editor" class="sel">Editor</button><button data-tab="arquivos">Arquivos do app</button>
+      <button data-tab="info">Info e permissões</button><button data-tab="manifest">Manifest</button></div>
+    <div class="split" style="flex:1;min-height:0">
+      <div class="app-col" style="flex:1;min-width:0" data-left></div>
+      <div class="app-col" style="flex:1;min-width:0;border-left:1px solid rgba(120,140,160,.25)">
+        <div class="toolbar"><strong>Preview</strong><span class="muted small">ponte window.nexa ativa</span><span class="spacer"></span>
+          ${["mobile","tablet","desktop"].map(v=>`<button class="btn small" data-vp="${v}">${{mobile:"Mobile",tablet:"Tablet",desktop:"Desktop"}[v]}</button>`).join("")}
+          <button class="btn small" data-a="reload">Recarregar</button></div>
+        <div data-previewwrap style="flex:1;display:flex;justify-content:center;background:rgba(120,140,160,.15);min-height:0"></div>
+        <div style="height:150px;border-top:1px solid rgba(120,140,160,.3);display:flex;flex-direction:column">
+          <div class="toolbar"><strong>Console</strong><span class="spacer"></span><button class="btn small" data-a="clearconsole">Limpar</button></div>
+          <div data-console style="flex:1;overflow:auto;padding:8px 12px;font-family:monospace;font-size:12.5px;white-space:pre-wrap"></div>
+          <div class="toolbar"><input type="text" data-repl placeholder="JavaScript no preview… (Enter executa)" style="flex:1"></div>
+        </div>
+      </div></div>
+    <div class="statusbar"><span data-status></span><span class="muted">Rascunho salvo automaticamente neste navegador · sem IA em nuvem</span></div></div>`;
+  const left=$("[data-left]",win.body),consoleEl=$("[data-console]",win.body);
+  const log=m=>{consoleEl.textContent+=m+"\n";consoleEl.scrollTop=consoleEl.scrollHeight};
+  let frame=null,detachBridge=null;
+  function runPreview(){
+    const wrap=$("[data-previewwrap]",win.body);wrap.innerHTML="";
+    if(detachBridge)detachBridge();
+    frame=el("iframe","preview");frame.setAttribute("sandbox","allow-scripts");
+    frame.style.width=viewport==="mobile"?"375px":viewport==="tablet"?"768px":"100%";
+    frame.style.maxWidth="100%";
+    frame.srcdoc=injectNexaBridge(code,draftMeta(),true);
+    wrap.append(frame);
+    detachBridge=attachNexaBridge(frame,draftMeta(),()=>{
+      if(currentTab==="arquivos")showTab("arquivos");
+    });
+    $("[data-status]",win.body).textContent=
+      `${code.split("\n").length} linhas · ${code.length} caracteres · pasta privada Home/.apps/${draftId}/ · ${autoRun?"auto-executar ligado":"manual"}`;
+  }
+  const onMsg=e=>{if(e.data&&e.data.nexaConsole&&frame&&e.source===frame.contentWindow)
+    log(`[${e.data.nexaConsole}] ${e.data.msg}`)};
+  addEventListener("message",onMsg);
+  win.onCleanup=()=>{removeEventListener("message",onMsg);if(detachBridge)detachBridge();persistDraft()};
+  function manifest(){return{nexa:1,name:info.name,description:info.desc,icon:info.icon,
+    iconGradient:[info.from,info.to],version:info.version,width:+info.width,height:+info.height,
+    permissions:{read:info.permissions.read!==false,write:info.permissions.write!==false},html:code}}
+  function applyManifest(m){
+    const v=validateManifest(m);
+    if(!v.ok){toast("Manifesto inválido: "+v.errors[0]);return false}
+    const n=v.normalized;code=n.html;
+    info={name:n.name,desc:n.description,icon:n.icon,from:n.iconGradient[0],to:n.iconGradient[1],
+      width:n.width,height:n.height,version:n.version,permissions:n.permissions};
+    persistDraft();runPreview();
+    toast("Manifesto aplicado."+(v.warnings.length?" Aviso: "+v.warnings[0]:""));
+    return true;
+  }
+  function showTab(tab){
+    currentTab=tab;
+    $$("[data-tabs] button",win.body).forEach(b=>b.classList.toggle("sel",b.dataset.tab===tab));
+    if(tab==="editor"){
+      left.innerHTML=`<div class="toolbar">
+          <input type="search" data-find placeholder="Buscar…" style="width:130px">
+          <input type="text" data-replace placeholder="Substituir por…" style="width:130px">
+          <button class="btn small" data-e="findnext">Buscar</button>
+          <button class="btn small" data-e="replaceall">Substituir tudo</button>
+          <input type="number" data-goline placeholder="Linha" style="width:70px">
+          <button class="btn small" data-e="goline">Ir</button>
+          <button class="btn small" data-e="format">Formatar</button>
+          <span class="muted small" data-count></span></div>
+        <div class="editor-wrap"><div class="line-nums"></div>
+          <div class="hl-wrap"><pre class="hl-pre" aria-hidden="true"></pre>
+          <textarea class="code hl-ta" spellcheck="false"></textarea></div></div>
+        <p class="muted small" style="margin:6px 10px">API no preview e no app instalado:
+          <code>await nexa.fs.writeFile("nota.txt","oi")</code>, <code>nexa.storage.get/set</code>,
+          <code>nexa.notify(título,texto)</code>, <code>nexa.info()</code> — só na pasta privada do app.</p>`;
+      const ta=$("textarea",left),nums=$(".line-nums",left),pre=$(".hl-pre",left);
+      ta.value=code;
+      const upd=()=>{
+        nums.innerHTML=Array.from({length:ta.value.split("\n").length},(_,i)=>i+1).join("<br>");
+        nums.scrollTop=ta.scrollTop;
+        pre.innerHTML=highlightCode(ta.value,"html")+"\n";
+        pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft;
+        $("[data-count]",left).textContent=`${ta.value.split("\n").length} linhas · ${ta.value.length} caracteres`;
+      };
+      ta.oninput=()=>{code=ta.value;upd();persistDraft();if(autoRun)runPreview()};
+      ta.onscroll=()=>{nums.scrollTop=ta.scrollTop;pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft};
+      ta.onkeydown=e=>{
+        if(e.key==="Tab"){e.preventDefault();ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");ta.oninput()}
+        if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="f"){e.preventDefault();$("[data-find]",left).focus()}
+        if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();persistDraft();toast("Rascunho do projeto salvo.")}
+      };
+      let lastFind=-1;
+      left.addEventListener("click",e=>{
+        const a=e.target.closest("[data-e]")?.dataset.e;if(!a)return;
+        if(a==="findnext"){
+          const q=$("[data-find]",left).value;if(!q)return;
+          const idx=ta.value.toLowerCase().indexOf(q.toLowerCase(),lastFind+1);
+          const found=idx>=0?idx:ta.value.toLowerCase().indexOf(q.toLowerCase());
+          if(found<0)return toast("Não encontrado: "+q);
+          lastFind=found;ta.focus();ta.setSelectionRange(found,found+q.length);
+          ta.scrollTop=Math.max(0,(ta.value.slice(0,found).split("\n").length-4)*20);ta.onscroll();
+        }
+        if(a==="replaceall"){
+          const q=$("[data-find]",left).value,r=$("[data-replace]",left).value;
+          if(!q)return;const parts=ta.value.split(q);
+          if(parts.length<2)return toast("Nada para substituir.");
+          ta.value=parts.join(r);ta.oninput();toast((parts.length-1)+" substituição(ões).");
+        }
+        if(a==="goline"){
+          const n=Math.max(1,+$("[data-goline]",left).value||1);
+          const pos=ta.value.split("\n").slice(0,n-1).join("\n").length+(n>1?1:0);
+          ta.focus();ta.setSelectionRange(pos,pos);ta.scrollTop=Math.max(0,(n-4)*20);ta.onscroll();
+        }
+        if(a==="format"){ta.value=formatCodeSimple(ta.value,"html");ta.oninput();toast("Código formatado (indentação simples).")}
+      });
+      upd();
+    }else if(tab==="arquivos"){
+      const root=privateAppFolder(draftId,true);
+      const renderFiles=()=>{
+        const entries=[];
+        (function walk(node,path){(node.children||[]).forEach(c=>{
+          entries.push({node:c,path:[...path,c.name]});
+          if(c.type==="folder")walk(c,[...path,c.name])})})(root,[]);
+        left.innerHTML=`<div class="toolbar"><strong>Home/.apps/${esc(draftId)}/</strong><span class="spacer"></span>
+            <button class="btn small" data-f="new">Novo arquivo</button>
+            <button class="btn small" data-f="refresh">Atualizar</button></div>
+          <div class="main-pane">
+            <p class="muted small">Pasta privada deste app. O preview e o app instalado só enxergam aqui dentro
+              (permissões em Info). No Files ela aparece ao mostrar itens ocultos.</p>
+            ${entries.length?`<table class="file-list"><tr><th>Arquivo</th><th>Tamanho</th><th></th></tr>
+              ${entries.map((en,i)=>`<tr><td>${en.node.type==="folder"?"▣":"▢"} ${esc(en.path.join("/"))}</td>
+                <td>${en.node.type==="file"?(en.node.content||"").length+" caracteres":"pasta"}</td>
+                <td>${en.node.type==="file"?`<button class="btn small" data-edit="${i}">Editar</button>`:""}
+                <button class="btn small danger" data-del="${i}">Excluir</button></td></tr>`).join("")}</table>`
+              :'<p class="muted">Nenhum arquivo ainda. Use um modelo como “Notas que salvam” e escreva no preview.</p>'}
+            <div data-fileedit></div>
+          </div>`;
+        $("[data-f=refresh]",left).onclick=renderFiles;
+        $("[data-f=new]",left).onclick=()=>modal("Novo arquivo do app",
+          '<label>Nome (pode ter pasta, ex.: dados/nota.txt)</label><input type="text" value="nota.txt">',ov=>{
+            const name=$("input",ov).value.trim();if(!name)return false;
+            try{appFsHost(draftMeta(),"fs.writeFile",[name,""]);renderFiles()}
+            catch(err){toast(err.message);return false}
+          },"Criar");
+        $$("[data-edit]",left).forEach(b=>b.onclick=()=>{
+          const en=entries[+b.dataset.edit];const box=$("[data-fileedit]",left);
+          box.innerHTML=`<h4>${esc(en.path.join("/"))}</h4>
+            <textarea class="code" rows="10" style="width:100%">${esc(en.node.content||"")}</textarea>
+            <div class="row" style="margin-top:8px"><button class="btn primary small" data-savefile>Salvar arquivo</button></div>`;
+          $("[data-savefile]",box).onclick=()=>{
+            try{appFsHost(draftMeta(),"fs.writeFile",[en.path.join("/"),$("textarea",box).value]);
+              toast("Arquivo salvo.");renderFiles();if(autoRun)runPreview()}
+            catch(err){toast(err.message)}};
+        });
+        $$("[data-del]",left).forEach(b=>b.onclick=()=>{
+          const en=entries[+b.dataset.del];
+          confirmBox("Excluir "+en.path.join("/")+"?","Isso apaga o arquivo da pasta privada do app.",
+            [{label:"Cancelar"},{label:"Excluir",cls:"danger",fn:()=>{
+              try{appFsHost(draftMeta(),"fs.delete",[en.path.join("/")]);renderFiles()}
+              catch(err){toast(err.message)}}}]);});
+      };
+      renderFiles();
+    }else if(tab==="info"){
+      left.innerHTML=`<div class="main-pane">
+        <p>${iconHTML({icon:info.icon,grad:`linear-gradient(135deg,${info.from},${info.to})`})}</p>
+        ${[["name","Nome","text"],["desc","Descrição","text"],["icon","Ícone (emoji ou símbolo)","text"],
+           ["width","Largura da janela","number"],["height","Altura da janela","number"],["version","Versão","text"]]
+          .map(([k,l,t])=>`<label style="display:block;margin:10px 0 4px;font-weight:600">${l}</label>
+            <input type="${t}" data-info="${k}" value="${esc(info[k])}" style="width:100%;padding:8px;border-radius:8px">`).join("")}
+        <label style="display:block;margin:12px 0 4px;font-weight:600">Gradiente do ícone</label>
+        <input type="color" data-info="from" value="${info.from}"> <input type="color" data-info="to" value="${info.to}">
+        <h4>Permissões da pasta privada</h4>
+        <label class="row"><input type="checkbox" data-perm="read" ${info.permissions.read!==false?"checked":""}>
+          Ler arquivos e armazenamento próprio</label>
+        <label class="row"><input type="checkbox" data-perm="write" ${info.permissions.write!==false?"checked":""}>
+          Gravar e excluir na pasta própria</label>
+        <p class="muted small">Pasta: <code>Home/.apps/${esc(draftId)}/</code> no preview.
+          Sem permissão, <code>window.nexa</code> rejeita a chamada com erro claro no console.
+          Nenhum app acessa o sistema de arquivos inteiro.</p></div>`;
+      $$("[data-info]",left).forEach(i=>i.oninput=()=>{info[i.dataset.info]=i.value;persistDraft()});
+      $$("[data-perm]",left).forEach(i=>i.onchange=()=>{
+        info.permissions[i.dataset.perm]=i.checked;persistDraft();runPreview();
+        toast("Permissão de "+(i.dataset.perm==="read"?"leitura":"escrita")+(i.checked?" ligada.":" desligada."))});
+    }else{
+      left.innerHTML=`<div class="toolbar">
+          <button class="btn small" data-m="copy">Copiar manifesto</button>
+          <button class="btn small" data-m="export">Baixar pacote .nexa.json</button>
+          <label class="btn small">Importar pacote<input type="file" accept=".json,.nexa.json" hidden data-mfile></label>
+          <button class="btn small" data-m="validate">Validar</button></div>
+        <div data-mmsg style="padding:6px 10px"></div>
+        <textarea class="code" spellcheck="false" data-manifest style="flex:1"></textarea>`;
+      const ta=$("[data-manifest]",left),msg=$("[data-mmsg]",left);
+      ta.value=JSON.stringify(manifest(),null,2);
+      const showValidation=()=>{
+        let parsed;try{parsed=JSON.parse(ta.value)}catch(e){
+          msg.innerHTML=`<span style="color:#c0392b">JSON inválido: ${esc(e.message)}</span>`;return null}
+        const v=validateManifest(parsed);
+        msg.innerHTML=v.ok
+          ?`<span style="color:#15803d">Manifesto válido.</span>${v.warnings.map(w=>`<div class="muted small">Aviso: ${esc(w)}</div>`).join("")}`
+          :v.errors.map(e=>`<div style="color:#c0392b">${esc(e)}</div>`).join("");
+        return parsed;
+      };
+      ta.onchange=()=>{const parsed=showValidation();if(parsed)applyManifest(parsed)};
+      $("[data-m=validate]",left).onclick=showValidation;
+      $("[data-m=copy]",left).onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(ta.value);toast("Manifesto copiado.")};
+      $("[data-m=export]",left).onclick=()=>download(appSlug(info.name)+".nexa.json",ta.value,"application/json");
+      $("[data-mfile]",left).onchange=e=>{const f=e.target.files[0];
+        if(f)f.text().then(t=>{ta.value=t;const parsed=showValidation();if(parsed&&applyManifest(parsed))showTab("editor")})};
+      showValidation();
+    }
+  }
+  $$("[data-tabs] button",win.body).forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+  win.body.addEventListener("click",e=>{
+    const vp=e.target.closest("[data-vp]")?.dataset.vp;if(vp){viewport=vp;runPreview();return}
+    const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
+    if(a==="run"||a==="reload")runPreview();
+    if(a==="clearconsole")consoleEl.textContent="";
+    if(a==="newproject")confirmBox("Novo projeto?",
+      "Começar um projeto novo no App Builder? O rascunho atual será substituído (apps já instalados não são apagados).",
+      [{label:"Cancelar"},{label:"Novo projeto",fn:()=>{
+        info={name:"Meu App",desc:"Um app criado no Nexa OS",icon:"◆",from:"#0e7c86",to:"#db2777",
+          width:760,height:540,version:"1.0.0",permissions:{read:true,write:true}};
+        code=BUILDER_TEMPLATES_V5[0].html;draftId="draft-"+uid();persistDraft();showTab("editor");runPreview()}}]);
+    if(a==="assistant"){
+      const ov=modal("Assistente local de criação",
+        `<p class="muted small">Assistente <strong>local, por regras e modelos</strong> — sem IA em nuvem e sem conta.
+          Peça um app (“crie um pomodoro”, “notas que salvam”, “quiz”) ou uma edição
+          (“modo escuro”, “título Minha Página”, “cor azul”).</p>
+         <label>Pedido</label><input type="text" data-ask placeholder="Ex.: crie um contador persistente">
+         <div data-answer style="margin-top:10px"></div>`,null);
+      const ask=$("[data-ask]",ov),answer=$("[data-answer]",ov);
+      const go=()=>{
+        const r=assistantGenerate(ask.value,code);
+        answer.innerHTML=`<p>${esc(r.message)}</p>`+(r.ok?'<button class="btn primary small" data-apply>Aplicar</button>':"");
+        const apply=$("[data-apply]",answer);
+        if(apply)apply.onclick=()=>{
+          code=r.html;if(r.name)info.name=r.name;
+          persistDraft();ov.remove();showTab("editor");runPreview();
+          logEvent("app","Assistente local do App Builder: "+r.message);toast(r.message)};
+      };
+      ask.addEventListener("keydown",ev=>{if(ev.key==="Enter")go()});
+      const btn=el("button","btn primary","Gerar");btn.style.marginTop="10px";btn.onclick=go;
+      $(".modal-body",ov).append(btn);ask.focus();
+    }
+    if(a==="templates"){
+      modal("Modelos originais",BUILDER_TEMPLATES_V5.map((t,i)=>
+        `<button class="side-item" data-t="${i}"><strong>${esc(t.name)}</strong>&nbsp;<span class="muted">${esc(t.desc)}</span></button>`).join(""),null);
+      $$("[data-t]").forEach(b=>b.onclick=()=>{code=BUILDER_TEMPLATES_V5[+b.dataset.t].html;
+        info.name=BUILDER_TEMPLATES_V5[+b.dataset.t].name;persistDraft();
+        $("#modal-root").innerHTML="";showTab("editor");runPreview()});
+    }
+    if(a==="exportpkg"){
+      const v=validateManifest(manifest());
+      if(!v.ok)return toast("Manifesto inválido: "+v.errors[0]);
+      download(appSlug(info.name)+".nexa.json",JSON.stringify(manifest(),null,2),"application/json");
+      logEvent("app","Exportou pacote do App Builder: "+info.name);
+    }
+    if(a==="exporthtml"){
+      const meta={id:appSlug(info.name),name:info.name,version:info.version,permissions:info.permissions};
+      download(appSlug(info.name)+".html",injectNexaBridge(code,meta,false),"text/html");
+      toast("Página HTML única baixada (a ponte nexa usa o armazenamento do navegador fora do Nexa OS).");
+    }
+    if(a==="install"){
+      const v=validateManifest(manifest());
+      if(!v.ok)return toast("Não dá para instalar: "+v.errors[0]);
+      const perms=info.permissions;
+      confirmBox("Instalar “"+(info.name||"Meu App")+"”?",
+        "Permissões pedidas: "+
+        (perms.read!==false?"ler a pasta privada própria":"sem leitura")+", "+
+        (perms.write!==false?"gravar/excluir na pasta privada própria":"sem escrita")+
+        ". Pasta: Home/.apps/<id-do-app>/. O app roda isolado em iframe e não acessa o restante dos arquivos.",
+        [{label:"Cancelar"},{label:"Permitir e instalar",cls:"primary",fn:()=>{
+          const appId="custom-"+uid();
+          // copia a pasta privada do rascunho para a do app instalado
+          const from=privateAppFolder(draftId,true),to=privateAppFolder(appId,true);
+          to.children=structuredClone(from.children);
+          const storage=load("appstorage_"+draftId,null);
+          if(storage)save("appstorage_"+appId,storage);
+          saveFS();
+          const app={id:appId,name:info.name||"Meu App",icon:info.icon||"◆",
+            grad:`linear-gradient(135deg,${info.from},${info.to})`,custom:true,desc:info.desc,
+            html:code,width:+info.width||760,height:+info.height||540,version:info.version||"1.0.0",
+            permissions:{read:perms.read!==false,write:perms.write!==false}};
+          installed.push(app);save("installed",installed);renderDock();renderQuick();
+          logEvent("app","Instalou "+app.name+" (App Builder, pasta Home/.apps/"+appId+")");
+          toast(`“${app.name}” instalado no lançador e no dock.`);openApp(app.id);
+        }}]);
+    }
+  });
+  $("[data-auto]",win.body).onchange=e=>{autoRun=e.target.checked;runPreview()};
+  $("[data-repl]",win.body).addEventListener("keydown",e=>{
+    if(e.key==="Enter"&&frame){log("> "+e.target.value);
+      frame.contentWindow.postMessage({nexaEval:e.target.value},"*");e.target.value=""}});
+  if(savedDraft&&savedDraft.code)toast("Rascunho do App Builder recuperado.");
+  showTab("editor");runPreview();
+}
+
+
+/* ---------- Versões locais estilo Git (fase 5, sem servidor) ---------- */
+let vcsStore=load("vcs",{repos:{}});
+const saveVcs=()=>{
+  const size=JSON.stringify(vcsStore).length;
+  if(size>1800000)toast("Aviso: versões locais ocupando "+Math.round(size/1024)+" KB do armazenamento do navegador.");
+  save("vcs",vcsStore);
+};
+const repoKey=path=>path.join("/");
+function snapshotFolder(path){
+  const root=nodeAt(path);const files={};let total=0;
+  if(!root||root.type!=="folder")return files;
+  (function walk(node,rel){
+    (node.children||[]).forEach(c=>{
+      const r=rel?rel+"/"+c.name:c.name;
+      if(c.type==="folder")walk(c,r);
+      else{
+        const content=c.content||"";
+        if(content.startsWith("data:")&&content.length>200000)return; // mídia grande fora do snapshot
+        files[r]=content;total+=content.length;
+      }
+    });
+  })(root,"");
+  if(total>900000)toast("Aviso: snapshot grande ("+Math.round(total/1024)+" KB). Versões locais têm limite do navegador.");
+  return files;
+}
+function applySnapshot(path,files){
+  const root=ensureFolderPath(path);
+  const keep=new Set(Object.keys(files));
+  (function prune(node,rel){
+    node.children=(node.children||[]).filter(c=>{
+      const r=rel?rel+"/"+c.name:c.name;
+      if(c.type==="folder"){prune(c,r);return c.children.length>0||[...keep].some(k=>k.startsWith(r+"/"))}
+      return keep.has(r);
+    });
+  })(root,"");
+  Object.entries(files).forEach(([rel,content])=>{
+    const segs=rel.split("/");let node=root;
+    segs.slice(0,-1).forEach(seg=>{
+      let child=node.children.find(c=>c.name===seg);
+      if(!child){child=folder(seg);node.children.push(child)}
+      node=child;
+    });
+    const name=segs[segs.length-1];
+    let f=node.children.find(c=>c.name===name);
+    if(!f){f=file(name,content);node.children.push(f)}
+    else{f.content=content;f.modified=Date.now()}
+  });
+  saveFS();
+}
+function findRepo(path){
+  for(let i=path.length;i>=1;i--){
+    const key=repoKey(path.slice(0,i));
+    if(vcsStore.repos[key])return{key,root:path.slice(0,i),repo:vcsStore.repos[key]};
+  }
+  return null;
+}
+function gitLocal(cwd,args,print){
+  const sub=args[0];
+  const usage="Uso: git init | status | add <arquivo|.> | commit -m \"mensagem\" | log | branch [nome] | checkout <branch>\nVersões locais, sem servidor: não há remoto nem push sem conta.";
+  if(!sub)return print(usage);
+  if(sub==="init"){
+    const key=repoKey(cwd);
+    if(vcsStore.repos[key])return print("Já existe um repositório de versões locais em /"+key);
+    vcsStore.repos[key]={root:cwd,current:"main",branches:{main:null},commits:{},staged:{},created:Date.now()};
+    saveVcs();logEvent("versoes","Inicializou versões locais em /"+key);
+    return print("Repositório de versões locais criado em /"+key+" (branch main, sem servidor).");
+  }
+  const found=findRepo(cwd);
+  if(!found)return print("git: nenhum repositório de versões locais aqui. Use 'git init' nesta pasta.");
+  const{key,root,repo}=found;
+  const relOf=p=>p.slice(root.length).join("/");
+  if(sub==="status"){
+    const st=vcsStatus(repo,snapshotFolder(root));
+    print("Em /"+key+" · branch "+repo.current+" (versões locais, sem servidor)");
+    if(st.clean)print("Nada para commitar: pasta igual ao último commit.");
+    else st.changes.forEach(c=>print("  "+c.state+": "+c.path));
+    return;
+  }
+  if(sub==="add"){
+    const target=args[1];
+    if(!target)return print("Uso: git add <arquivo> ou git add .");
+    const snap=snapshotFolder(root);
+    if(target==="."||target==="*"){
+      Object.entries(snap).forEach(([p,c])=>repo.staged[p]=c);
+      Object.keys(vcsHeadFiles(repo)).forEach(p=>{if(!(p in snap))repo.staged[p]=null});
+      saveVcs();return print("Tudo preparado para commit ("+Object.keys(repo.staged).length+" item(ns)).");
+    }
+    const abs=[...cwd,...target.split("/").filter(x=>x&&x!==".")];
+    const rel=relOf(abs);
+    if(rel in snap){repo.staged[rel]=snap[rel];saveVcs();return print("Preparado: "+rel)}
+    if(rel in vcsHeadFiles(repo)){repo.staged[rel]=null;saveVcs();return print("Exclusão preparada: "+rel)}
+    return print("git add: arquivo não encontrado: "+target);
+  }
+  if(sub==="commit"){
+    const mi=args.indexOf("-m");
+    const msg=mi>=0?args.slice(mi+1).join(" "):"";
+    if(!msg)return print('Uso: git commit -m "mensagem"');
+    if(!Object.keys(repo.staged||{}).length)
+      return print("Nada preparado. Use 'git add .' antes do commit.");
+    try{
+      const c=vcsCommitStaged(repo,msg);
+      if(Object.keys(repo.commits).length>100)print("Aviso: mais de 100 commits locais; considere exportar o histórico no Code.");
+      saveVcs();logEvent("versoes","Commit local em /"+key+": "+msg);
+      print("["+repo.current+" "+c.id.slice(0,7)+"] "+msg);
+    }catch(e){print("git commit: "+e.message)}
+    return;
+  }
+  if(sub==="log"){
+    const log=vcsLog(repo);
+    if(!log.length)return print("(sem commits ainda)");
+    log.forEach(c=>print(c.id.slice(0,7)+"  "+new Date(c.time).toLocaleString("pt-BR")+"  "+c.message));
+    return;
+  }
+  if(sub==="branch"){
+    if(!args[1]){
+      Object.keys(repo.branches).forEach(b=>print((b===repo.current?"* ":"  ")+b));
+      return;
+    }
+    try{vcsBranch(repo,args[1]);saveVcs();print("Branch local criada: "+args[1])}
+    catch(e){print("git branch: "+e.message)}
+    return;
+  }
+  if(sub==="checkout"){
+    if(!args[1])return print("Uso: git checkout <branch>");
+    try{
+      const files=vcsCheckout(repo,args[1]);
+      applySnapshot(root,files);saveVcs();
+      logEvent("versoes","Trocou para a branch local "+args[1]+" em /"+key);
+      print("Agora na branch "+args[1]+". Arquivos restaurados do último commit dela.");
+    }catch(e){print("git checkout: "+e.message)}
+    return;
+  }
+  if(sub==="push"||sub==="pull"||sub==="remote"||sub==="clone")
+    return print("git "+sub+": sem servidor/conta nesta fase. As versões são locais; exporte o histórico em JSON pelo Code › Versões.");
+  print("git: comando não suportado neste motor local: "+sub+"\n"+usage);
+}
+
+/* ---------- Terminal ampliado (fase 5) ---------- */
+function createTerminal(container){
+  let cwd=["Home"];const hist=[];let hi=0;
+  container.innerHTML="";
+  const term=el("div","term");container.append(term);
+  const print=t=>{term.append(document.createTextNode(String(t)+"\n"));term.scrollTop=term.scrollHeight};
+  print("Nexa OS Terminal 1.0 — digite 'help' para ver os comandos.");
+  function promptLine(){
+    const line=el("div");line.innerHTML=`<span class="prompt">convidado@nexa:/${esc(cwd.join("/"))}$</span> `;
+    const inp=el("input");inp.setAttribute("aria-label","Comando");line.append(inp);term.append(line);inp.focus();
+    term.scrollTop=term.scrollHeight;
+    inp.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){const v=inp.value;inp.disabled=true;if(v.trim()){hist.push(v);hi=hist.length}run(v.trim());promptLine()}
+      if(e.key==="ArrowUp"){e.preventDefault();if(hi>0)inp.value=hist[--hi]||""}
+      if(e.key==="ArrowDown"){e.preventDefault();inp.value=hi<hist.length-1?hist[++hi]:""}
+      if(e.key==="Tab"){e.preventDefault();const parts=inp.value.split(/\s+/);const last=parts[parts.length-1];
+        const dir=nodeAt(cwd);const hit=dir&&dir.children.find(c=>c.name.startsWith(last));
+        if(hit){parts[parts.length-1]=hit.name;inp.value=parts.join(" ")}}
+      if(e.key==="l"&&e.ctrlKey){e.preventDefault();term.innerHTML="";promptLine()}
+    });
+  }
+  function resolve(p){
+    if(!p)return cwd;let parts=p.startsWith("/")?[]:[...cwd];
+    p.split("/").filter(Boolean).forEach(s=>{if(s==="..")parts.pop();else if(s!==".")parts.push(s)});
+    return parts;
+  }
+  function run(cmdline){
+    if(!cmdline)return;
+    // echo com redirecionamento: echo texto > arquivo / >> arquivo
+    const redir=/^echo\s+(.*?)\s*(>>?)\s*(\S+)\s*$/.exec(cmdline);
+    if(redir){
+      const text=redir[1].replace(/^["']|["']$/g,"");
+      const p=resolve(redir[3]);const dir=nodeAt(p.slice(0,-1));
+      if(!dir||dir.type!=="folder")return print("echo: pasta não encontrada para "+redir[3]);
+      let f=dir.children.find(c=>c.name===p[p.length-1]);
+      if(!f){f=file(p[p.length-1],"");dir.children.push(f)}
+      f.content=redir[2]===">>"?(f.content||"")+text+"\n":text+"\n";
+      f.modified=Date.now();saveFS();logEvent("arquivo","Terminal gravou "+p.join("/"));
+      return;
+    }
+    const args=splitArgs(cmdline);const cmd=args[0];const rest=args.slice(1);const arg=rest.join(" ");
+    const dir=nodeAt(cwd);
+    switch(cmd){
+      case "help":print("Comandos: help, ls [pasta], cd <pasta>, pwd, cat <arquivo>, touch <arquivo>, mkdir <pasta>,\n"+
+        "rm <nome>, cp <origem> <destino>, mv <origem> <destino>, echo <texto> [> arquivo], clear, date, whoami,\n"+
+        "hostname, neofetch, history, open <arquivo>, grep <texto> [arquivo], find [termo], tree, wc <arquivo>,\n"+
+        "head [-n N] <arquivo>, tail [-n N] <arquivo>,\n"+
+        "git init|status|add|commit -m \"msg\"|log|branch|checkout  (versões locais, sem servidor)");
+        break;
+      case "ls":{const d=nodeAt(resolve(rest[0]||""));if(!d)print("ls: não encontrado: "+arg);
+        else if(d.type==="file")print(d.name);
+        else print(d.children.filter(c=>!c.name.startsWith(".")||cwd.includes(".apps"))
+          .map(c=>c.type==="folder"?c.name+"/":c.name).join("  ")||"(vazio)");break}
+      case "cd":{const p=resolve(rest[0]||"Home");const d=nodeAt(p);
+        if(d&&d.type==="folder")cwd=p;else print("cd: pasta não encontrada: "+arg);break}
+      case "pwd":print("/"+cwd.join("/"));break;
+      case "cat":{const d=nodeAt(resolve(rest[0]||""));print(d&&d.type==="file"?d.content||"(vazio)":"cat: arquivo não encontrado: "+arg);break}
+      case "touch":if(rest[0]&&dir){if(!dir.children.some(c=>c.name===rest[0]))dir.children.push(file(rest[0],""));saveFS();print("criado: "+rest[0])}break;
+      case "mkdir":if(rest[0]&&dir){if(!dir.children.some(c=>c.name===rest[0]))dir.children.push(folder(rest[0]));saveFS();print("pasta criada: "+rest[0])}break;
+      case "rm":{const i=dir?dir.children.findIndex(c=>c.name===rest[0]):-1;
+        if(i>=0){const [gone]=dir.children.splice(i,1);nodeAt(["Trash"]).children.push(gone);saveFS();print("movido para a lixeira: "+rest[0])}
+        else print("rm: não encontrado: "+arg);break}
+      case "cp":case "mv":{
+        if(rest.length<2){print("Uso: "+cmd+" <origem> <destino>");break}
+        const srcPath=resolve(rest[0]),src=nodeAt(srcPath);
+        if(!src){print(cmd+": origem não encontrada: "+rest[0]);break}
+        let dstPath=resolve(rest[1]);let dstDir=nodeAt(dstPath);
+        if(dstDir&&dstDir.type==="folder")dstPath=[...dstPath,src.name];
+        const parent=nodeAt(dstPath.slice(0,-1));
+        if(!parent||parent.type!=="folder"){print(cmd+": destino inválido: "+rest[1]);break}
+        const copy=structuredClone(src);copy.id=uid();copy.name=uniqueName(parent,dstPath[dstPath.length-1]);
+        parent.children.push(copy);
+        if(cmd==="mv"){const sp=nodeAt(srcPath.slice(0,-1));
+          sp.children=sp.children.filter(c=>c!==src)}
+        saveFS();print((cmd==="cp"?"copiado":"movido")+": "+rest[0]+" → "+dstPath.join("/"));break}
+      case "echo":print(arg);break;
+      case "clear":term.innerHTML="";break;
+      case "date":print(new Date().toLocaleString("pt-BR"));break;
+      case "whoami":print("convidado");break;
+      case "hostname":print("nexa-os");break;
+      case "history":print(hist.map((h,i)=>`${i+1}  ${h}`).join("\n")||"(sem histórico)");break;
+      case "open":{const p=resolve(rest[0]||"");if(nodeAt(p))openFilePath(p);else print("open: não encontrado: "+arg);break}
+      case "grep":{
+        if(!rest[0]){print("Uso: grep <texto> [arquivo]");break}
+        const term2=rest[0].toLowerCase();
+        const targets=rest[1]?[{node:nodeAt(resolve(rest[1])),path:resolve(rest[1])}]
+          :allFiles(nodeAt(cwd),cwd);
+        let hits=0;
+        targets.forEach(t=>{if(!t.node||t.node.type!=="file")return;
+          String(t.node.content||"").split("\n").forEach((line,idx)=>{
+            if(line.toLowerCase().includes(term2)){hits++;print(t.path.join("/")+" · linha "+(idx+1)+": "+line.trim())}})});
+        if(!hits)print("grep: nada encontrado para “"+rest[0]+"”");
+        break}
+      case "find":{
+        const q=(rest[0]||"").toLowerCase();let hits=0;
+        (function walk(node,path){(node.children||[]).forEach(c=>{const p=[...path,c.name];
+          if(!q||c.name.toLowerCase().includes(q)){print("/"+p.join("/")+(c.type==="folder"?"/":""));hits++}
+          if(c.type==="folder")walk(c,p)})})(nodeAt(cwd),cwd);
+        if(!hits)print("find: nada encontrado.");
+        break}
+      case "tree":{
+        print("/"+cwd.join("/"));
+        (function walk(node,prefix){const kids=(node.children||[]).filter(c=>!c.name.startsWith("."));
+          kids.forEach((c,i)=>{const last=i===kids.length-1;
+            print(prefix+(last?"└── ":"├── ")+c.name+(c.type==="folder"?"/":""));
+            if(c.type==="folder")walk(c,prefix+(last?"    ":"│   "))})})(nodeAt(cwd),"");
+        break}
+      case "wc":{const d=nodeAt(resolve(rest[0]||""));
+        if(!d||d.type!=="file")print("wc: arquivo não encontrado: "+arg);
+        else{const t=d.content||"";print(`  ${t.split("\n").length} linhas  ${t.split(/\s+/).filter(Boolean).length} palavras  ${t.length} caracteres  ${rest[0]}`)}
+        break}
+      case "head":case "tail":{
+        let n=10;const a=[...rest];
+        if(a[0]==="-n"){n=+a[1]||10;a.splice(0,2)}
+        else if(/^-\d+$/.test(a[0]||"")){n=+a[0].slice(1);a.shift()}
+        const d=nodeAt(resolve(a[0]||""));
+        if(!d||d.type!=="file")print(cmd+": arquivo não encontrado: "+(a[0]||""));
+        else{const ls2=String(d.content||"").split("\n");
+          print((cmd==="head"?ls2.slice(0,n):ls2.slice(-n)).join("\n"))}
+        break}
+      case "git":gitLocal(cwd,rest,print);break;
+      case "neofetch":print("◆ Nexa OS (fase 5)\n  Usuário: convidado (sessão local)\n  Shell: nexa-term 1.0\n  Arquivos: "+allFiles().length+" no sistema virtual\n  Data: "+new Date().toLocaleString("pt-BR"));break;
+      default:print(`comando não encontrado: ${cmd} (digite 'help')`);
+    }
+  }
+  term.addEventListener("click",()=>{const i=$("input:not([disabled])",term);if(i)i.focus()});
+  promptLine();
+  return term;
+}
+
+/* ---------- Code avançado (fase 5) ---------- */
+function buildCode(win,openPath){
+  let tabs=[],active=null,theme=load("code-theme","claro");
+  const buffers=new Map(); // chave caminho -> {content,dirty}
+  const keyOf=p=>p.join("/");
+  let bottomTab="saida",problems=[];
+  win.body.innerHTML=`<div class="app-col">
+    <div class="toolbar"><strong>Code</strong>
+    <button class="btn small" data-a="newfile">Novo arquivo</button><button class="btn small" data-a="newfolder">Nova pasta</button>
+    <button class="btn small" data-a="save">Salvar</button>
+    <button class="btn small" data-a="run">▶ Executar</button>
+    <button class="btn small" data-a="search">Buscar (Ctrl+Shift+F)</button>
+    <button class="btn small" data-a="palette">Comandos (Ctrl+Shift+P)</button>
+    <button class="btn small" data-a="quickopen">Arquivo (Ctrl+P)</button>
+    <span class="spacer"></span>
+    <label class="small">Tema <select data-theme>
+      <option value="claro">Claro</option><option value="dark">Escuro</option><option value="emerald">Esmeralda</option>
+      <option value="cobalt">Cobalto</option><option value="dracula">Drácula</option></select></label>
+    <button class="btn small" data-a="term">Terminal</button></div>
+    <div class="split" style="flex:1;min-height:0">
+      <aside class="sidebar" style="width:230px">
+        <div class="tabs" style="padding:0 0 6px">
+          <button data-side="explorer" class="sel">Arquivos</button>
+          <button data-side="search">Buscar</button>
+          <button data-side="versions">Versões</button>
+        </div>
+        <div data-sidepane></div>
+      </aside>
+      <div class="app-col" style="flex:1;min-width:0">
+        <div class="tabs" data-editortabs></div>
+        <div class="editor-wrap"><div class="line-nums">1</div>
+          <div class="hl-wrap"><pre class="hl-pre" aria-hidden="true"></pre>
+          <textarea class="code hl-ta" spellcheck="false" placeholder="Abra um arquivo na árvore ao lado, ou crie um novo. Ctrl+P abre arquivo, Ctrl+Shift+P comandos."></textarea></div></div>
+        <div data-bottom style="height:230px;display:flex;flex-direction:column;border-top:1px solid rgba(120,140,160,.3)">
+          <div class="tabs" data-bottomtabs style="padding-top:4px">
+            <button data-bt="saida" class="sel">Saída</button>
+            <button data-bt="problemas">Problemas <span data-probcount></span></button>
+            <button data-bt="terminal">Terminal</button>
+            <span class="spacer"></span>
+            <button class="btn small" data-a="hidebottom">Ocultar painel</button>
+          </div>
+          <div data-bottompane style="flex:1;min-height:0;display:flex;flex-direction:column"></div>
+        </div>
+        <div class="statusbar"><span data-file>Nenhum arquivo</span><span data-lang></span><span>UTF-8</span><span data-pos>Ln 1, Col 1</span>
+          <span class="muted">Python: subconjunto local · Git: versões locais sem servidor</span></div>
+      </div></div></div>`;
+  const sidePane=$("[data-sidepane]",win.body),tabsEl=$("[data-editortabs]",win.body),
+    ta=$("textarea.code",win.body),nums=$(".line-nums",win.body),pre=$(".hl-pre",win.body),
+    bottom=$("[data-bottom]",win.body),bottomPane=$("[data-bottompane]",win.body);
+  let termHost=null;
+  let outputLines=["Saída de execução aparece aqui. ▶ Executar roda JS/HTML/JSON/Markdown/Python (subconjunto) do arquivo atual."];
+  let previewHTML=null;
+  $("[data-theme]",win.body).value=theme;applyTheme();
+  function applyTheme(){
+    const wrap=$(".hl-wrap",win.body);
+    wrap.className="hl-wrap"+(theme==="claro"?"":" "+theme);
+    save("code-theme",theme);refreshHighlight();
+  }
+  function currentLang(){return active?langOf(active[active.length-1]):"txt"}
+  function refreshHighlight(){
+    pre.innerHTML=highlightCode(ta.value,currentLang())+"\n";
+    pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft;
+    nums.innerHTML=Array.from({length:ta.value.split("\n").length},(_,i)=>i+1).join("<br>");
+    nums.scrollTop=ta.scrollTop;
+  }
+  function markDirty(){
+    if(!active)return;
+    const b=buffers.get(keyOf(active));
+    if(b){b.content=ta.value;b.dirty=true}
+    renderTabs();updateStatus();
+  }
+  function updateStatus(){
+    const up=ta.value.slice(0,ta.selectionStart);
+    $("[data-pos]",win.body).textContent=`Ln ${up.split("\n").length}, Col ${up.split("\n").pop().length+1}`;
+    $("[data-file]",win.body).textContent=active?active.join("/"):"Nenhum arquivo";
+    $("[data-lang]",win.body).textContent=active?({js:"JavaScript",html:"HTML",css:"CSS",json:"JSON",md:"Markdown",py:"Python (subconjunto)"}[currentLang()]||"Texto"):"";
+  }
+  function renderTree(){
+    sidePane.innerHTML="<h5>EXPLORADOR</h5><div class=\"tree\"></div>";
+    const tree=$(".tree",sidePane);
+    const walk=(node,path,depth)=>{
+      (node.children||[]).filter(c=>!c.name.startsWith(".")||path.includes(".apps")).forEach(c=>{
+        const p=[...path,c.name];
+        const d=el("div","t-item"+(active&&keyOf(active)===keyOf(p)?" sel":""),
+          `${"&nbsp;".repeat(depth*3)}${c.type==="folder"?"▸":"▢"} ${esc(c.name)}`);
+        d.onclick=()=>{if(c.type==="file")openTab(p)};
+        d.oncontextmenu=e=>{e.preventDefault();contextMenu(e.clientX,e.clientY,[
+          ...(c.type==="file"?[{label:"Abrir",fn:()=>openTab(p)}]:[]),
+          {label:"Novo arquivo aqui",fn:()=>newFile(c.type==="folder"?p:path)},
+          {label:"Mover para a lixeira",fn:()=>{const parent=nodeAt(path);
+            parent.children=parent.children.filter(x=>x!==c);
+            nodeAt(["Trash"]).children.push(c);saveFS();renderTree()}}])};
+        tree.append(d);if(c.type==="folder")walk(c,p,depth+1)});
+    };
+    walk(FS,[],0);
+  }
+  function renderSearch(){
+    sidePane.innerHTML=`<h5>BUSCAR NOS ARQUIVOS</h5>
+      <input type="search" data-q placeholder="Texto ou nome…" style="width:100%;padding:8px;border-radius:8px">
+      <div data-results style="margin-top:8px"></div>`;
+    const q=$("[data-q]",sidePane),res=$("[data-results]",sidePane);
+    const doSearch=()=>{
+      const term=q.value.trim().toLowerCase();res.innerHTML="";
+      if(!term){res.innerHTML='<p class="muted small">Busca por nome e conteúdo em todo o FS virtual.</p>';return}
+      let count=0;
+      allFiles().forEach(({node,path})=>{
+        if(node.name.toLowerCase().includes(term)&&count<80){
+          count++;
+          const b=el("button","side-item",`▢ ${esc(path.join("/"))}`);
+          b.onclick=()=>openTab(path);res.append(b);
+        }
+        String(node.content||"").split("\n").forEach((line,idx)=>{
+          if(count>=80)return;
+          if(line.toLowerCase().includes(term)&&!String(node.content).startsWith("data:")){
+            count++;
+            const b=el("button","side-item",
+              `<span>${esc(path.join("/"))} · linha ${idx+1}<br><span class="muted small">${esc(line.trim().slice(0,90))}</span></span>`);
+            b.onclick=()=>openTab(path,idx+1);res.append(b);
+          }
+        });
+      });
+      if(!count)res.innerHTML='<p class="muted small">Nada encontrado.</p>';
+      else res.prepend(el("p","muted small",count+" resultado(s)"));
+    };
+    q.oninput=doSearch;doSearch();q.focus();
+  }
+  function repoRootForUI(){
+    if(active){const found=findRepo(active.slice(0,-1));if(found)return found.root;
+      return active.slice(0,-1).length?active.slice(0,-1):["Home"]}
+    return["Home"];
+  }
+  function renderVersions(){
+    const root=repoRootForUI(),key=repoKey(root),repo=vcsStore.repos[key];
+    if(!repo){
+      sidePane.innerHTML=`<h5>VERSÕES LOCAIS</h5>
+        <p class="small muted">Controle de versão estilo Git, <strong>local, sem servidor</strong>:
+          commits, branches e histórico ficam neste navegador. Sem remoto/push sem conta.</p>
+        <p class="small">Pasta atual: <code>/${esc(key)}</code></p>
+        <button class="btn primary small" data-v="init">Inicializar versões nesta pasta</button>
+        <p class="muted small">Ou no Terminal: <code>git init</code></p>`;
+      $("[data-v=init]",sidePane).onclick=()=>{
+        vcsStore.repos[key]={root,current:"main",branches:{main:null},commits:{},staged:{},created:Date.now()};
+        saveVcs();logEvent("versoes","Inicializou versões locais em /"+key);renderVersions();
+      };
+      return;
+    }
+    const snap=snapshotFolder(root),st=vcsStatus(repo,snap),log=vcsLog(repo);
+    sidePane.innerHTML=`<h5>VERSÕES LOCAIS · /${esc(key)}</h5>
+      <p class="small">Branch <strong>${esc(repo.current)}</strong> · ${log.length} commit(s) · sem servidor</p>
+      <div class="row" style="flex-wrap:wrap">
+        <select data-branch>${Object.keys(repo.branches).map(b=>
+          `<option ${b===repo.current?"selected":""}>${esc(b)}</option>`).join("")}</select>
+        <button class="btn small" data-v="checkout">Trocar</button>
+        <button class="btn small" data-v="newbranch">Nova branch</button>
+      </div>
+      <h5>STATUS</h5>
+      ${st.clean?'<p class="muted small">Nada para commitar.</p>'
+        :st.changes.map(c=>`<div class="small">• ${esc(c.state)}: ${esc(c.path)}
+            <button class="btn small" data-diff="${esc(c.path)}">diff</button></div>`).join("")}
+      <div class="row" style="flex-wrap:wrap;margin-top:8px">
+        <button class="btn small" data-v="addall">Preparar tudo (add .)</button>
+      </div>
+      <label class="field">Mensagem do commit<input type="text" data-msg placeholder="Ex.: primeira versão"></label>
+      <button class="btn primary small" data-v="commit">Commit local</button>
+      <h5>HISTÓRICO</h5>
+      ${log.length?log.map(c=>`<div class="small" style="margin:6px 0">
+          <code>${esc(c.id.slice(0,7))}</code> ${esc(c.message)}<br>
+          <span class="muted">${new Date(c.time).toLocaleString("pt-BR")} · ${Object.keys(c.files).length} arquivo(s)</span>
+          <button class="btn small" data-restore="${esc(c.id)}">Restaurar arquivos…</button></div>`).join("")
+        :'<p class="muted small">Sem commits ainda.</p>'}
+      <div class="row" style="flex-wrap:wrap;margin-top:10px">
+        <button class="btn small" data-v="export">Exportar histórico JSON</button>
+        <button class="btn small" data-v="refresh">Atualizar</button>
+      </div>
+      <div data-diffview style="margin-top:10px"></div>`;
+    $("[data-v=refresh]",sidePane).onclick=renderVersions;
+    $("[data-v=addall]",sidePane).onclick=()=>{
+      Object.entries(snap).forEach(([p,c])=>repo.staged[p]=c);
+      Object.keys(vcsHeadFiles(repo)).forEach(p=>{if(!(p in snap))repo.staged[p]=null});
+      saveVcs();renderVersions();toast("Tudo preparado para commit.");
+    };
+    $("[data-v=commit]",sidePane).onclick=()=>{
+      const msg=$("[data-msg]",sidePane).value.trim();
+      if(!msg)return toast("Escreva a mensagem do commit.");
+      if(!Object.keys(repo.staged||{}).length)return toast("Prepare as mudanças antes (add .).");
+      try{const c=vcsCommitStaged(repo,msg);saveVcs();
+        logEvent("versoes","Commit local em /"+key+": "+msg);
+        toast("Commit local "+c.id.slice(0,7)+": "+msg);renderVersions()}
+      catch(e){toast(e.message)}
+    };
+    $("[data-v=newbranch]",sidePane).onclick=()=>modal("Nova branch local",
+      '<label>Nome</label><input type="text" value="experimento">',ov=>{
+        const v=$("input",ov).value.trim();if(!v)return false;
+        try{vcsBranch(repo,v);saveVcs();renderVersions();toast("Branch local criada: "+v)}
+        catch(e){toast(e.message);return false}
+      },"Criar");
+    $("[data-v=checkout]",sidePane).onclick=()=>{
+      const name=$("[data-branch]",sidePane).value;
+      if(name===repo.current)return toast("Você já está na branch "+name+".");
+      confirmBox("Trocar para a branch "+name+"?",
+        "Os arquivos da pasta /"+key+" serão restaurados do último commit dessa branch. Mudanças não commitadas podem ser perdidas.",
+        [{label:"Cancelar"},{label:"Trocar branch",fn:()=>{
+          try{const files=vcsCheckout(repo,name);applySnapshot(root,files);saveVcs();
+            buffers.clear();tabs=[];active=null;ta.value="";renderTabs();refreshHighlight();updateStatus();
+            logEvent("versoes","Trocou para a branch local "+name+" em /"+key);
+            renderVersions();toast("Agora na branch "+name+".")}
+          catch(e){toast(e.message)}}}]);};
+    $("[data-v=export]",sidePane).onclick=()=>{
+      download("historico-versoes-"+key.replace(/\//g,"-")+".json",
+        JSON.stringify({pasta:key,exportadoEm:new Date().toISOString(),repo},null,2),"application/json");
+    };
+    $$("[data-diff]",sidePane).forEach(b=>b.onclick=()=>{
+      const p=b.dataset.diff;
+      const before=vcsHeadFiles(repo)[p]??"",after=snap[p]??"";
+      const d=diffLines(before,after).filter(l=>l.type!==" ");
+      $("[data-diffview]",sidePane).innerHTML=`<h5>DIFF · ${esc(p)}</h5>
+        <pre class="diff-view">${d.length?d.map(l=>
+          `<span class="${l.type==="+"?"diff-add":"diff-del"}">${esc(l.type+" "+l.text)}</span>`).join("\n")
+          :"(sem diferença de linhas)"}</pre>`;
+    });
+    $$("[data-restore]",sidePane).forEach(b=>b.onclick=()=>{
+      const commit=repo.commits[b.dataset.restore];if(!commit)return;
+      const names=Object.keys(commit.files);
+      if(!names.length)return toast("Este commit não tem arquivos.");
+      const ov=modal("Restaurar arquivo do commit "+commit.id.slice(0,7),
+        names.map((n,i)=>`<button class="side-item" data-rf="${i}">▢ ${esc(n)}</button>`).join(""),null);
+      $$("[data-rf]",ov).forEach(btn=>btn.onclick=()=>{
+        const rel=names[+btn.dataset.rf];
+        applySnapshot(root,Object.assign({},snapshotFolder(root),{[rel]:commit.files[rel]}));
+        ov.remove();buffers.delete(keyOf([...root,...rel.split("/")]));renderVersions();
+        toast("Restaurado: "+rel+" (do commit "+commit.id.slice(0,7)+")");
+      });
+    });
+  }
+  let sideTab="explorer";
+  function renderSide(){
+    $$("[data-side]",win.body).forEach(b=>b.classList.toggle("sel",b.dataset.side===sideTab));
+    if(sideTab==="explorer")renderTree();
+    else if(sideTab==="search")renderSearch();
+    else renderVersions();
+  }
+  $$("[data-side]",win.body).forEach(b=>b.onclick=()=>{sideTab=b.dataset.side;renderSide()});
+  function openTab(path,line){
+    const k=keyOf(path);
+    if(!tabs.some(t=>keyOf(t)===k))tabs.push(path);
+    active=path;
+    if(!buffers.has(k)){
+      const n=nodeAt(path);
+      buffers.set(k,{content:n?n.content||"":"",dirty:false});
+    }
+    ta.value=buffers.get(k).content;
+    renderTabs();if(sideTab==="explorer")renderTree();
+    refreshHighlight();updateStatus();addRecent(path);checkProblems();
+    if(line){
+      const pos=ta.value.split("\n").slice(0,line-1).join("\n").length+(line>1?1:0);
+      ta.focus();ta.setSelectionRange(pos,pos);
+      ta.scrollTop=Math.max(0,(line-4)*20);ta.onscroll&&ta.onscroll();
+      refreshHighlight();updateStatus();
+    }
+  }
+  function renderTabs(){
+    tabsEl.innerHTML="";
+    tabs.forEach(p=>{
+      const b=buffers.get(keyOf(p));
+      const btn=el("button",active&&keyOf(active)===keyOf(p)?"sel":"",
+        esc(p[p.length-1])+(b&&b.dirty?" ●":"")+' <span data-close>✕</span>');
+      btn.onclick=e=>{
+        if(e.target.dataset.close!==undefined&&e.target.textContent==="✕"){
+          const close=()=>{
+            tabs=tabs.filter(t=>keyOf(t)!==keyOf(p));buffers.delete(keyOf(p));
+            if(active&&keyOf(active)===keyOf(p)){active=tabs[0]||null;
+              if(active)openTab(active);else{ta.value="";renderTabs();refreshHighlight();updateStatus()}}
+            else renderTabs();
+          };
+          if(b&&b.dirty)confirmBox("Fechar sem salvar?",
+            p[p.length-1]+" tem alterações não salvas neste editor.",
+            [{label:"Cancelar"},{label:"Fechar sem salvar",cls:"danger",fn:close}]);
+          else close();
+        }else openTab(p);
+      };
+      tabsEl.append(btn);
+    });
+  }
+  ta.addEventListener("input",()=>{markDirty();refreshHighlight()});
+  ta.addEventListener("scroll",()=>{nums.scrollTop=ta.scrollTop;pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft});
+  ta.addEventListener("keyup",updateStatus);
+  ta.addEventListener("click",updateStatus);
+  ta.addEventListener("keydown",e=>{
+    if(e.key==="Tab"){e.preventDefault();
+      ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");markDirty();refreshHighlight()}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();saveFile()}
+    if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="p"){e.preventDefault();commandPalette()}
+    else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="p"){e.preventDefault();quickOpen()}
+    if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="f"){e.preventDefault();sideTab="search";renderSide()}
+  });
+  function saveFile(){
+    if(!active)return toast("Abra ou crie um arquivo primeiro.");
+    const n=nodeAt(active);
+    if(n){n.content=ta.value;n.modified=Date.now();saveFS();
+      const b=buffers.get(keyOf(active));if(b){b.content=ta.value;b.dirty=false}
+      renderTabs();checkProblems();logEvent("arquivo","Code salvou "+active.join("/"));
+      toast("Salvo: "+active.join("/"))}
+  }
+  function checkProblems(){
+    problems=[];
+    if(!active){renderBottom();return}
+    const lang=currentLang(),name=active[active.length-1];
+    if(lang==="js"){
+      try{new Function(ta.value)}catch(e){
+        problems.push({file:name,line:null,msg:"JavaScript: "+e.message})}
+    }
+    if(lang==="json"&&ta.value.trim()){
+      try{JSON.parse(ta.value)}catch(e){
+        const m=/position (\d+)/.exec(e.message);
+        const line=m?ta.value.slice(0,+m[1]).split("\n").length:null;
+        problems.push({file:name,line,msg:"JSON inválido: "+e.message});
+      }
+    }
+    if(lang==="py"){
+      // checagem leve: recursos fora do subconjunto
+      ta.value.split("\n").forEach((l,i)=>{
+        if(/^\s*(import|from|class|try|with|lambda)\b/.test(l))
+          problems.push({file:name,line:i+1,msg:"Python: recurso fora do subconjunto local: "+l.trim().split(/\s+/)[0]});
+      });
+    }
+    $("[data-probcount]",win.body).textContent=problems.length?"("+problems.length+")":"";
+    if(bottomTab==="problemas")renderBottom();
+  }
+  function renderBottom(){
+    $$("[data-bt]",win.body).forEach(b=>b.classList.toggle("sel",b.dataset.bt===bottomTab));
+    bottom.classList.remove("hidden");
+    if(bottomTab==="terminal"){
+      if(!termHost){termHost=el("div");termHost.dataset.termhost="1";
+        termHost.style.cssText="flex:1;display:flex;flex-direction:column;min-height:0";
+        createTerminal(termHost)}
+      bottomPane.innerHTML="";bottomPane.append(termHost);
+      const inp=termHost.querySelector("input:not([disabled])");if(inp)inp.focus();
+      return;
+    }
+    if(bottomTab==="problemas"){
+      bottomPane.innerHTML=problems.length
+        ?problems.map((p,i)=>`<button class="side-item" data-prob="${i}">⚠ ${esc(p.file)}${p.line?" · linha "+p.line:""} — ${esc(p.msg)}</button>`).join("")
+        :'<p class="muted small" style="padding:10px">Nenhum problema detectado no arquivo atual (JS/JSON/Python conferidos ao salvar e executar).</p>';
+      $$("[data-prob]",bottomPane).forEach(b=>b.onclick=()=>{
+        const p=problems[+b.dataset.prob];
+        if(p&&p.line&&active)openTab(active,p.line);
+      });
+      return;
+    }
+    // saída
+    bottomPane.innerHTML="";
+    const out=el("div","term");out.style.flex="1";
+    out.textContent=outputLines.join("\n");
+    bottomPane.append(out);
+    if(previewHTML!=null){
+      const f=el("iframe","preview");f.setAttribute("sandbox","allow-scripts");
+      f.style.cssText="flex:1;min-height:120px;border-top:1px solid rgba(120,140,160,.3)";
+      f.srcdoc=previewHTML;bottomPane.append(f);
+    }
+    out.scrollTop=out.scrollHeight;
+  }
+  $$("[data-bt]",win.body).forEach(b=>b.onclick=()=>{bottomTab=b.dataset.bt;renderBottom()});
+  function printOut(lines){
+    outputLines.push(...[].concat(lines));
+    if(outputLines.length>400)outputLines=outputLines.slice(-400);
+    bottomTab="saida";renderBottom();
+  }
+  function runCurrent(){
+    if(!active)return toast("Abra um arquivo para executar.");
+    const lang=currentLang(),name=active[active.length-1];
+    previewHTML=null;checkProblems();
+    printOut("▶ Executando "+active.join("/")+" …");
+    if(lang==="js"){
+      const frame=el("iframe");frame.setAttribute("sandbox","allow-scripts");
+      frame.style.display="none";win.body.append(frame);
+      const handler=e=>{
+        if(e.source!==frame.contentWindow)return;
+        if(e.data&&e.data.nexaConsole)printOut("["+e.data.nexaConsole+"] "+e.data.msg);
+        if(e.data&&e.data.nexaDone){removeEventListener("message",handler);frame.remove()}
+      };
+      addEventListener("message",handler);
+      const hook=`<script>(function(){var send=function(t,a){parent.postMessage({nexaConsole:t,msg:a.map(function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")},"*")};
+        ["log","warn","error","info"].forEach(function(k){var o=console[k];console[k]=function(){send(k,[].slice.call(arguments));o.apply(console,arguments)}});
+        addEventListener("error",function(e){send("error",[e.message])});
+        addEventListener("unhandledrejection",function(e){send("error",[String(e.reason&&e.reason.message||e.reason)])});
+      })();<\/script>`;
+      frame.srcdoc=hook+"<script>try{\n"+ta.value.replace(/<\/script>/gi,"<\\/script>")+
+        "\n}catch(e){console.error(e.message)}parent.postMessage({nexaDone:true},'*')<\/script>";
+      setTimeout(()=>{removeEventListener("message",handler);frame.remove()},8000);
+      logEvent("codigo","Executou JS "+active.join("/"));
+    }else if(lang==="html"){
+      previewHTML=ta.value;bottomTab="saida";renderBottom();
+      printOut("Prévia HTML abaixo. Para a ponte window.nexa, use o App Builder.");
+    }else if(lang==="json"){
+      try{const v=JSON.parse(ta.value);
+        printOut("JSON válido. Chaves de topo: "+(v&&typeof v==="object"?Object.keys(v).join(", ")||"(array/valor)":typeof v));
+        ta.value=JSON.stringify(v,null,2);markDirty();refreshHighlight();
+        printOut("Formatado com 2 espaços (salve para gravar).");
+      }catch(e){printOut("JSON inválido: "+e.message);bottomTab="problemas";renderBottom()}
+    }else if(lang==="md"){
+      previewHTML="<!DOCTYPE html><html><head><meta charset='utf-8'><style>body{font-family:sans-serif;padding:22px;line-height:1.55}pre{background:#eef2f5;padding:12px;border-radius:9px;overflow:auto}blockquote{border-left:4px solid #0e7c86;margin-left:0;padding-left:14px;opacity:.85}</style></head><body>"+
+        mdToHtml(ta.value)+"</body></html>";
+      bottomTab="saida";renderBottom();printOut("Prévia Markdown abaixo (parser simples próprio).");
+    }else if(lang==="py"){
+      try{
+        const lines=runPython(ta.value);
+        printOut(lines.length?lines:"(sem saída — use print(...))");
+        printOut("— fim (subconjunto Python local, sem bibliotecas)");
+      }catch(e){
+        printOut("Erro: "+e.message);
+        problems.push({file:name,line:null,msg:"Python: "+e.message});
+        $("[data-probcount]",win.body).textContent="("+problems.length+")";
+      }
+      logEvent("codigo","Executou Python (subconjunto) "+active.join("/"));
+    }else if(lang==="css"){
+      printOut("CSS não executa sozinho. Abra um HTML que o use, ou formate com a paleta de comandos.");
+    }else{
+      printOut("Sem executor para ."+(name.split(".").pop()||"txt")+". Suportados: JS, HTML, JSON, Markdown e Python (subconjunto).");
+    }
+  }
+  function newFile(inPath){
+    modal("Novo arquivo",`<label>Nome</label><input type="text" value="novo.js">
+      <label>Pasta</label><select>${["Home","Documents","Desktop"].map(d=>
+        `<option ${inPath&&inPath[0]===d?"selected":""}>${d}</option>`).join("")}</select>`,ov=>{
+      const name=$("input",ov).value.trim();if(!name)return false;
+      const inFolder=inPath&&nodeAt(inPath)&&nodeAt(inPath).type==="folder";
+      const dirPath=inFolder?inPath:[$("select",ov).value];
+      const dir=nodeAt(dirPath);
+      const real=uniqueName(dir,name);dir.children.push(file(real,""));saveFS();
+      if(sideTab==="explorer")renderTree();
+      openTab([...dirPath,real])});
+  }
+  function paletteModal(title,items){
+    const ov=modal(title,
+      `<input type="search" data-pal placeholder="Digite para filtrar…" style="width:100%;padding:10px;border-radius:9px">
+       <div data-pal-list style="margin-top:10px;max-height:46vh;overflow:auto"></div>`,null);
+    const input=$("[data-pal]",ov),list=$("[data-pal-list]",ov);
+    const render=()=>{
+      const q=input.value.trim();
+      const scored=items.map(it=>({it,score:fuzzyScore(q,it.label)}))
+        .filter(x=>x.score>=0).sort((a,b)=>b.score-a.score).slice(0,40);
+      list.innerHTML=scored.length?"":'<p class="muted small">Nada encontrado.</p>';
+      scored.forEach(({it})=>{
+        const b=el("button","side-item",esc(it.label)+(it.hint?` <span class="muted small">${esc(it.hint)}</span>`:""));
+        b.onclick=()=>{ov.remove();it.fn()};list.append(b);
+      });
+    };
+    input.oninput=render;render();input.focus();
+    input.onkeydown=e=>{if(e.key==="Enter"){const first=$("button",list);if(first)first.click()}};
+  }
+  function quickOpen(){
+    paletteModal("Ir para arquivo (Ctrl+P)",
+      allFiles().map(({path})=>({label:path.join("/"),fn:()=>openTab(path)})));
+  }
+  function commandPalette(){
+    const themes=[["claro","Claro"],["dark","Escuro"],["emerald","Esmeralda"],["cobalt","Cobalto"],["dracula","Drácula"]];
+    paletteModal("Paleta de comandos (Ctrl+Shift+P)",[
+      {label:"Novo arquivo",fn:()=>newFile(null)},
+      {label:"Salvar arquivo",hint:"Ctrl+S",fn:saveFile},
+      {label:"Executar arquivo atual",fn:runCurrent},
+      {label:"Buscar nos arquivos",hint:"Ctrl+Shift+F",fn:()=>{sideTab="search";renderSide()}},
+      {label:"Ir para arquivo",hint:"Ctrl+P",fn:quickOpen},
+      {label:"Abrir terminal integrado",fn:()=>{bottomTab="terminal";renderBottom()}},
+      {label:"Versões locais (Git sem servidor)",fn:()=>{sideTab="versions";renderSide()}},
+      {label:"Formatar documento",fn:()=>{ta.value=formatCodeSimple(ta.value,currentLang());markDirty();refreshHighlight();toast("Formatado.")}},
+      {label:"Problemas do arquivo",fn:()=>{checkProblems();bottomTab="problemas";renderBottom()}},
+      ...themes.map(([v,l])=>({label:"Tema do editor: "+l,fn:()=>{theme=v;$("[data-theme]",win.body).value=v;applyTheme()}})),
+    ]);
+  }
+  win.body.addEventListener("click",e=>{
+    const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
+    if(a==="save")saveFile();
+    if(a==="newfile")newFile(null);
+    if(a==="run")runCurrent();
+    if(a==="search"){sideTab="search";renderSide()}
+    if(a==="palette")commandPalette();
+    if(a==="quickopen")quickOpen();
+    if(a==="hidebottom")bottom.classList.add("hidden");
+    if(a==="newfolder")modal("Nova pasta",'<label>Nome</label><input type="text" value="projeto">',ov=>{
+      const v=$("input",ov).value.trim();if(!v)return false;const home=nodeAt(["Home"]);
+      home.children.push(folder(uniqueName(home,v)));saveFS();
+      if(sideTab==="explorer")renderTree()});
+    if(a==="term"){bottomTab=bottomTab==="terminal"&&!bottom.classList.contains("hidden")?"saida":"terminal";renderBottom()}
+  });
+  $("[data-theme]",win.body).onchange=e=>{theme=e.target.value;applyTheme()};
+  renderSide();renderBottom();
+  if(openPath&&nodeAt(openPath)&&nodeAt(openPath).type==="file")openTab(openPath);
+  else{const readme=["Home","README.md"];if(nodeAt(readme))openTab(readme)}
+  updateStatus();
 }
 
 /* ---------- Inicialização ---------- */
