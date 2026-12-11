@@ -418,11 +418,18 @@ contas demo por papel/equipe e sem convidado; `@tesschool.my` e
 `@doctor.my` são recusados com explicação, e Responsável não entra.
 
 Mantém todos os apps do NexaOS (PDF e Code são os do Nexa; nada de
-duplicados) e adiciona LoComunite, TeamChat (5 abas, Institucionais com as 9
-janelas), ADM (12 abas), Carta (SubAdvancer online aprova na hora),
-Notificação, Relatório, Contabilidade, Despesas e Faturamento com financeiro
-compartilhado. O Connect é fundido com o RocketOS: aparência do Connect,
-canais por Equipe/Turma, DMs, tópicos, reações e presença simulada.
+duplicados) e adiciona LoComunite, TeamChat no **layout azul do original**
+(Conversa, Projetos, Gerais listando os usuários da equipe — para o
+Advancer, todos os `@mygroup.my` —, Institucionais com as 9 janelas e
+funções do original com trava por equipe, e Turmas), Carta no layout do
+original (lista de conversas, SubAdvancer online aprova na hora, offline
+entra em lista de espera podendo escrever) e Notificação. **ADM, Relatório,
+Despesas, Faturamento e Contabilidade são somente do Advancer** (não
+aparecem para os outros papéis); o ADM tem só as telas **Turmas e
+Usuários**, e o financeiro/relatório têm layout e funcionalidade muito
+básicos, com lançamentos compartilhados. O Connect é fundido com o
+RocketOS: aparência do Connect, canais por Equipe/Turma, DMs, tópicos,
+reações e presença simulada.
 
 Tudo o que acontece nos apps gera registro no Portal da Transparência e
 notificação, e avisos institucionais simulados entram pelo mesmo barramento
