@@ -1,4 +1,4 @@
-# Nexa OS — fase 2
+# Nexa OS — fase 3
 
 Sistema operacional web **original**, inspirado na exploração de um sistema
 web de referência. Sem marca, logo, papel de parede, textos ou código de
@@ -19,7 +19,7 @@ separado do 7OS/Tesaka.
 - Para regenerar o arquivo único depois de editar as fontes:
   `python3 build.py`.
 
-## O que funciona de verdade (fases 1 e 2)
+## O que funciona de verdade (fases 1, 2 e 3)
 
 - **Esqueleto:** splash, boas-vindas com convidado local, desktop com
   papel de parede original, barra superior com menu Nexa OS, relógio ao
@@ -31,8 +31,9 @@ separado do 7OS/Tesaka.
   restaurar (também com duplo clique na barra), fechar, foco com z-index,
   multitarefa. Fechar Write/Presentation com alterações não salvas pede
   confirmação.
-- **Lançador:** busca e grade de apps; apps da fase 3 abrem janela
-  informativa marcada "Fase 3" (sem fingir que funcionam).
+- **Lançador:** busca e grade de apps; apps futuros (Browser, Connect,
+  Mail, Pods, Workspaces) abrem janela informativa marcada "Fase 4"
+  (sem fingir que funcionam).
 - **Files:** sistema de arquivos virtual persistido (Home, Desktop,
   Documents, Downloads, Music, Pictures, Videos, Trash), favoritos,
   breadcrumb, criar pasta/arquivo, renomear, duplicar, lixeira com
@@ -120,10 +121,51 @@ separado do 7OS/Tesaka.
   acessibilidade com fonte da interface, contraste alto e reduzir
   animações. Tudo persistido e aplicado na hora.
 
+- **Draw (fase 3):** desenho raster em canvas 1200×800, menus Arquivo/
+  Editar/Imagem/Camada/Exibir, ferramentas mover camada, pincel,
+  borracha, linha, retângulo, elipse, texto, preenchimento (flood fill),
+  conta-gotas e nota adesiva; cor, traço, opacidade, dureza, zoom e
+  grade; camadas com adicionar/duplicar/excluir/reordenar/mostrar/
+  ocultar/opacidade; desfazer/refazer; inverter cores, tons de cinza,
+  espelhar, rotacionar e tamanho do canvas. Salva `.draw` com camadas em
+  Documents e PNG achatado em Pictures (com limite de tamanho e aviso),
+  baixa PNG, imprime, abre imagem do Files/upload e confirma ao fechar
+  sem salvar.
+- **Photos (fase 3):** biblioteca da pasta Pictures + uploads (até
+  800 KB guardados no navegador) + imagem por URL + 4 fundos em gradiente
+  gerados pelo sistema e rotulados como gerados (não são fotos reais).
+  Grade de miniaturas, busca, ordenação, favoritas, visualizador com
+  anterior/próxima, zoom, rotacionar, informações, baixar, definir como
+  papel de parede, abrir no Draw, excluir para a lixeira e apresentação
+  de slides com pausa e intervalo.
+- **Music (fase 3):** abas Tocando agora/Biblioteca/Favoritos/Rádio.
+  Biblioteca da pasta Music + upload (até ~1,5 MB guardado; maior toca
+  só na sessão) + áudio por URL; player real com play/pausa,
+  anterior/próxima, seek, volume, mudo, repetir e aleatório; favoritar,
+  excluir e informações. Três melodias originais geradas com WebAudio,
+  rotuladas como geradas, tocam sem arquivo externo. Rádio só com
+  estações por URL inseridas pelo usuário. O widget "Tocando agora" do
+  desktop reflete a faixa atual.
+- **Video (fase 3):** biblioteca da pasta Videos + upload (toca na
+  sessão) + vídeo por URL; player real com play/pausa, seek, volume,
+  velocidade, tela cheia e miniplayer (picture-in-picture) quando o
+  navegador suporta; favoritar, excluir e informações. Inclui uma
+  demonstração animada em canvas gerada por código, rotulada como
+  demonstração — nenhum vídeo de terceiros embutido.
+- **PDF (fase 3):** abre PDF do dispositivo e da lista de salvos usando
+  o visualizador nativo do navegador (iframe com blob URL, sem
+  biblioteca externa), com zoom, imprimir, abrir em nova guia, baixar o
+  original guardado e informações com estimativa de páginas. Guardados
+  até ~1,5 MB; maiores ficam só na sessão. Cria PDF simples e válido a
+  partir de texto digitado, com escritor PDF próprio (multipágina,
+  texto escapado; acentos são transliterados), baixa e salva em
+  Documents. **Não há edição de PDF existente nem assistente de IA** —
+  isso exigiria biblioteca/conta e não é fingido na interface.
+
 ## Fases seguintes (ainda não construído)
 
-- **Fase 3:** App Builder/Code avançados (IA, Git, linguagens), Draw,
-  Photos, Music, Video, PDF, Browser, Connect, Mail, Pods, Workspaces.
+- **Fase 4:** Browser, Connect, Mail, Pods, Workspaces e recursos
+  avançados de App Builder/Code (IA, Git, linguagens).
 - Fora do escopo sem conta: IA do sistema, navegador interno, e-mail,
   comunidade e sincronização em nuvem.
 
@@ -144,3 +186,11 @@ separado do 7OS/Tesaka.
 - No Activity Monitor, PID e o gráfico de atividade são simulados/
   ilustrativos e estão rotulados assim; processos, armazenamento e
   barramento são reais.
+- Mídia e `localStorage`: imagens guardadas até 800 KB e áudio/PDF até
+  ~1,5 MB; acima disso o conteúdo não é guardado (vídeo enviado e PDF
+  grande tocam/abrem só na sessão, e no Files viram só registro).
+  Nenhuma foto, música ou vídeo de terceiros vem embutido: o conteúdo é
+  do usuário (upload/URL) ou gerado por código e rotulado como gerado.
+- PDF: visualização é a nativa do navegador; não há edição de PDF
+  existente. O PDF criado de texto usa fonte padrão e translitera
+  acentos.

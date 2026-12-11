@@ -1,5 +1,5 @@
 "use strict";
-/* Nexa OS — fase 2 (Data, Activity Monitor, Settings avançado) sobre a fase 1. Obra original inspirada em sistemas web; sem marca, textos ou código de terceiros. */
+/* Nexa OS — fase 3 (Draw, Photos, Music, Video, PDF) sobre as fases 1 e 2. Obra original inspirada em sistemas web; sem marca, textos ou código de terceiros. */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -36,7 +36,7 @@ function file(name,content=""){return{id:uid(),name,type:"file",content,created:
 function defaultFS(){
   const home=folder("Home",[
     file("Bem-vindo.txt","Bem-vindo ao Nexa OS!\n\nEste é o seu sistema de arquivos virtual, salvo no navegador.\nAbra este arquivo no Write ou no Code, crie pastas no Files e experimente o Terminal com o comando help.\n"),
-    file("README.md","# Nexa OS\n\nSistema web original, fase 2.\n\n- Files, Write, Presentation, Code e App Builder\n- Data, Activity Monitor e Settings avançado\n- Notes, Tasks, Calendar, Calculator, Terminal e App Center\n"),
+    file("README.md","# Nexa OS\n\nSistema web original, fase 3.\n\n- Files, Write, Presentation, Code e App Builder\n- Data, Activity Monitor e Settings avançado\n- Draw, Photos, Music, Video e PDF\n- Notes, Tasks, Calendar, Calculator, Terminal e App Center\n"),
   ]);
   return folder("Raiz",[home,folder("Desktop"),folder("Documents",[file("Exemplo.csv","Produto;Quantidade;Preço\nItem A;2;10\nItem B;3;5\n"),file("Ideias.txt","Ideias para o Nexa OS:\n- mais temas\n- novos apps na fase 2\n")]),
     folder("Downloads"),folder("Music"),folder("Pictures"),folder("Videos"),folder("Trash")]);
@@ -49,21 +49,22 @@ function allFiles(node=FS,path=[],out=[]){(node.children||[]).forEach(c=>{const 
 function uniqueName(parent,name){if(!parent.children.some(c=>c.name===name))return name;const i=name.lastIndexOf(".");const base=i>0?name.slice(0,i):name,ext=i>0?name.slice(i):"";let n=2;while(parent.children.some(c=>c.name===`${base} (${n})${ext}`))n++;return `${base} (${n})${ext}`}
 function addRecent(path){recents=[path.join("/"),...recents.filter(r=>r!==path.join("/"))].slice(0,7);save("recents",recents);renderWidgets()}
 function glyphFor(n){if(n.type==="folder")return"▣";const e=n.name.split(".").pop().toLowerCase();
-  return({txt:"≣",md:"≣",html:"</>",js:"JS",css:"#",json:"{}",png:"▦",jpg:"▦",jpeg:"▦",gif:"▦",mp3:"♪",mp4:"▶",pdf:"▤",nexa:"◆",pres:"▭",doc:"≣",data:"▦",csv:"▦"}[e]||"▢")}
+  return({txt:"≣",md:"≣",html:"</>",js:"JS",css:"#",json:"{}",png:"▦",jpg:"▦",jpeg:"▦",gif:"▦",mp3:"♪",wav:"♪",ogg:"♪",mp4:"▶",webm:"▶",pdf:"▤",draw:"✿",nexa:"◆",pres:"▭",doc:"≣",data:"▦",csv:"▦"}[e]||"▢")}
 function fmtSize(n){if(n.type==="folder")return (n.children.length)+" itens";const b=new Blob([n.content||""]).size;return b<1024?b+" B":(b/1024).toFixed(1)+" KB"}
 
 /* ---------- Configurações ---------- */
 const SETTINGS_DEFAULT={dark:false,themeMode:"claro",wall:"aurora",wallCustom:"",wallDim:false,wallRandom:false,
   guestName:"Convidado",device:"desktop",accent:"#0e7c86",iconSize:52,reduceBlur:false,
-  widgets:{conta:true,relogio:true,clima:true,recentes:true},widgetOrder:["conta","relogio","clima","recentes"],
+  widgets:{conta:true,relogio:true,clima:true,recentes:true,tocando:true},widgetOrder:["conta","relogio","clima","recentes","tocando"],
   clock24:true,clockSeconds:false,recentsCount:5,fontScale:100,highContrast:false,reduceMotion:false,
-  assoc:{txt:"write",md:"write",html:"write",csv:"data",data:"data",pres:"presentation",js:"code",css:"code",json:"code"},
+  assoc:{txt:"write",md:"write",html:"write",csv:"data",data:"data",pres:"presentation",js:"code",css:"code",json:"code",png:"photos",jpg:"photos",jpeg:"photos",gif:"photos",webp:"photos",draw:"draw",mp3:"music",wav:"music",ogg:"music",mp4:"video",webm:"video",pdf:"pdf"},
   quick:["apps","files","write","data","presentation","appbuilder","tasks","notes","calendar","code","terminal","appcenter"]};
 let settings=(()=>{const raw=load("settings",{});const m=Object.assign(structuredClone(SETTINGS_DEFAULT),raw);
   m.widgets=Object.assign(structuredClone(SETTINGS_DEFAULT.widgets),raw.widgets||{});
   m.assoc=Object.assign(structuredClone(SETTINGS_DEFAULT.assoc),raw.assoc||{});
   if(!raw.themeMode)m.themeMode=raw.dark?"escuro":"claro";
   if(!Array.isArray(m.widgetOrder)||!m.widgetOrder.length)m.widgetOrder=[...SETTINGS_DEFAULT.widgetOrder];
+  if(!m.widgetOrder.includes("tocando"))m.widgetOrder.push("tocando");
   if(Array.isArray(m.quick)&&!m.quick.includes("data")){const i=m.quick.indexOf("write");m.quick.splice(i>=0?i+1:m.quick.length,0,"data")}
   return m})();
 const saveSettings=()=>save("settings",settings);
@@ -109,17 +110,17 @@ const APPS=[
  {id:"appcenter",name:"App Center",icon:"⬣",grad:"linear-gradient(135deg,#6d28d9,#db2777)",phase:1,desc:"Catálogo de apps"},
  {id:"settings",name:"Settings",icon:"⚙",grad:"linear-gradient(135deg,#4b5563,#9ca3af)",phase:1,desc:"Aparência e layout"},
  {id:"data",name:"Data",icon:"▦",grad:"linear-gradient(135deg,#15803d,#4ade80)",phase:1,desc:"Planilhas com fórmulas"},
- {id:"draw",name:"Draw",icon:"✿",grad:"linear-gradient(135deg,#c026d3,#f0abfc)",phase:3,desc:"Desenho"},
- {id:"music",name:"Music",icon:"♪",grad:"linear-gradient(135deg,#dc2626,#fb7185)",phase:3,desc:"Música"},
- {id:"photos",name:"Photos",icon:"❀",grad:"linear-gradient(135deg,#f59e0b,#facc15)",phase:3,desc:"Fotos"},
- {id:"pdf",name:"PDF",icon:"▤",grad:"linear-gradient(135deg,#b91c1c,#f87171)",phase:3,desc:"Documentos PDF"},
- {id:"video",name:"Video",icon:"▶",grad:"linear-gradient(135deg,#1f2937,#6b7280)",phase:3,desc:"Vídeos"},
- {id:"browser",name:"Browser",icon:"◎",grad:"linear-gradient(135deg,#0369a1,#38bdf8)",phase:3,desc:"Navegador"},
+ {id:"draw",name:"Draw",icon:"✿",grad:"linear-gradient(135deg,#c026d3,#f0abfc)",phase:1,desc:"Desenho com camadas"},
+ {id:"music",name:"Music",icon:"♪",grad:"linear-gradient(135deg,#dc2626,#fb7185)",phase:1,desc:"Música e rádio por URL"},
+ {id:"photos",name:"Photos",icon:"❀",grad:"linear-gradient(135deg,#f59e0b,#facc15)",phase:1,desc:"Fotos e slides"},
+ {id:"pdf",name:"PDF",icon:"▤",grad:"linear-gradient(135deg,#b91c1c,#f87171)",phase:1,desc:"Ver e criar PDF"},
+ {id:"video",name:"Video",icon:"▶",grad:"linear-gradient(135deg,#1f2937,#6b7280)",phase:1,desc:"Vídeos"},
+ {id:"browser",name:"Browser",icon:"◎",grad:"linear-gradient(135deg,#0369a1,#38bdf8)",phase:4,desc:"Navegador"},
  {id:"activity",name:"Activity Monitor",icon:"∿",grad:"linear-gradient(135deg,#0e7c86,#2dd4bf)",phase:1,desc:"Processos e armazenamento"},
- {id:"connect",name:"Connect",icon:"⬡",grad:"linear-gradient(135deg,#0d9488,#34d399)",phase:3,desc:"Comunidade"},
- {id:"mail",name:"Mail",icon:"✉",grad:"linear-gradient(135deg,#2563eb,#93c5fd)",phase:3,desc:"E-mail"},
- {id:"pods",name:"Pods",icon:"◉",grad:"linear-gradient(135deg,#7c2d12,#fb923c)",phase:3,desc:"Podcasts"},
- {id:"workspaces",name:"Workspaces",icon:"W",grad:"linear-gradient(135deg,#0f766e,#2dd4bf)",phase:3,desc:"Projetos"},
+ {id:"connect",name:"Connect",icon:"⬡",grad:"linear-gradient(135deg,#0d9488,#34d399)",phase:4,desc:"Comunidade"},
+ {id:"mail",name:"Mail",icon:"✉",grad:"linear-gradient(135deg,#2563eb,#93c5fd)",phase:4,desc:"E-mail"},
+ {id:"pods",name:"Pods",icon:"◉",grad:"linear-gradient(135deg,#7c2d12,#fb923c)",phase:4,desc:"Podcasts"},
+ {id:"workspaces",name:"Workspaces",icon:"W",grad:"linear-gradient(135deg,#0f766e,#2dd4bf)",phase:4,desc:"Projetos"},
  {id:"trash",name:"Trash",icon:"♺",grad:"linear-gradient(135deg,#6b7280,#d1d5db)",phase:1,desc:"Lixeira"},
 ];
 let installed=load("installed",[]);        // apps criados no App Builder
@@ -202,6 +203,10 @@ function renderWidgets(){
     conta:()=>el("div","widget glass",`<h4>Conta</h4><strong>${esc(settings.guestName||"Convidado")}</strong><div class="muted small">Sessão local, sem nuvem</div>`),
     relogio:()=>el("div","widget glass",`<h4>Relógio e data</h4><div class="big-time">${fmtClock(now)}</div><div>${now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</div>`),
     clima:()=>el("div","widget glass",`<h4>Clima (ilustrativo)</h4><div class="big-time">24°C</div><div>Parcialmente nublado</div><div class="muted small">Amanhã 26°/18° · Sáb 25°/17°</div>`),
+    tocando:()=>{const box=el("div","widget glass",`<h4>Tocando agora</h4>
+      <strong>${esc(nowPlaying.title||"Nada tocando")}</strong>
+      <div class="muted small">${esc(nowPlaying.artist||"Abra o Music para ouvir")}${nowPlaying.title?(nowPlaying.playing?" · tocando":" · pausado"):""}</div>`);
+      const ob=el("button","btn small","Abrir Music");ob.onclick=()=>openApp("music");box.append(ob);return box},
     recentes:()=>{const box=el("div","widget glass","<h4>Arquivos recentes</h4>");
       const list=recents.slice(0,settings.recentsCount||5);
       if(!list.length)box.append(el("div","muted small","Arquivos abertos aparecerão aqui."));
@@ -238,8 +243,8 @@ function openApp(id,arg){
     <p class="muted small">Item de catálogo do App Center (inspiração). Não é o app de terceiros nem o executa.</p></div>`},{w:480,h:400});
   const builders={files:buildFiles,write:buildWrite,presentation:buildPresentation,code:buildCode,appbuilder:buildAppBuilder,
     notes:buildNotes,tasks:buildTasks,calendar:buildCalendar,calculator:buildCalculator,terminal:buildTerminal,
-    appcenter:buildAppCenter,settings:buildSettings,data:buildData,activity:buildActivity,trash:(win)=>buildFiles(win,["Trash"])};
-  const sizes={files:[920,600],write:[980,680],presentation:[1040,660],code:[1020,680],appbuilder:[1060,680],appcenter:[960,640],calendar:[920,620],tasks:[900,600],notes:[860,580],settings:[920,640],terminal:[820,540],calculator:[420,640],data:[1040,680],activity:[920,620]};
+    appcenter:buildAppCenter,settings:buildSettings,data:buildData,activity:buildActivity,draw:buildDraw,photos:buildPhotos,music:buildMusic,video:buildVideo,pdf:buildPDF,trash:(win)=>buildFiles(win,["Trash"])};
+  const sizes={files:[920,600],write:[980,680],presentation:[1040,660],code:[1020,680],appbuilder:[1060,680],appcenter:[960,640],calendar:[920,620],tasks:[900,600],notes:[860,580],settings:[920,640],terminal:[820,540],calculator:[420,640],data:[1040,680],activity:[920,620],draw:[1080,700],photos:[980,660],music:[900,640],video:[980,700],pdf:[1020,680]};
   const [w,h]=sizes[id]||[820,560];
   return openWindow(id,app.name,win=>builders[id](win,arg),{w,h,multi:!!arg});
 }
@@ -249,9 +254,14 @@ function openFilePath(path){
   addRecent(path);
   const ext=(n.name.split(".").pop()||"").toLowerCase();
   const target=(settings.assoc||{})[ext];
-  if(target&&["write","code","data","presentation"].includes(target))return openApp(target,path);
+  if(target&&["write","code","data","presentation","draw","photos","music","video","pdf"].includes(target))return openApp(target,path);
   if(/\.pres$/i.test(n.name))return openApp("presentation",path);
   if(/\.(data|csv)$/i.test(n.name))return openApp("data",path);
+  if(/\.draw$/i.test(n.name))return openApp("draw",path);
+  if(/\.(png|jpe?g|gif|webp)$/i.test(n.name))return openApp("photos",path);
+  if(/\.(mp3|wav|ogg)$/i.test(n.name))return openApp("music",path);
+  if(/\.(mp4|webm)$/i.test(n.name))return openApp("video",path);
+  if(/\.pdf$/i.test(n.name))return openApp("pdf",path);
   if(/\.(js|css|json|md)$/i.test(n.name))return openApp("code",path);
   return openApp("write",path);
 }
@@ -302,7 +312,10 @@ function buildFiles(win,startPath){
       contextMenu(e.clientX,e.clientY,[
         {label:"Abrir",fn:()=>openItem(it)},
         ...(it.node.type==="file"?[{label:"Abrir no Write",fn:()=>openApp("write",it.path)},{label:"Abrir no Code",fn:()=>openApp("code",it.path)},{label:"Abrir no Data",fn:()=>openApp("data",it.path)},
-          {label:"Baixar",fn:()=>download(it.node.name,it.node.content||"")}]:[]),
+          {label:"Abrir no Draw",fn:()=>openApp("draw",it.path)},{label:"Abrir no Photos",fn:()=>openApp("photos",it.path)},
+          {label:"Abrir no Music",fn:()=>openApp("music",it.path)},{label:"Abrir no Video",fn:()=>openApp("video",it.path)},
+          {label:"Abrir no PDF",fn:()=>openApp("pdf",it.path)},
+          {label:"Baixar",fn:()=>{const c=it.node.content||"";c.startsWith("data:")?downloadData(it.node.name,c):download(it.node.name,c)}}]:[]),
         {label:"Renomear",fn:()=>rename(it)},{label:"Duplicar",fn:()=>duplicate(it)},
         {label:"Informações",fn:()=>info(it)},"-",
         inTrash?{label:"Restaurar para Home",fn:()=>restore(it)}:{label:"Mover para a lixeira",fn:()=>toTrash(it)},
@@ -347,8 +360,10 @@ function buildFiles(win,startPath){
   $("[data-upload]",win.body).onchange=e=>{
     const dir=nodeAt(path[0]==="Trash"?["Downloads"]:path);
     [...e.target.files].forEach(f=>{const done=content=>{dir.children.push(file(uniqueName(dir,f.name),content));saveFS();render();toast("Enviado: "+f.name)};
-      if(f.size<400000&&/text|json|markdown|javascript|css|html/.test(f.type||"")||/\.(txt|md|js|css|html|json|csv)$/i.test(f.name))f.text().then(done);
-      else done(`[arquivo binário enviado: ${f.name}, ${f.size} bytes — conteúdo não guardado nesta fase]`)});
+      const mediaLimit=/^image\//.test(f.type)?800000:/^(audio|application\/pdf)/.test(f.type)?1500000:0;
+      if(mediaLimit&&f.size<=mediaLimit){const rd=new FileReader();rd.onload=()=>done(rd.result);rd.readAsDataURL(f)}
+      else if(f.size<400000&&/text|json|markdown|javascript|css|html/.test(f.type||"")||/\.(txt|md|js|css|html|json|csv|draw)$/i.test(f.name))f.text().then(done);
+      else done(`[arquivo binário enviado: ${f.name}, ${f.size} bytes — conteúdo não guardado: grande demais para o armazenamento local]`)});
   };
   main.addEventListener("contextmenu",e=>{if(e.target===main){e.preventDefault();
     contextMenu(e.clientX,e.clientY,[{label:"Nova pasta",fn:()=>$("[data-act=newfolder]",win.body).click()},
@@ -657,7 +672,7 @@ function createTerminal(container){
       case "hostname":print("nexa-os");break;
       case "history":print(hist.map((h,i)=>`${i+1}  ${h}`).join("\n")||"(sem histórico)");break;
       case "open":{const p=resolve(arg);if(nodeAt(p))openFilePath(p);else print("open: não encontrado: "+arg);break}
-      case "neofetch":print("◆ Nexa OS (fase 1)\n  Usuário: convidado (sessão local)\n  Shell: nexa-term 1.0\n  Arquivos: "+allFiles().length+" no sistema virtual\n  Data: "+new Date().toLocaleString("pt-BR"));break;
+      case "neofetch":print("◆ Nexa OS (fase 3)\n  Usuário: convidado (sessão local)\n  Shell: nexa-term 1.0\n  Arquivos: "+allFiles().length+" no sistema virtual\n  Data: "+new Date().toLocaleString("pt-BR"));break;
       default:print(`comando não encontrado: ${cmd} (digite 'help')`);
     }
   }
@@ -1593,7 +1608,7 @@ const WALLS=[["aurora","Aurora","linear-gradient(150deg,#0b2a4a,#126e82,#3aa17e,
 /* ---------- Activity Monitor — fase 2 ---------- */
 function storageBreakdown(){
   const cats={"Arquivos (FS virtual)":["fs"],"Notas":["notes"],"Tarefas":["tasks"],"Eventos":["events"],
-    "Apps instalados":["installed","catalog"],"Configurações":["settings"],"Recentes":["recents"],
+    "Apps instalados":["installed","catalog"],"Fotos/Música/Vídeo/PDF":["photos","photoFavs","photoHidden","music","musicFavs","radio","videos","videoFavs","pdfs"],"Configurações":["settings"],"Recentes":["recents"],
     "Registro de eventos":["eventlog"],"Downloads":["downloads"],"Outros":[]};
   const rows=Object.entries(cats).map(([label,keys])=>({label,bytes:0,keys}));
   let total=0;
@@ -1703,7 +1718,7 @@ function buildSettings(win){
     if(section==="sobre"){
       main.innerHTML=`<div style="text-align:center;padding:18px">
         <div class="splash-logo small">◆</div><h2 style="margin:6px 0">Nexa OS</h2>
-        <p class="muted">Versão fase 2 — Data, Activity Monitor e Settings avançado.</p>
+        <p class="muted">Versão fase 3 — Draw, Photos, Music, Video e PDF.</p>
         <p>Sistema operacional web original, em HTML, CSS e JS, rodando localmente no navegador.
         Sem marca, logo, papel de parede ou textos de terceiros.</p>
         <p><a href="https://github.com/AriannTech/NexaOS" target="_blank" rel="noopener">Repositório do projeto</a></p>
@@ -1806,7 +1821,7 @@ function buildSettings(win){
         saveSettings();renderQuick();render();toast("Atalhos restaurados.")};
     }
     else if(section==="widgets"){
-      const labels={conta:"Conta",relogio:"Relógio e data",clima:"Clima ilustrativo",recentes:"Arquivos recentes"};
+      const labels={conta:"Conta",relogio:"Relógio e data",clima:"Clima ilustrativo",recentes:"Arquivos recentes",tocando:"Tocando agora (Music)"};
       main.innerHTML=`<h3 style="margin-top:0">Widgets do desktop</h3><div data-list></div>
         ${row("Relógio 24 horas",`<input type="checkbox" data-k="clock24" ${settings.clock24?"checked":""}>`)}
         ${row("Mostrar segundos",`<input type="checkbox" data-k="clockSeconds" ${settings.clockSeconds?"checked":""}>`)}
@@ -1836,7 +1851,12 @@ function buildSettings(win){
       const exts=[["txt","Texto (.txt)",["write","code"]],["md","Markdown (.md)",["write","code"]],
         ["html","HTML (.html)",["write","code"]],["csv","Planilha CSV (.csv)",["data","code"]],
         ["data","Planilha Data (.data)",["data"]],["pres","Apresentação (.pres)",["presentation"]],
-        ["js","JavaScript (.js)",["code","write"]],["json","JSON (.json)",["code","write"]]];
+        ["js","JavaScript (.js)",["code","write"]],["json","JSON (.json)",["code","write"]],
+        ["png","Imagem (.png)",["photos","draw"]],["jpg","Imagem (.jpg)",["photos","draw"]],
+        ["jpeg","Imagem (.jpeg)",["photos","draw"]],["gif","Imagem (.gif)",["photos","draw"]],
+        ["webp","Imagem (.webp)",["photos","draw"]],["draw","Desenho (.draw)",["draw"]],
+        ["mp3","Áudio (.mp3)",["music"]],["wav","Áudio (.wav)",["music"]],["ogg","Áudio (.ogg)",["music"]],
+        ["mp4","Vídeo (.mp4)",["video"]],["webm","Vídeo (.webm)",["video"]],["pdf","PDF (.pdf)",["pdf"]]];
       main.innerHTML=`<h3 style="margin-top:0">Associações de arquivo</h3>
         <p class="muted small">App que o Files usa ao abrir cada tipo de arquivo.</p>`+
         exts.map(([ext,label,opts])=>row(label,`<select data-ext="${ext}">
@@ -1877,6 +1897,794 @@ function buildSettings(win){
   }
   $$("[data-sec]",win.body).forEach(b=>b.onclick=()=>{section=b.dataset.sec;render()});
   render();
+}
+
+
+/* ---------- Fase 3: mídia (helpers) ---------- */
+let nowPlaying={title:"",artist:"",playing:false};
+function fmtTime(s){s=Math.max(0,Math.floor(+s||0));const m=Math.floor(s/60),r=s%60;return m+":"+String(r).padStart(2,"0")}
+function dataURLtoBlob(u){const[mime,b64]=u.split(/[:;,]/).length?[u.slice(5,u.indexOf(";")),u.slice(u.indexOf(",")+1)]:["application/octet-stream",""];
+  const bin=atob(b64||"");const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime||"application/octet-stream"})}
+function downloadBlob(name,blob){downloadsLog=[{name,t:Date.now(),size:blob.size},...downloadsLog].slice(0,100);save("downloads",downloadsLog);
+  logEvent("download","Baixou "+name);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function downloadData(name,dataUrl){try{downloadBlob(name,dataURLtoBlob(dataUrl))}catch(e){toast("Não foi possível baixar este arquivo.")}}
+function saveToFolder(folderName,name,content){const dir=nodeAt([folderName])||nodeAt(["Home"]);
+  const existing=dir.children.find(c=>c.name===name&&c.type==="file");
+  if(existing){existing.content=content;existing.modified=Date.now()}else dir.children.push(file(name,content));
+  saveFS();return[folderName,name]}
+function readAsDataURL(f){return new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(rd.result);rd.onerror=rej;rd.readAsDataURL(f)})}
+function extOf(name){return (String(name).split(".").pop()||"").toLowerCase()}
+function fsMedia(folderName,exts){const dir=nodeAt([folderName]);if(!dir)return[];
+  return dir.children.filter(c=>c.type==="file"&&exts.includes(extOf(c.name)))
+    .map(c=>({id:"fs:"+folderName+"/"+c.name,name:c.name,src:(/^(data:|https?:)/.test(c.content||"")?c.content:""),
+      record:c.content||"",origin:"Files / "+folderName,created:c.created,modified:c.modified,path:[folderName,c.name],node:c}))}
+function moveNodeToTrash(path){const parent=nodeAt(path.slice(0,-1));if(!parent)return false;
+  const i=parent.children.findIndex(c=>c.name===path[path.length-1]);if(i<0)return false;
+  const[node]=parent.children.splice(i,1);nodeAt(["Trash"]).children.push(node);saveFS();return true}
+function setNowPlaying(title,artist,playing){nowPlaying={title:title||"",artist:artist||"",playing:!!playing};renderWidgets()}
+
+/* ---------- Draw — fase 3 ---------- */
+function floodFillPixels(data,w,h,sx,sy,rgba,tol=32){
+  sx=Math.floor(sx);sy=Math.floor(sy);if(sx<0||sy<0||sx>=w||sy>=h)return 0;
+  const si=(sy*w+sx)*4,target=[data[si],data[si+1],data[si+2],data[si+3]];
+  if(target.every((v,i)=>Math.abs(v-rgba[i])<=tol))return 0;
+  const seen=new Uint8Array(w*h),stack=[[sx,sy]];let count=0;
+  while(stack.length){const[x,y]=stack.pop();if(x<0||y<0||x>=w||y>=h)continue;const p=y*w+x;if(seen[p])continue;seen[p]=1;
+    const i=p*4;if(Math.abs(data[i]-target[0])>tol||Math.abs(data[i+1]-target[1])>tol||
+      Math.abs(data[i+2]-target[2])>tol||Math.abs(data[i+3]-target[3])>tol)continue;
+    data[i]=rgba[0];data[i+1]=rgba[1];data[i+2]=rgba[2];data[i+3]=rgba[3];count++;
+    stack.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}
+  return count}
+function hexRGBA(hex,alpha=1){const n=parseInt(hex.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255,Math.round(alpha*255)]}
+function buildDraw(win,arg){
+  let W=1200,H=800,tool="pincel",color="#17202b",size=6,opacity=1,hardness=80,zoom=.62,grid=false,dirty=false,docName="Desenho sem título";
+  let layers=[],active=0,undoStack=[],redoStack=[],drawing=false,start=null,previewShape=null,moveStart=null;
+  win.onCloseCheck=()=>dirty;
+  function newLayer(name,fill){const c=document.createElement("canvas");c.width=W;c.height=H;
+    if(fill){const x=c.getContext("2d");x.fillStyle=fill;x.fillRect(0,0,W,H)}
+    return{name,canvas:c,visible:true,opacity:1,x:0,y:0}}
+  function reset(withBg=true){layers=[newLayer("Fundo",withBg?"#ffffff":null),newLayer("Camada 1")];active=1;undoStack=[];redoStack=[];dirty=false}
+  reset();
+  win.body.innerHTML=`<div class="app-col">
+    <div class="toolbar" data-menus>
+      ${["Arquivo","Editar","Imagem","Camada","Exibir"].map(m=>`<button class="btn small" data-menu="${m}">${m} ▾</button>`).join("")}
+      <span class="spacer"></span><span class="muted small" data-docname></span>
+      <button class="btn small" data-a="undo">↩ Desfazer</button><button class="btn small" data-a="redo">Refazer ↪</button>
+      <button class="btn small" data-a="save">Salvar</button><button class="btn small primary" data-a="png">Baixar PNG</button></div>
+    <div class="draw-wrap">
+      <div class="draw-tools">
+        ${[["mover","✥ Mover camada"],["pincel","✎ Pincel"],["borracha","⌫ Borracha"],["linha","╱ Linha"],["retangulo","▭ Retângulo"],
+           ["elipse","◯ Elipse"],["texto","T Texto"],["preencher","▽ Preencher"],["conta-gotas","◐ Conta-gotas"],["nota","▤ Nota adesiva"]]
+          .map(([k,l])=>`<button class="tool-btn" data-tool="${k}">${l}</button>`).join("")}
+        <label>Cor <input type="color" data-color value="#17202b"></label>
+        <label>Traço <input type="range" min="1" max="60" value="6" data-size><span data-sizeval>6px</span></label>
+        <label>Opacidade <input type="range" min="10" max="100" value="100" data-opacity></label>
+        <label>Dureza <input type="range" min="0" max="100" value="80" data-hardness></label>
+        <label>Zoom <input type="range" min="25" max="150" value="62" data-zoom><span data-zoomval>62%</span></label>
+        <label class="row"><input type="checkbox" data-grid> Grade</label>
+      </div>
+      <div class="draw-stage"><canvas data-canvas width="1200" height="800"></canvas></div>
+      <aside class="draw-layers"><h4>Camadas</h4><div data-layers></div>
+        <div class="row" style="flex-wrap:wrap"><button class="btn small" data-l="add">+ Nova</button>
+        <button class="btn small" data-l="dup">Duplicar</button><button class="btn small" data-l="up">↑</button>
+        <button class="btn small" data-l="down">↓</button><button class="btn small danger" data-l="del">Excluir</button></div>
+        <p class="muted small">Canvas 1200×800. Salvar guarda as camadas em .draw; PNG achata tudo.</p></aside>
+    </div>
+    <div class="statusbar"><span data-status>Pronto</span><span data-pos></span></div></div>`;
+  const canvas=$("[data-canvas]",win.body),ctx=canvas.getContext("2d");
+  const layer=()=>layers[active];
+  function composite(target=ctx,tw=W,th=H){target.clearRect(0,0,tw,th);
+    layers.forEach(l=>{if(!l.visible)return;target.globalAlpha=l.opacity;target.drawImage(l.canvas,l.x,l.y)});target.globalAlpha=1}
+  function render(){canvas.width=W;canvas.height=H;composite();
+    if(previewShape){ctx.save();ctx.strokeStyle=color;ctx.globalAlpha=opacity;ctx.lineWidth=size;ctx.lineCap="round";
+      const s=previewShape;ctx.beginPath();
+      if(s.type==="linha"){ctx.moveTo(s.x1,s.y1);ctx.lineTo(s.x2,s.y2)}
+      else if(s.type==="retangulo")ctx.rect(Math.min(s.x1,s.x2),Math.min(s.y1,s.y2),Math.abs(s.x2-s.x1),Math.abs(s.y2-s.y1));
+      else ctx.ellipse((s.x1+s.x2)/2,(s.y1+s.y2)/2,Math.abs(s.x2-s.x1)/2,Math.abs(s.y2-s.y1)/2,0,0,Math.PI*2);
+      ctx.stroke();ctx.restore()}
+    if(grid){ctx.save();ctx.strokeStyle="rgba(120,140,160,.35)";ctx.lineWidth=1;
+      for(let x=0;x<=W;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+      for(let y=0;y<=H;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.restore()}
+    canvas.style.width=(W*zoom)+"px";canvas.style.height=(H*zoom)+"px";
+    $("[data-docname]",win.body).textContent=docName+(dirty?" · não salvo":"");
+    $$("[data-tool]",win.body).forEach(b=>b.classList.toggle("sel",b.dataset.tool===tool));
+    renderLayers()}
+  function renderLayers(){const box=$("[data-layers]",win.body);box.innerHTML="";
+    [...layers].reverse().forEach(l=>{const i=layers.indexOf(l);
+      const row=el("div","layer-row"+(i===active?" sel":""),
+        `<button data-eye title="Mostrar/ocultar">${l.visible?"◉":"○"}</button>
+         <span class="spacer" style="text-align:left">${esc(l.name)}</span>
+         <input type="range" min="10" max="100" value="${Math.round(l.opacity*100)}" data-lop title="Opacidade da camada">`);
+      row.onclick=e=>{if(e.target.closest("[data-eye],[data-lop]"))return;active=i;render()};
+      $("[data-eye]",row).onclick=()=>{l.visible=!l.visible;dirty=true;render()};
+      $("[data-lop]",row).oninput=e=>{l.opacity=e.target.value/100;dirty=true;composite();renderLayersSoft()};
+      box.append(row)})}
+  function renderLayersSoft(){/* mantém foco no slider durante o ajuste */}
+  function snapshot(){undoStack.push({i:active,data:layer().canvas.toDataURL(),x:layer().x,y:layer().y});
+    if(undoStack.length>25)undoStack.shift();redoStack=[]}
+  function restoreSnap(snap,stack){const cur={i:snap.i,data:layers[snap.i].canvas.toDataURL(),x:layers[snap.i].x,y:layers[snap.i].y};
+    stack.push(cur);const img=new Image();img.onload=()=>{const l=layers[snap.i];const x=l.canvas.getContext("2d");
+      x.clearRect(0,0,W,H);x.drawImage(img,0,0);l.x=snap.x;l.y=snap.y;active=snap.i;dirty=true;render()};img.src=snap.data}
+  function pos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+  function strokeTo(p){const l=layer(),x=l.canvas.getContext("2d");x.save();
+    x.globalAlpha=opacity;x.lineWidth=size;x.lineCap="round";x.lineJoin="round";
+    x.shadowBlur=(100-hardness)/100*size;x.shadowColor=color;
+    if(tool==="borracha"){x.globalCompositeOperation="destination-out";x.strokeStyle="rgba(0,0,0,1)"}else x.strokeStyle=color;
+    x.beginPath();x.moveTo(start.x-l.x,start.y-l.y);x.lineTo(p.x-l.x,p.y-l.y);x.stroke();x.restore();start=p;dirty=true;render()}
+  canvas.addEventListener("pointerdown",e=>{const p=pos(e);canvas.setPointerCapture(e.pointerId);
+    if(tool==="conta-gotas"){composite();const d=ctx.getImageData(Math.floor(p.x),Math.floor(p.y),1,1).data;
+      color="#"+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,"0")).join("");
+      $("[data-color]",win.body).value=color;$("[data-status]",win.body).textContent="Cor capturada: "+color;return}
+    if(tool==="texto"||tool==="nota"){snapshot();
+      modal(tool==="texto"?"Adicionar texto":"Nota adesiva",'<label>Texto</label><input type="text" value="Texto">',ov=>{
+        const t=$("input",ov).value;if(!t)return false;const l=layer(),x=l.canvas.getContext("2d");x.save();
+        if(tool==="nota"){x.fillStyle="#fff3a3";x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=8;
+          x.fillRect(p.x-l.x,p.y-l.y,220,120);x.shadowBlur=0;x.fillStyle="#17202b";x.font="20px system-ui";
+          wrapCanvasText(x,t,p.x-l.x+14,p.y-l.y+34,192,24)}
+        else{x.globalAlpha=opacity;x.fillStyle=color;x.font=`700 ${Math.max(18,size*5)}px system-ui`;x.fillText(t,p.x-l.x,p.y-l.y)}
+        x.restore();dirty=true;render()});return}
+    snapshot();drawing=true;start=p;moveStart={...p,lx:layer().x,ly:layer().y};
+    if(tool==="preencher"){const l=layer(),x=l.canvas.getContext("2d");
+      const img=x.getImageData(0,0,W,H);floodFillPixels(img.data,W,H,p.x-l.x,p.y-l.y,hexRGBA(color,opacity),40);
+      x.putImageData(img,0,0);dirty=true;drawing=false;render();return}
+    if(tool==="pincel"||tool==="borracha")strokeTo(p)});
+  canvas.addEventListener("pointermove",e=>{const p=pos(e);
+    $("[data-pos]",win.body).textContent=`${Math.round(p.x)}, ${Math.round(p.y)} · ${W}×${H}`;
+    if(!drawing)return;
+    if(tool==="pincel"||tool==="borracha")strokeTo(p);
+    else if(tool==="mover"){layer().x=moveStart.lx+(p.x-moveStart.x);layer().y=moveStart.ly+(p.y-moveStart.y);dirty=true;render()}
+    else{previewShape={type:tool,x1:start.x,y1:start.y,x2:p.x,y2:p.y};render()}});
+  canvas.addEventListener("pointerup",e=>{if(!drawing)return;drawing=false;const p=pos(e);
+    if(previewShape){const l=layer(),x=l.canvas.getContext("2d");x.save();x.strokeStyle=color;x.globalAlpha=opacity;
+      x.lineWidth=size;x.lineCap="round";const s=previewShape;x.beginPath();
+      if(s.type==="linha"){x.moveTo(s.x1-l.x,s.y1-l.y);x.lineTo(p.x-l.x,p.y-l.y)}
+      else if(s.type==="retangulo")x.rect(Math.min(s.x1,p.x)-l.x,Math.min(s.y1,p.y)-l.y,Math.abs(p.x-s.x1),Math.abs(p.y-s.y1));
+      else x.ellipse((s.x1+p.x)/2-l.x,(s.y1+p.y)/2-l.y,Math.abs(p.x-s.x1)/2,Math.abs(p.y-s.y1)/2,0,0,Math.PI*2);
+      x.stroke();x.restore();previewShape=null;dirty=true}
+    render()});
+  function wrapCanvasText(x,text,px,py,maxW,lh){const words=text.split(/\s+/);let line="",y=py;
+    words.forEach(w=>{const test=line?line+" "+w:w;if(x.measureText(test).width>maxW&&line){x.fillText(line,px,y);line=w;y+=lh}else line=test});
+    if(line)x.fillText(line,px,y)}
+  function exportPNGData(){const c=document.createElement("canvas");c.width=W;c.height=H;composite(c.getContext("2d"));return c.toDataURL("image/png")}
+  function saveDraw(){modal("Salvar desenho",`<label>Nome</label><input type="text" value="${esc(docName)}">
+    <p class="muted small">Guarda camadas em Documents (.draw) e uma cópia PNG em Pictures.
+    Desenhos muito grandes podem estourar o armazenamento local.</p>`,ov=>{
+    const name=$("input",ov).value.trim()||"Desenho";docName=name;
+    const payload=JSON.stringify({app:"nexa-draw",w:W,h:H,layers:layers.map(l=>
+      ({name:l.name,visible:l.visible,opacity:l.opacity,x:l.x,y:l.y,data:l.canvas.toDataURL("image/png")}))});
+    if(payload.length>2600000){toast("Desenho grande demais para guardar com camadas. Baixe o PNG.");return false}
+    saveToFolder("Documents",name.replace(/\.(draw|png)$/i,"")+".draw",payload);
+    saveToFolder("Pictures",name.replace(/\.(draw|png)$/i,"")+".png",exportPNGData());
+    dirty=false;logEvent("arquivo","Salvou desenho "+name);toast("Desenho salvo em Documents e Pictures.");render()})}
+  function openDrawData(text,name){try{const d=JSON.parse(text);W=d.w||1200;H=d.h||800;layers=[];let pending=d.layers.length;
+      d.layers.forEach(ld=>{const l=newLayer(ld.name);l.visible=ld.visible!==false;l.opacity=ld.opacity??1;l.x=ld.x||0;l.y=ld.y||0;
+        const img=new Image();img.onload=()=>{l.canvas.getContext("2d").drawImage(img,0,0);if(--pending===0)render()};
+        img.onerror=()=>{if(--pending===0)render()};img.src=ld.data;layers.push(l)});
+      active=layers.length-1;docName=(name||"Desenho").replace(/\.draw$/i,"");dirty=false;undoStack=[];redoStack=[];render();
+      return true}catch(e){return false}}
+  function openImageSrc(src,name){const img=new Image();img.crossOrigin="anonymous";
+    img.onload=()=>{reset(false);const l=layer(),x=l.canvas.getContext("2d");
+      const scale=Math.min(W/img.width,H/img.height,1);const w=img.width*scale,h=img.height*scale;
+      x.drawImage(img,(W-w)/2,(H-h)/2,w,h);docName=(name||"Imagem").replace(/\.[^.]+$/,"");dirty=true;render();
+      logEvent("arquivo","Abriu imagem no Draw: "+docName)};
+    img.onerror=()=>toast("Não foi possível carregar esta imagem (URL ou formato).");img.src=src}
+  function applyPixels(fn){snapshot();const l=layer(),x=l.canvas.getContext("2d");
+    const img=x.getImageData(0,0,W,H),d=img.data;
+    for(let i=0;i<d.length;i+=4){if(d[i+3]===0)continue;const[r,g,b]=fn(d[i],d[i+1],d[i+2]);d[i]=r;d[i+1]=g;d[i+2]=b}
+    x.putImageData(img,0,0);dirty=true;render()}
+  function transformLayer(kind){snapshot();const l=layer();const src=document.createElement("canvas");
+    src.width=W;src.height=H;src.getContext("2d").drawImage(l.canvas,0,0);const x=l.canvas.getContext("2d");
+    x.clearRect(0,0,W,H);x.save();
+    if(kind==="flip-h"){x.translate(W,0);x.scale(-1,1);x.drawImage(src,0,0)}
+    else if(kind==="flip-v"){x.translate(0,H);x.scale(1,-1);x.drawImage(src,0,0)}
+    else{x.translate(W/2,H/2);x.rotate(kind==="rot90"?Math.PI/2:-Math.PI/2);
+      x.drawImage(src,-W/2,-H/2)}
+    x.restore();dirty=true;render()}
+  const menus={
+    "Arquivo":[{label:"Novo desenho",fn:()=>confirmBox("Novo desenho","Descartar o desenho atual?",
+        [{label:"Cancelar"},{label:"Novo",cls:"danger",fn:()=>{reset();docName="Desenho sem título";render()}}])},
+      {label:"Abrir do Files…",fn:()=>{const files=allFiles().filter(f=>/\.(draw|png|jpg|jpeg|gif|webp)$/i.test(f.node.name));
+        modal("Abrir no Draw",files.length?files.map((f,i)=>`<button class="side-item" data-f="${i}">▦ ${esc(f.path.join("/"))}</button>`).join("")
+          :'<p class="muted">Nenhuma imagem ou desenho no Files.</p>',null);
+        $$("[data-f]").forEach(b=>b.onclick=()=>{const f=files[+b.dataset.f];$("#modal-root").innerHTML="";
+          if(/\.draw$/i.test(f.node.name))openDrawData(f.node.content,f.node.name);else openImageSrc(f.node.content,f.node.name)})}},
+      {label:"Enviar imagem…",fn:()=>{const inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+        inp.onchange=()=>{const f=inp.files[0];if(f)readAsDataURL(f).then(u=>openImageSrc(u,f.name))};inp.click()}},
+      {label:"Salvar (.draw + PNG)",fn:saveDraw},
+      {label:"Baixar PNG",fn:()=>{downloadData(docName+".png",exportPNGData());logEvent("download","PNG do Draw: "+docName)}},
+      {label:"Imprimir",fn:()=>{const f=document.createElement("iframe");f.style.display="none";
+        f.srcdoc=`<img src="${exportPNGData()}" style="max-width:100%">`;document.body.append(f);
+        f.onload=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),1000)}}}],
+    "Editar":[{label:"Desfazer",fn:()=>{const s=undoStack.pop();if(s)restoreSnap(s,redoStack)}},
+      {label:"Refazer",fn:()=>{const s=redoStack.pop();if(s)restoreSnap(s,undoStack)}},
+      {label:"Limpar camada",fn:()=>{snapshot();layer().canvas.getContext("2d").clearRect(0,0,W,H);dirty=true;render()}}],
+    "Imagem":[{label:"Inverter cores",fn:()=>applyPixels((r,g,b)=>[255-r,255-g,255-b])},
+      {label:"Tons de cinza",fn:()=>applyPixels((r,g,b)=>{const v=Math.round(.299*r+.587*g+.114*b);return[v,v,v]})},
+      {label:"Espelhar horizontal",fn:()=>transformLayer("flip-h")},
+      {label:"Espelhar vertical",fn:()=>transformLayer("flip-v")},
+      {label:"Rotacionar 90°",fn:()=>transformLayer("rot90")},
+      {label:"Tamanho do canvas…",fn:()=>modal("Tamanho do canvas",
+        `<label>Largura</label><input type="number" data-w value="${W}"><label>Altura</label><input type="number" data-h value="${H}">`,ov=>{
+        const nw=Math.max(200,Math.min(2400,+$("[data-w]",ov).value||W)),nh=Math.max(200,Math.min(2400,+$("[data-h]",ov).value||H));
+        layers.forEach(l=>{const c=document.createElement("canvas");c.width=nw;c.height=nh;
+          c.getContext("2d").drawImage(l.canvas,0,0);l.canvas=c});W=nw;H=nh;dirty=true;render()})}],
+    "Camada":[{label:"Nova camada",fn:()=>{layers.push(newLayer("Camada "+layers.length));active=layers.length-1;dirty=true;render()}},
+      {label:"Duplicar camada",fn:()=>duplicateLayer()},
+      {label:"Excluir camada",fn:()=>deleteLayer()},
+      {label:"Achatar e baixar PNG",fn:()=>downloadData(docName+".png",exportPNGData())}],
+    "Exibir":[{label:"Grade ligar/desligar",fn:()=>{grid=!grid;$("[data-grid]",win.body).checked=grid;render()}},
+      {label:"Zoom 50%",fn:()=>setZoom(.5)},{label:"Zoom 100%",fn:()=>setZoom(1)}]};
+  function duplicateLayer(){const src=layer();const l=newLayer(src.name+" cópia");
+    l.canvas.getContext("2d").drawImage(src.canvas,0,0);l.opacity=src.opacity;l.visible=src.visible;l.x=src.x+16;l.y=src.y+16;
+    layers.splice(active+1,0,l);active++;dirty=true;render()}
+  function deleteLayer(){if(layers.length<=1)return toast("É preciso pelo menos uma camada.");
+    layers.splice(active,1);active=Math.max(0,active-1);dirty=true;render()}
+  function setZoom(z){zoom=z;$("[data-zoom]",win.body).value=Math.round(z*100);
+    $("[data-zoomval]",win.body).textContent=Math.round(z*100)+"%";render()}
+  $$("[data-menu]",win.body).forEach(b=>b.onclick=e=>{const r=b.getBoundingClientRect();contextMenu(r.left,r.bottom+4,menus[b.dataset.menu])});
+  $$("[data-tool]",win.body).forEach(b=>b.onclick=()=>{tool=b.dataset.tool;render()});
+  $("[data-color]",win.body).oninput=e=>color=e.target.value;
+  $("[data-size]",win.body).oninput=e=>{size=+e.target.value;$("[data-sizeval]",win.body).textContent=size+"px"};
+  $("[data-opacity]",win.body).oninput=e=>opacity=e.target.value/100;
+  $("[data-hardness]",win.body).oninput=e=>hardness=+e.target.value;
+  $("[data-zoom]",win.body).oninput=e=>setZoom(e.target.value/100);
+  $("[data-grid]",win.body).onchange=e=>{grid=e.target.checked;render()};
+  win.body.addEventListener("click",e=>{
+    const a=e.target.closest("[data-a]")?.dataset.a;
+    if(a==="undo"){const s=undoStack.pop();if(s)restoreSnap(s,redoStack)}
+    if(a==="redo"){const s=redoStack.pop();if(s)restoreSnap(s,undoStack)}
+    if(a==="save")saveDraw();
+    if(a==="png")downloadData(docName+".png",exportPNGData());
+    const l=e.target.closest("[data-l]")?.dataset.l;
+    if(l==="add"){layers.push(newLayer("Camada "+layers.length));active=layers.length-1;dirty=true;render()}
+    if(l==="dup")duplicateLayer();
+    if(l==="del")deleteLayer();
+    if(l==="up"&&active<layers.length-1){[layers[active],layers[active+1]]=[layers[active+1],layers[active]];active++;dirty=true;render()}
+    if(l==="down"&&active>0){[layers[active],layers[active-1]]=[layers[active-1],layers[active]];active--;dirty=true;render()}});
+  if(Array.isArray(arg)){const n=nodeAt(arg);if(n){addRecent(arg);
+      if(/\.draw$/i.test(n.name))openDrawData(n.content,n.name);
+      else if(/^(data:|https?:)/.test(n.content||""))openImageSrc(n.content,n.name);
+      else toast("Este arquivo não guarda a imagem (só registro). Envie a imagem de novo no Draw.")}}
+  else if(arg&&arg.src)openImageSrc(arg.src,arg.name);
+  render();logEvent("app","Abriu o Draw");
+}
+
+/* ---------- Photos — fase 3 ---------- */
+const GENERATED_PHOTOS=[
+  {id:"gen:aurora",name:"Aurora gerada",generated:true,origin:"Gerada pelo sistema",
+   grad:"linear-gradient(150deg,#0b2a4a,#126e82,#3aa17e,#f2c879)"},
+  {id:"gen:sol",name:"Pôr do sol gerado",generated:true,origin:"Gerada pelo sistema",
+   grad:"linear-gradient(160deg,#2b1055,#7597de,#ff7e5f,#feb47b)"},
+  {id:"gen:oceano",name:"Oceano gerado",generated:true,origin:"Gerada pelo sistema",
+   grad:"linear-gradient(170deg,#02111b,#073b5c,#0e7c86,#7fd1c0)"},
+  {id:"gen:floresta",name:"Floresta gerada",generated:true,origin:"Gerada pelo sistema",
+   grad:"linear-gradient(155deg,#0d2818,#14532d,#3f7d4e,#cfe8a8)"}];
+function buildPhotos(win,arg){
+  let stored=load("photos",[]),favs=new Set(load("photoFavs",[])),hidden=new Set(load("photoHidden",[]));
+  let query="",sort="data",onlyFav=false,viewIndex=-1,zoom=1,rot=0,slideTimer=null,slideMs=3000;
+  const saveStored=()=>save("photos",stored);
+  const saveFavs=()=>save("photoFavs",[...favs]);
+  function items(){let list=[...fsMedia("Pictures",["png","jpg","jpeg","gif","webp","bmp","svg"]),
+      ...stored,...GENERATED_PHOTOS.filter(g=>!hidden.has(g.id))];
+    list=list.filter(i=>!query||i.name.toLowerCase().includes(query));
+    if(onlyFav)list=list.filter(i=>favs.has(i.id));
+    list.sort((a,b)=>sort==="nome"?a.name.localeCompare(b.name):(b.created||0)-(a.created||0));
+    return list}
+  win.body.innerHTML=`<div class="app-col">
+    <div class="toolbar"><strong>Photos</strong><span class="spacer"></span>
+      <input type="search" placeholder="Buscar por nome…" data-q>
+      <select data-sort><option value="data">Mais recentes</option><option value="nome">Nome</option></select>
+      <button class="btn small" data-a="fav">★ Favoritas</button>
+      <label class="btn small">Enviar imagem<input type="file" accept="image/*" multiple hidden data-upload></label>
+      <button class="btn small" data-a="url">Imagem por URL</button>
+      <button class="btn small" data-a="slides">▶ Slides</button></div>
+    <div class="main-pane" data-main></div>
+    <div class="statusbar"><span data-status></span><span>Uploads até 800 KB ficam salvos no navegador</span></div></div>`;
+  const main=$("[data-main]",win.body);
+  function thumbHTML(it){return it.generated
+    ?`<span class="photo-thumb" style="background:${it.grad}"></span>`
+    :it.src?`<img class="photo-thumb" src="${esc(it.src)}" alt="">`
+    :`<span class="photo-thumb photo-record">▦</span>`}
+  function render(){clearInterval(slideTimer);slideTimer=null;viewIndex=-1;
+    const list=items();
+    $("[data-status]",win.body).textContent=list.length+" imagem(ns)"+(onlyFav?" favorita(s)":"");
+    if(!list.length){main.innerHTML=`<div class="start-screen"><h2>Nenhuma foto ainda</h2>
+      <p class="muted">Envie imagens suas ou adicione por URL. Imagens salvas pelo Draw em Pictures aparecem aqui.</p></div>`;return}
+    main.innerHTML=`<div class="photo-grid">${list.map((it,i)=>`
+      <button class="photo-item" data-i="${i}">${thumbHTML(it)}
+      <span>${favs.has(it.id)?"★ ":""}${esc(it.name)}</span>
+      <span class="muted small">${esc(it.origin||"")}</span></button>`).join("")}</div>`;
+    $$("[data-i]",main).forEach(b=>b.onclick=()=>openViewer(list,+b.dataset.i))}
+  function openViewer(list,i){viewIndex=i;zoom=1;rot=0;const it=list[i];if(!it)return;
+    main.innerHTML=`<div class="viewer">
+      <div class="toolbar" style="border:none">
+        <button class="btn small" data-v="back">← Biblioteca</button><strong>${esc(it.name)}</strong><span class="spacer"></span>
+        <button class="btn small" data-v="prev">‹ Anterior</button><button class="btn small" data-v="next">Próxima ›</button>
+        <button class="btn small" data-v="zin">Zoom +</button><button class="btn small" data-v="zout">Zoom −</button>
+        <button class="btn small" data-v="rot">Rotacionar</button>
+        <button class="btn small" data-v="fav">${favs.has(it.id)?"★ Favorita":"☆ Favoritar"}</button>
+        <button class="btn small" data-v="wall">Papel de parede</button>
+        <button class="btn small" data-v="draw">Abrir no Draw</button>
+        <button class="btn small" data-v="dl">Baixar</button>
+        <button class="btn small" data-v="info">Informações</button>
+        <button class="btn small danger" data-v="del">Excluir</button></div>
+      <div class="viewer-stage">${it.generated
+        ?`<div class="viewer-img" style="background:${it.grad};width:min(860px,92%);aspect-ratio:3/2"></div>`
+        :it.src?`<img class="viewer-img" src="${esc(it.src)}" alt="${esc(it.name)}">`
+        :`<div class="start-screen"><h3>Só registro</h3><p class="muted">Este arquivo foi enviado grande demais e o conteúdo não ficou guardado. Envie a imagem de novo aqui no Photos (até 800 KB).</p></div>`}
+      </div>
+      <div class="row" style="justify-content:center"><span class="muted small">${i+1} de ${list.length} · ${esc(it.origin||"")}</span></div></div>`;
+    const img=$(".viewer-img",main);
+    const applyT=()=>{if(img)img.style.transform=`scale(${zoom}) rotate(${rot}deg)`};
+    if(img&&img.tagName==="IMG")img.onload=()=>{it._w=img.naturalWidth;it._h=img.naturalHeight};
+    $$("[data-v]",main).forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+      if(v==="back")render();
+      if(v==="prev")openViewer(list,(i-1+list.length)%list.length);
+      if(v==="next")openViewer(list,(i+1)%list.length);
+      if(v==="zin"){zoom=Math.min(4,zoom+.25);applyT()}
+      if(v==="zout"){zoom=Math.max(.25,zoom-.25);applyT()}
+      if(v==="rot"){rot=(rot+90)%360;applyT()}
+      if(v==="fav"){favs.has(it.id)?favs.delete(it.id):favs.add(it.id);saveFavs();openViewer(list,i)}
+      if(v==="wall"){if(it.src&&it.src.startsWith("data:")){settings.wallCustom=it.src;settings.wall="custom";
+          saveSettings();applySettings();logEvent("config","Papel de parede: foto "+it.name);toast("Papel de parede definido.")}
+        else toast("Só imagens enviadas (guardadas no navegador) viram papel de parede.")}
+      if(v==="draw"){if(it.src)openApp("draw",{src:it.src,name:it.name});else toast("Sem conteúdo de imagem para abrir no Draw.")}
+      if(v==="dl"){if(it.src&&it.src.startsWith("data:"))downloadData(it.name,it.src);
+        else if(it.src)window.open(it.src,"_blank");else toast("Nada para baixar: só há o registro.")}
+      if(v==="info")modal("Informações da foto",`<p><strong>Nome:</strong> ${esc(it.name)}</p>
+        <p><strong>Origem:</strong> ${esc(it.origin||"—")}</p>
+        <p><strong>Dimensões:</strong> ${it._w?it._w+"×"+it._h:"não disponíveis"}</p>
+        <p><strong>Tamanho guardado:</strong> ${it.src?Math.round(it.src.length/1024)+" KB":"só registro"}</p>
+        <p><strong>Data:</strong> ${it.created?new Date(it.created).toLocaleString("pt-BR"):"—"}</p>`,null);
+      if(v==="del")confirmBox("Excluir foto","Mover esta imagem para a lixeira ou removê-la da biblioteca?",
+        [{label:"Cancelar"},{label:"Excluir",cls:"danger",fn:()=>{
+          if(it.path)moveNodeToTrash(it.path);
+          else if(it.generated){hidden.add(it.id);save("photoHidden",[...hidden])}
+          else{stored=stored.filter(s=>s.id!==it.id);saveStored()}
+          favs.delete(it.id);saveFavs();logEvent("arquivo","Excluiu foto "+it.name);render()}}]);
+    })}
+  function startSlides(){const list=items();if(!list.length)return toast("Nenhuma foto para apresentar.");
+    let i=0;const show=()=>{openViewer(list,i);
+      const bar=$(".toolbar",main);const ctl=el("span","row",
+        `<button class="btn small" data-sl="pause">⏸ Pausar slides</button>
+         <select data-sl="ms">${[2000,3000,5000,8000].map(ms=>`<option value="${ms}" ${ms===slideMs?"selected":""}>${ms/1000}s</option>`).join("")}</select>`);
+      bar.append(ctl);
+      $("[data-sl=pause]",ctl).onclick=()=>{clearInterval(slideTimer);slideTimer=null;render()};
+      $("[data-sl=ms]",ctl).onchange=e=>{slideMs=+e.target.value;restart()}};
+    const restart=()=>{clearInterval(slideTimer);
+      slideTimer=setInterval(()=>{i=(i+1)%list.length;show()},slideMs)};
+    show();restart();logEvent("app","Apresentação de slides no Photos")}
+  $("[data-q]",win.body).oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
+  $("[data-sort]",win.body).onchange=e=>{sort=e.target.value;render()};
+  win.body.addEventListener("click",e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
+    if(a==="fav"){onlyFav=!onlyFav;render()}
+    if(a==="slides")startSlides();
+    if(a==="url")modal("Imagem por URL",'<label>Endereço da imagem</label><input type="text" placeholder="https://…"><label>Nome</label><input type="text" placeholder="Minha imagem">',ov=>{
+      const[url,name]=$$("input",ov).map(i=>i.value.trim());
+      if(!/^https?:\/\//.test(url))return toast("Informe um endereço http(s) válido."),false;
+      stored.unshift({id:uid(),name:name||url.split("/").pop()||"Imagem",src:url,origin:"URL",created:Date.now()});
+      saveStored();logEvent("arquivo","Adicionou foto por URL");render()})});
+  $("[data-upload]",win.body).onchange=async e=>{
+    for(const f of e.target.files){
+      if(f.size>800000){toast(f.name+" passa de 800 KB e não foi guardada.");continue}
+      const url=await readAsDataURL(f);
+      saveToFolder("Pictures",f.name,url);logEvent("arquivo","Enviou foto "+f.name)}
+    render()};
+  win.onCleanup=()=>clearInterval(slideTimer);
+  if(Array.isArray(arg)){const list=items();const i=list.findIndex(x=>x.path&&x.path.join("/")===arg.join("/"));
+    if(i>=0)openViewer(list,i);else render()}else render();
+  logEvent("app","Abriu o Photos");
+}
+
+/* ---------- Music — fase 3 ---------- */
+const GENERATED_TRACKS=[
+  {id:"gen:amanhecer",name:"Amanhecer (gerada)",artist:"Nexa OS · WebAudio",generated:true,origin:"Gerada pelo sistema",
+   notes:[[523,.4],[587,.4],[659,.4],[784,.8],[659,.4],[587,.4],[523,1.2]]},
+  {id:"gen:rio",name:"Rio calmo (gerada)",artist:"Nexa OS · WebAudio",generated:true,origin:"Gerada pelo sistema",
+   notes:[[392,.6],[440,.6],[494,.6],[440,.6],[392,1.2],[330,.6],[392,1.6]]},
+  {id:"gen:noite",name:"Noite estrelada (gerada)",artist:"Nexa OS · WebAudio",generated:true,origin:"Gerada pelo sistema",
+   notes:[[659,.5],[784,.5],[880,.5],[784,.5],[659,.5],[587,.5],[523,1.4]]}];
+function trackDuration(t){return t.notes?t.notes.reduce((a,n)=>a+n[1],0):0}
+function buildMusic(win,arg){
+  let stored=load("music",[]),stations=load("radio",[]),favs=new Set(load("musicFavs",[]));
+  let session=[],tab="biblioteca",current=null,playing=false,queue=[],repeat="off",shuffle=false;
+  let audio=new Audio();audio.preload="metadata";
+  let actx=null,genStart=0,genOffset=0,genTimer=null,genNodes=[];
+  const saveStored=()=>save("music",stored),saveFavs=()=>save("musicFavs",[...favs]);
+  function tracks(){return[...GENERATED_TRACKS,...fsMedia("Music",["mp3","wav","ogg","m4a"])
+    .map(t=>({...t,artist:t.origin})),...stored,...session]}
+  win.body.innerHTML=`<div class="app-col">
+    <div class="ribbon-tabs">${[["tocando","Tocando agora"],["biblioteca","Biblioteca"],["favoritos","Favoritos"],["radio","Rádio (suas URLs)"]]
+      .map(([k,l],i)=>`<button data-tab="${k}" class="${i===1?"sel":""}">${l}</button>`).join("")}</div>
+    <div class="toolbar">
+      <label class="btn small">Enviar áudio<input type="file" accept="audio/*" multiple hidden data-upload></label>
+      <button class="btn small" data-a="url">Áudio por URL</button>
+      <span class="muted small">Até ~1,5 MB fica guardado; maior toca só nesta sessão.</span></div>
+    <div class="main-pane" data-main></div>
+    <div class="player-bar">
+      <div class="cover" data-cover>♪</div>
+      <div class="player-info"><strong data-title>Nenhuma faixa</strong><div class="muted small" data-artist>Escolha uma faixa da biblioteca</div>
+        <div class="row"><span data-cur>0:00</span><input type="range" min="0" max="1000" value="0" data-seek style="flex:1"><span data-dur>0:00</span></div></div>
+      <div class="player-controls">
+        <button class="btn small" data-p="shuffle" title="Aleatório">⇄</button>
+        <button class="btn small" data-p="prev">⏮</button>
+        <button class="btn primary" data-p="play">▶</button>
+        <button class="btn small" data-p="next">⏭</button>
+        <button class="btn small" data-p="repeat" title="Repetir">↻</button>
+        <button class="btn small" data-p="mute">🔊</button>
+        <input type="range" min="0" max="100" value="80" data-vol title="Volume">
+      </div></div></div>`;
+  const main=$("[data-main]",win.body);
+  function coverGrad(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%360;
+    return`linear-gradient(135deg,hsl(${h},70%,45%),hsl(${(h+70)%360},70%,60%))`}
+  function render(){
+    $$("[data-tab]",win.body).forEach(b=>b.classList.toggle("sel",b.dataset.tab===tab));
+    if(tab==="radio"){
+      main.innerHTML=`<h3 style="margin-top:0">Rádio pelas suas URLs</h3>
+        <p class="muted small">Sem estações inventadas: adicione o endereço de um stream de áudio seu.</p>
+        <div class="row"><input type="text" data-rname placeholder="Nome da estação" style="flex:1">
+        <input type="text" data-rurl placeholder="https://…/stream" style="flex:2">
+        <button class="btn small primary" data-radd>Adicionar</button></div>
+        <div data-stations style="margin-top:12px"></div>`;
+      const box=$("[data-stations]",main);
+      if(!stations.length)box.innerHTML='<p class="muted">Nenhuma estação adicionada.</p>';
+      stations.forEach((s,i)=>{const r=el("div","set-row",
+        `<span>◉ <strong>${esc(s.name)}</strong> <span class="muted small">${esc(s.url)}</span></span>
+         <span><button class="btn small" data-play>▶ Ouvir</button> <button class="btn small danger" data-del>Excluir</button></span>`);
+        $("[data-play]",r).onclick=()=>playTrack({id:"radio:"+i,name:s.name,artist:"Rádio (sua URL)",src:s.url,origin:"Rádio"},[s]);
+        $("[data-del]",r).onclick=()=>{stations.splice(i,1);save("radio",stations);render()};
+        box.append(r)});
+      $("[data-radd]",main).onclick=()=>{const name=$("[data-rname]",main).value.trim(),url=$("[data-rurl]",main).value.trim();
+        if(!name||!/^https?:\/\//.test(url))return toast("Informe nome e endereço http(s) do stream.");
+        stations.push({name,url});save("radio",stations);render()};
+      return}
+    let list=tracks();if(tab==="favoritos")list=list.filter(t=>favs.has(t.id));
+    if(tab==="tocando"&&current)list=[current,...list.filter(t=>t.id!==current.id)];
+    if(!list.length){main.innerHTML='<div class="start-screen"><h2>Nada por aqui</h2><p class="muted">Envie um áudio, adicione por URL ou favorite uma faixa.</p></div>';return}
+    main.innerHTML=`<table class="file-list"><tr><th></th><th>Faixa</th><th>Origem</th><th></th></tr>
+      ${list.map((t,i)=>`<tr data-i="${i}" class="${current&&current.id===t.id?"sel":""}">
+        <td><span class="cover sm" style="background:${coverGrad(t.name)}">${esc(t.name.slice(0,1).toUpperCase())}</span></td>
+        <td><strong>${esc(t.name)}</strong><div class="muted small">${esc(t.artist||t.origin||"")}${t.generated?" · tons gerados por código":""}</div></td>
+        <td>${esc(t.origin||"")}</td>
+        <td><button class="btn small" data-fav>${favs.has(t.id)?"★":"☆"}</button>
+            <button class="btn small" data-info>Info</button>
+            ${t.generated?"":'<button class="btn small danger" data-del>Excluir</button>'}</td></tr>`).join("")}</table>`;
+    $$("[data-i]",main).forEach(tr=>{const t=list[+tr.dataset.i];
+      tr.ondblclick=()=>playTrack(t,list);
+      tr.onclick=e=>{if(e.target.closest("button"))return;playTrack(t,list)};
+      $("[data-fav]",tr).onclick=()=>{favs.has(t.id)?favs.delete(t.id):favs.add(t.id);saveFavs();render()};
+      $("[data-info]",tr).onclick=()=>modal("Informações da faixa",
+        `<p><strong>Nome:</strong> ${esc(t.name)}</p><p><strong>Artista/origem:</strong> ${esc(t.artist||t.origin||"—")}</p>
+         <p><strong>Duração:</strong> ${t.generated?fmtTime(trackDuration(t)):"ver no player ao tocar"}</p>
+         <p><strong>Fonte:</strong> ${t.generated?"melodia gerada com WebAudio":t.sessionOnly?"arquivo desta sessão (não guardado)":esc(t.origin||"")}</p>`,null);
+      const del=$("[data-del]",tr);if(del)del.onclick=()=>confirmBox("Excluir faixa","Remover esta faixa da biblioteca?",
+        [{label:"Cancelar"},{label:"Excluir",cls:"danger",fn:()=>{
+          if(t.path)moveNodeToTrash(t.path);
+          stored=stored.filter(s=>s.id!==t.id);session=session.filter(s=>s.id!==t.id);saveStored();render()}}])});
+  }
+  function stopGenerated(){genNodes.forEach(n=>{try{n.stop()}catch(e){}});genNodes=[];
+    clearInterval(genTimer);genTimer=null;if(actx){actx.close().catch(()=>{});actx=null}}
+  function playGenerated(t,offset=0){
+    stopGenerated();audio.pause();
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    const master=actx.createGain();master.gain.value=$("[data-vol]",win.body).value/100;master.connect(actx.destination);
+    let at=actx.currentTime+.05,elapsed=0;
+    t.notes.forEach(([freq,dur])=>{const end=elapsed+dur;
+      if(end>offset){const skip=Math.max(0,offset-elapsed);
+        const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=freq;
+        g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.25,at+.03);
+        g.gain.setValueAtTime(.25,at+dur-skip-.05);g.gain.linearRampToValueAtTime(0,at+dur-skip);
+        o.connect(g);g.connect(master);o.start(at);o.stop(at+dur-skip+.05);genNodes.push(o);at+=dur-skip}
+      elapsed=end});
+    genStart=performance.now();genOffset=offset;playing=true;updatePlayer();
+    genTimer=setInterval(()=>{const cur=genOffset+(performance.now()-genStart)/1000;
+      setProgress(cur,trackDuration(t));
+      if(cur>=trackDuration(t))onEnded()},200)}
+  function playTrack(t,list){
+    if(!t.generated&&!t.src)return toast("Esta faixa é só um registro no Files (conteúdo não guardado). Envie o áudio aqui no Music.");
+    current=t;queue=list&&list.length?list:tracks();genOffset=0;
+    $("[data-title]",win.body).textContent=t.name;
+    $("[data-artist]",win.body).textContent=t.artist||t.origin||"";
+    $("[data-cover]",win.body).style.background=coverGrad(t.name);
+    $("[data-cover]",win.body).textContent=t.name.slice(0,1).toUpperCase();
+    logEvent("musica","Tocando "+t.name);
+    if(t.generated)playGenerated(t,0);
+    else{stopGenerated();audio.src=t.src;audio.volume=$("[data-vol]",win.body).value/100;
+      audio.play().then(()=>{playing=true;updatePlayer()}).catch(()=>toast("O navegador não conseguiu tocar este áudio (formato ou URL)."))}
+    setNowPlaying(t.name,t.artist||t.origin,true);render()}
+  function updatePlayer(){$("[data-p=play]",win.body).textContent=playing?"⏸":"▶";
+    $("[data-p=shuffle]",win.body).classList.toggle("primary",shuffle);
+    $("[data-p=repeat]",win.body).textContent=repeat==="one"?"↻¹":"↻";
+    $("[data-p=repeat]",win.body).classList.toggle("primary",repeat!=="off");
+    if(current)setNowPlaying(current.name,current.artist||current.origin,playing)}
+  function setProgress(cur,dur){$("[data-cur]",win.body).textContent=fmtTime(cur);
+    $("[data-dur]",win.body).textContent=dur&&isFinite(dur)?fmtTime(dur):"—";
+    if(dur&&isFinite(dur))$("[data-seek]",win.body).value=Math.round(cur/dur*1000)}
+  function step(dir){if(!queue.length)queue=tracks();if(!current)return playTrack(queue[0],queue);
+    let i=queue.findIndex(t=>t.id===current.id);
+    i=shuffle?Math.floor(Math.random()*queue.length):(i+dir+queue.length)%queue.length;
+    playTrack(queue[i],queue)}
+  function onEnded(){if(repeat==="one"&&current)return playTrack(current,queue);
+    if(repeat==="off"&&queue.length&&current&&queue[queue.length-1].id===current.id&&!shuffle){
+      playing=false;updatePlayer();setProgress(0,current.generated?trackDuration(current):audio.duration);return}
+    step(1)}
+  audio.addEventListener("timeupdate",()=>{if(current&&!current.generated)setProgress(audio.currentTime,audio.duration)});
+  audio.addEventListener("loadedmetadata",()=>setProgress(0,audio.duration));
+  audio.addEventListener("ended",onEnded);
+  audio.addEventListener("play",()=>{playing=true;updatePlayer()});
+  audio.addEventListener("pause",()=>{if(current&&!current.generated){playing=false;updatePlayer()}});
+  win.body.addEventListener("click",e=>{
+    const tabBtn=e.target.closest("[data-tab]");if(tabBtn){tab=tabBtn.dataset.tab;render();return}
+    const a=e.target.closest("[data-a]")?.dataset.a;
+    if(a==="url")modal("Áudio por URL",'<label>Endereço do áudio</label><input type="text" placeholder="https://…/musica.mp3"><label>Nome</label><input type="text" placeholder="Minha faixa">',ov=>{
+      const[url,name]=$$("input",ov).map(i=>i.value.trim());
+      if(!/^https?:\/\//.test(url))return toast("Informe um endereço http(s) válido."),false;
+      stored.unshift({id:uid(),name:name||url.split("/").pop()||"Faixa",artist:"URL",src:url,origin:"URL",created:Date.now()});
+      saveStored();render()});
+    const p=e.target.closest("[data-p]")?.dataset.p;if(!p)return;
+    if(p==="play"){if(!current){const list=tracks();if(list.length)playTrack(list[0],list);return}
+      if(current.generated){if(playing){genOffset=genOffset+(performance.now()-genStart)/1000;stopGenerated();playing=false}
+        else playGenerated(current,genOffset)}
+      else if(audio.paused)audio.play();else audio.pause();
+      updatePlayer()}
+    if(p==="next")step(1);if(p==="prev")step(-1);
+    if(p==="shuffle"){shuffle=!shuffle;updatePlayer()}
+    if(p==="repeat"){repeat=repeat==="off"?"all":repeat==="all"?"one":"off";updatePlayer()}
+    if(p==="mute"){audio.muted=!audio.muted;e.target.closest("[data-p]").textContent=audio.muted?"🔇":"🔊"}});
+  $("[data-seek]",win.body).oninput=e=>{if(!current)return;const ratio=e.target.value/1000;
+    if(current.generated)playGenerated(current,ratio*trackDuration(current));
+    else if(isFinite(audio.duration))audio.currentTime=ratio*audio.duration};
+  $("[data-vol]",win.body).oninput=e=>{audio.volume=e.target.value/100};
+  $("[data-upload]",win.body).onchange=async e=>{
+    for(const f of e.target.files){
+      if(f.size<=1500000){const url=await readAsDataURL(f);
+        saveToFolder("Music",f.name,url);logEvent("arquivo","Enviou áudio "+f.name)}
+      else{session.unshift({id:uid(),name:f.name,artist:"Nesta sessão",src:URL.createObjectURL(f),
+        origin:"Upload (sessão)",sessionOnly:true,created:Date.now()});
+        toast(f.name+" é grande: toca só nesta sessão, sem guardar.")}}
+    tab="biblioteca";render()};
+  win.onCleanup=()=>{audio.pause();stopGenerated();setNowPlaying("","",false)};
+  render();updatePlayer();
+  if(Array.isArray(arg)){const t=tracks().find(x=>x.path&&x.path.join("/")===arg.join("/"));
+    if(t)playTrack(t,tracks())}
+  logEvent("app","Abriu o Music");
+}
+
+/* ---------- Video — fase 3 ---------- */
+function buildVideo(win,arg){
+  let stored=load("videos",[]),favs=new Set(load("videoFavs",[])),session=[],current=null,demoTimer=null,demoT=0,demoPlaying=false;
+  const saveStored=()=>save("videos",stored),saveFavs=()=>save("videoFavs",[...favs]);
+  const DEMO={id:"gen:demo",name:"Demonstração gerada",origin:"Gerada pelo sistema",demo:true,created:0};
+  function items(){return[DEMO,...fsMedia("Videos",["mp4","webm","mov","ogv"]),...stored,...session]}
+  win.body.innerHTML=`<div class="app-col">
+    <div class="toolbar"><strong>Video</strong><span class="spacer"></span>
+      <label class="btn small">Enviar vídeo<input type="file" accept="video/*" multiple hidden data-upload></label>
+      <button class="btn small" data-a="url">Vídeo por URL</button></div>
+    <div class="video-stage" data-stage>
+      <div class="start-screen" style="color:#fff"><h2>Nenhum vídeo selecionado</h2>
+      <p>Escolha um vídeo da biblioteca, envie um arquivo ou veja a demonstração gerada por código.</p></div>
+    </div>
+    <div class="player-bar">
+      <div class="player-info"><strong data-title>—</strong>
+        <div class="row"><span data-cur>0:00</span><input type="range" min="0" max="1000" value="0" data-seek style="flex:1"><span data-dur>0:00</span></div></div>
+      <div class="player-controls">
+        <button class="btn primary" data-p="play">▶</button>
+        <input type="range" min="0" max="100" value="80" data-vol title="Volume">
+        <select data-speed title="Velocidade">${[.5,.75,1,1.25,1.5,2].map(s=>`<option value="${s}" ${s===1?"selected":""}>${s}×</option>`).join("")}</select>
+        <button class="btn small" data-p="pip">Miniplayer</button>
+        <button class="btn small" data-p="full">Tela cheia</button>
+      </div></div>
+    <div class="main-pane" data-main style="flex:none;max-height:38%"></div></div>`;
+  const stage=$("[data-stage]",win.body),main=$("[data-main]",win.body);let video=null;
+  function render(){const list=items();
+    main.innerHTML=`<table class="file-list"><tr><th>Vídeo</th><th>Origem</th><th></th></tr>
+      ${list.map((t,i)=>`<tr data-i="${i}" class="${current&&current.id===t.id?"sel":""}">
+        <td>▶ <strong>${esc(t.name)}</strong>${t.demo?' <span class="muted small">animação em canvas, sem arquivo de terceiros</span>':""}</td>
+        <td>${esc(t.origin||"")}</td>
+        <td><button class="btn small" data-fav>${favs.has(t.id)?"★":"☆"}</button>
+            <button class="btn small" data-info>Info</button>
+            ${t.demo?"":'<button class="btn small danger" data-del>Excluir</button>'}</td></tr>`).join("")}</table>
+      <p class="muted small">Vídeos enviados tocam nesta sessão (arquivos grandes não cabem no armazenamento local).
+      Por URL ficam salvos na biblioteca.</p>`;
+    $$("[data-i]",main).forEach(tr=>{const t=list[+tr.dataset.i];
+      tr.onclick=e=>{if(e.target.closest("button"))return;play(t)};
+      $("[data-fav]",tr).onclick=()=>{favs.has(t.id)?favs.delete(t.id):favs.add(t.id);saveFavs();render()};
+      $("[data-info]",tr).onclick=()=>modal("Informações do vídeo",
+        `<p><strong>Nome:</strong> ${esc(t.name)}</p><p><strong>Origem:</strong> ${esc(t.origin||"—")}</p>
+         <p><strong>Fonte:</strong> ${t.demo?"animação gerada em canvas":t.sessionOnly?"arquivo desta sessão":t.src?"URL ou conteúdo guardado":"só registro no Files"}</p>`,null);
+      const del=$("[data-del]",tr);if(del)del.onclick=()=>confirmBox("Excluir vídeo","Remover da biblioteca?",
+        [{label:"Cancelar"},{label:"Excluir",cls:"danger",fn:()=>{
+          if(t.path)moveNodeToTrash(t.path);
+          stored=stored.filter(s=>s.id!==t.id);session=session.filter(s=>s.id!==t.id);saveStored();render()}}])})}
+  function setProgress(cur,dur){$("[data-cur]",win.body).textContent=fmtTime(cur);
+    $("[data-dur]",win.body).textContent=dur&&isFinite(dur)?fmtTime(dur):"—";
+    if(dur&&isFinite(dur))$("[data-seek]",win.body).value=Math.round(cur/dur*1000)}
+  function stopDemo(){cancelAnimationFrame(demoTimer);demoTimer=null;demoPlaying=false}
+  function playDemo(){stopDemo();video=null;
+    stage.innerHTML='<canvas data-demo width="960" height="540" style="width:100%;height:100%;display:block"></canvas>';
+    const c=$("[data-demo]",stage),x=c.getContext("2d");demoPlaying=true;demoT=0;
+    const balls=Array.from({length:26},(_,i)=>({x:Math.random()*960,y:Math.random()*540,
+      vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,r:14+Math.random()*38,h:(i*37)%360}));
+    let last=performance.now();
+    const frame=now=>{if(!demoPlaying)return;const dt=Math.min(50,now-last);last=now;demoT+=dt/1000;
+      const g=x.createLinearGradient(0,0,960,540);g.addColorStop(0,"#0b2a4a");g.addColorStop(.6,"#126e82");g.addColorStop(1,"#3aa17e");
+      x.fillStyle=g;x.fillRect(0,0,960,540);
+      balls.forEach(b=>{b.x+=b.vx;b.y+=b.vy;if(b.x<b.r||b.x>960-b.r)b.vx*=-1;if(b.y<b.r||b.y>540-b.r)b.vy*=-1;
+        x.beginPath();x.arc(b.x,b.y,b.r,0,Math.PI*2);x.fillStyle=`hsla(${b.h},80%,65%,.55)`;x.fill()});
+      x.fillStyle="#fff";x.font="700 44px system-ui";x.textAlign="center";
+      x.fillText("◆ Nexa OS",480,260);x.font="24px system-ui";
+      x.fillText("Demonstração gerada por código (canvas)",480,300);
+      setProgress(demoT%30,30);demoTimer=requestAnimationFrame(frame)};
+    demoTimer=requestAnimationFrame(frame);
+    $("[data-p=play]",win.body).textContent="⏸";logEvent("video","Demonstração gerada do Video")}
+  function play(t){
+    if(!t.demo&&!t.src)return toast("Este vídeo é só um registro no Files (conteúdo não guardado). Envie o vídeo aqui no Video.");
+    current=t;$("[data-title]",win.body).textContent=t.name;render();
+    if(t.demo)return playDemo();
+    stopDemo();
+    stage.innerHTML='<video data-video style="width:100%;height:100%;display:block;background:#000" playsinline></video>';
+    video=$("[data-video]",stage);video.src=t.src;
+    video.volume=$("[data-vol]",win.body).value/100;video.playbackRate=+$("[data-speed]",win.body).value;
+    video.addEventListener("timeupdate",()=>setProgress(video.currentTime,video.duration));
+    video.addEventListener("loadedmetadata",()=>setProgress(0,video.duration));
+    video.addEventListener("play",()=>$("[data-p=play]",win.body).textContent="⏸");
+    video.addEventListener("pause",()=>$("[data-p=play]",win.body).textContent="▶");
+    video.play().catch(()=>toast("O navegador não conseguiu tocar este vídeo (formato ou URL)."));
+    logEvent("video","Tocando "+t.name)}
+  win.body.addEventListener("click",e=>{
+    const a=e.target.closest("[data-a]")?.dataset.a;
+    if(a==="url")modal("Vídeo por URL",'<label>Endereço do vídeo (.mp4/.webm)</label><input type="text" placeholder="https://…/video.mp4"><label>Nome</label><input type="text" placeholder="Meu vídeo">',ov=>{
+      const[url,name]=$$("input",ov).map(i=>i.value.trim());
+      if(!/^https?:\/\//.test(url))return toast("Informe um endereço http(s) válido."),false;
+      stored.unshift({id:uid(),name:name||url.split("/").pop()||"Vídeo",src:url,origin:"URL",created:Date.now()});
+      saveStored();render()});
+    const p=e.target.closest("[data-p]")?.dataset.p;if(!p)return;
+    if(p==="play"){if(!current)return play(DEMO);
+      if(current.demo){if(demoPlaying){stopDemo();$("[data-p=play]",win.body).textContent="▶"}else playDemo()}
+      else if(video)video.paused?video.play():video.pause()}
+    if(p==="full"){const el2=video||stage;if(el2.requestFullscreen)el2.requestFullscreen().catch(()=>toast("Tela cheia não disponível."))}
+    if(p==="pip"){if(video&&document.pictureInPictureEnabled)video.requestPictureInPicture().catch(()=>toast("Miniplayer não disponível para este vídeo."));
+      else toast("Miniplayer (picture-in-picture) não suportado aqui.")}});
+  $("[data-seek]",win.body).oninput=e=>{if(video&&isFinite(video.duration))video.currentTime=e.target.value/1000*video.duration};
+  $("[data-vol]",win.body).oninput=e=>{if(video)video.volume=e.target.value/100};
+  $("[data-speed]",win.body).onchange=e=>{if(video)video.playbackRate=+e.target.value};
+  $("[data-upload]",win.body).onchange=e=>{
+    [...e.target.files].forEach(f=>session.unshift({id:uid(),name:f.name,src:URL.createObjectURL(f),
+      origin:"Upload (sessão)",sessionOnly:true,created:Date.now()}));
+    render();if(session.length)play(session[0])};
+  win.onCleanup=()=>{stopDemo();if(video)video.pause()};
+  render();
+  if(Array.isArray(arg)){const t=items().find(x=>x.path&&x.path.join("/")===arg.join("/"));if(t)play(t)}
+  logEvent("app","Abriu o Video");
+}
+
+/* ---------- PDF — fase 3 ---------- */
+function pdfEscapeText(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^\x20-\x7E\n]/g,"?").replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)")}
+function makePDF(title,text){
+  const wrap=(line,max)=>{const out=[];let cur="";
+    line.split(/\s+/).filter(Boolean).forEach(w=>{if((cur+" "+w).trim().length>max){if(cur)out.push(cur);cur=w}else cur=(cur+" "+w).trim()});
+    out.push(cur);return out};
+  let lines=[];if(title)lines.push(...wrap(title,70),"");
+  String(text||"").split("\n").forEach(l=>lines.push(...(l.trim()?wrap(l,92):[""])));
+  const perPage=44,pages=[];
+  for(let i=0;i<lines.length;i+=perPage)pages.push(lines.slice(i,i+perPage));
+  if(!pages.length)pages.push([""]);
+  const objects=[];const add=s=>{objects.push(s);return objects.length};
+  const fontId=3,pagesId=2;let nextId=4;const pageIds=[],contentIds=[];
+  pages.forEach(()=>{pageIds.push(nextId++);contentIds.push(nextId++)});
+  objects[0]="<< /Type /Catalog /Pages 2 0 R >>";
+  objects[1]=`<< /Type /Pages /Kids [${pageIds.map(id=>id+" 0 R").join(" ")}] /Count ${pages.length} >>`;
+  objects[2]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+  pages.forEach((pageLines,pi)=>{
+    objects[pageIds[pi]-1]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents ${contentIds[pi]} 0 R /Resources << /Font << /F1 ${fontId} 0 R >> >> >>`;
+    const stream=["BT /F1 12 Tf 50 790 Td 16 TL",
+      ...pageLines.map((l,i)=>(i?"T* ":"")+`(${pdfEscapeText(l)}) Tj`),"ET"].join("\n");
+    objects[contentIds[pi]-1]=`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`});
+  let out="%PDF-1.4\n";const offsets=[];
+  objects.forEach((body,i)=>{offsets[i]=out.length;out+=`${i+1} 0 obj\n${body}\nendobj\n`});
+  const xrefAt=out.length;
+  out+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;
+  offsets.forEach(o=>{out+=String(o).padStart(10,"0")+" 00000 n \n"});
+  out+=`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${xrefAt}\n%%EOF\n`;
+  return out}
+function estimatePdfPages(text){const counts=[...String(text).matchAll(/\/Count\s+(\d+)/g)].map(m=>+m[1]);
+  if(counts.length)return Math.max(...counts);
+  const pages=(String(text).match(/\/Type\s*\/Page(?![s])/g)||[]).length;
+  return pages||null}
+function buildPDF(win,arg){
+  let stored=load("pdfs",[]),current=null,blobUrl=null,zoom="page-fit";
+  const saveStored=()=>save("pdfs",stored);
+  win.body.innerHTML=`<div class="app-col">
+    <div class="toolbar"><strong>PDF</strong><span class="spacer"></span>
+      <label class="btn small">Abrir PDF do dispositivo<input type="file" accept="application/pdf,.pdf" hidden data-upload></label>
+      <button class="btn small" data-a="create">Criar PDF de texto</button>
+      <select data-zoom title="Zoom do visualizador">
+        <option value="page-fit">Ajustar página</option><option value="page-width">Largura</option>
+        <option value="50">50%</option><option value="100">100%</option><option value="150">150%</option></select>
+      <button class="btn small" data-a="print">Imprimir</button>
+      <button class="btn small" data-a="tab">Nova guia</button>
+      <button class="btn small" data-a="dl">Baixar original</button></div>
+    <div class="split" style="flex:1"><aside class="sidebar" data-list></aside>
+      <div class="pdf-stage" data-stage>
+        <div class="start-screen"><h2>Nenhum PDF aberto</h2>
+        <p class="muted">Abra um PDF do dispositivo ou da lista. A visualização usa o leitor nativo do navegador.</p>
+        <p class="muted small">Sem biblioteca externa, não há edição de PDF existente nem assistente de IA aqui —
+        mas você pode criar um PDF simples a partir de texto.</p></div>
+      </div></div>
+    <div class="statusbar"><span data-status>Pronto</span><span>Guardados até ~1,5 MB; maiores só nesta sessão</span></div></div>`;
+  const list=$("[data-list]",win.body),stage=$("[data-stage]",win.body);
+  function fsPdfs(){return fsMedia("Documents",["pdf"]).concat(fsMedia("Downloads",["pdf"]))
+    .map(t=>({id:t.id,name:t.name,origin:t.origin,path:t.path,created:t.created,
+      data:t.src&&t.src.startsWith("data:")?t.src:"",size:t.record?t.record.length:0}))}
+  function allItems(){return[...fsPdfs(),...stored]}
+  function renderList(){const items=allItems();
+    list.innerHTML="<h5>PDFS</h5>"+(items.length?"":'<p class="muted small">Nenhum PDF salvo.</p>');
+    items.forEach(it=>{const b=el("button","side-item"+(current&&current.id===it.id?" sel":""),
+      `▤ <span>${esc(it.name)}</span>`);
+      b.onclick=()=>openItem(it);list.append(b);
+      const del=el("button","btn small danger","Excluir");
+      del.onclick=()=>confirmBox("Excluir PDF","Remover este PDF da lista?",
+        [{label:"Cancelar"},{label:"Excluir",cls:"danger",fn:()=>{
+          if(it.path)moveNodeToTrash(it.path);
+          stored=stored.filter(s=>s.id!==it.id);saveStored();renderList()}}]);
+      list.append(del)})}
+  function showBlob(blob,name){if(blobUrl)URL.revokeObjectURL(blobUrl);
+    blobUrl=URL.createObjectURL(blob);
+    stage.innerHTML=`<iframe data-frame title="${esc(name)}" src="${blobUrl}#zoom=${zoom}"></iframe>`;
+    $("[data-status]",win.body).textContent=name+" · "+Math.round(blob.size/1024)+" KB";
+    logEvent("arquivo","Abriu PDF "+name)}
+  function openItem(it){current=it;renderList();
+    if(it.data){showBlob(dataURLtoBlob(it.data),it.name);
+      if(it.pagesEst)$("[data-status]",win.body).textContent+=` · ~${it.pagesEst} página(s) (estimativa)`}
+    else if(it.sessionBlob)showBlob(it.sessionBlob,it.name);
+    else{$("[data-status]",win.body).textContent=it.name+" é só um registro (conteúdo não guardado).";
+      toast("Este PDF é só um registro no Files. Abra o arquivo de novo aqui no PDF.")}}
+  async function openFile(f){const buf=await f.arrayBuffer();
+    const text=new TextDecoder("latin1").decode(new Uint8Array(buf.slice(0,2000000)));
+    const pagesEst=estimatePdfPages(text);
+    const blob=new Blob([buf],{type:"application/pdf"});
+    if(f.size<=1500000){const data=await readAsDataURL(f);
+      const item={id:uid(),name:f.name,origin:"Dispositivo",created:Date.now(),size:f.size,pagesEst,data};
+      stored.unshift(item);saveStored();current=item;renderList();showBlob(blob,f.name);
+      saveToFolder("Documents",f.name,data)}
+    else{current={id:uid(),name:f.name,origin:"Sessão",created:Date.now(),size:f.size,pagesEst,sessionBlob:blob};
+      renderList();showBlob(blob,f.name);
+      toast("PDF grande: fica só nesta sessão, sem guardar.")}
+    if(pagesEst)$("[data-status]",win.body).textContent+=` · ~${pagesEst} página(s) (estimativa)`}
+  $("[data-upload]",win.body).onchange=e=>{const f=e.target.files[0];if(f)openFile(f)};
+  $("[data-zoom]",win.body).onchange=e=>{zoom=e.target.value;
+    const fr=$("[data-frame]",stage);if(fr&&blobUrl)fr.src=blobUrl+"#zoom="+zoom};
+  win.body.addEventListener("click",e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
+    if(a==="print"){const fr=$("[data-frame]",stage);
+      if(fr)try{fr.contentWindow.focus();fr.contentWindow.print()}catch(err){toast("Use o botão de imprimir do visualizador.")}
+      else toast("Abra um PDF primeiro.")}
+    if(a==="tab"){if(blobUrl)window.open(blobUrl,"_blank");else toast("Abra um PDF primeiro.")}
+    if(a==="dl"){if(current&&current.data)downloadData(current.name,current.data);
+      else if(current&&current.sessionBlob)downloadBlob(current.name,current.sessionBlob);
+      else toast("Nada para baixar: abra um PDF com conteúdo guardado.")}
+    if(a==="create")modal("Criar PDF de texto",
+      '<label>Título</label><input type="text" value="Documento Nexa OS"><label>Texto</label><textarea rows="9" placeholder="Escreva o conteúdo…"></textarea>',
+      ov=>{const title=$("input",ov).value.trim()||"Documento";
+        const text=$("textarea",ov).value;
+        const pdf=makePDF(title,text);
+        const blob=new Blob([pdf],{type:"application/pdf"});
+        const name=title.replace(/[^\wÀ-ÿ -]/g,"").trim().replace(/\s+/g,"-")+".pdf";
+        downloadBlob(name,blob);
+        const rd=new FileReader();rd.onload=()=>{const item={id:uid(),name,origin:"Criado no Nexa OS",
+          created:Date.now(),size:blob.size,pagesEst:estimatePdfPages(pdf),data:rd.result};
+          stored.unshift(item);saveStored();saveToFolder("Documents",name,rd.result);
+          current=item;renderList();showBlob(blob,name);
+          logEvent("arquivo","Criou PDF "+name)};
+        rd.readAsDataURL(blob);toast("PDF criado e baixado.")})});
+  win.onCleanup=()=>{if(blobUrl)URL.revokeObjectURL(blobUrl)};
+  renderList();
+  if(Array.isArray(arg)){const it=allItems().find(x=>x.path&&x.path.join("/")===arg.join("/"));
+    if(it)openItem(it);else{const n=nodeAt(arg);
+      if(n&&/^(data:)/.test(n.content||"")){current={id:uid(),name:n.name,data:n.content,origin:"Files"};
+        showBlob(dataURLtoBlob(n.content),n.name)}}}
+  logEvent("app","Abriu o PDF");
 }
 
 /* ---------- Inicialização ---------- */
