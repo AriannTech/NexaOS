@@ -4963,7 +4963,7 @@ function openCustomApp(win,app,arg){
   logEvent("app","Abriu app criado "+app.name+" (pasta privada Home/.apps/"+app.id+")");
 }
 const BUILDER_TEMPLATES_V5=[
-  ...BUILDER_TEMPLATES_V5.filter(t=>!["Notas rápidas","Lista de tarefas"].includes(t.name)),
+  ...BUILDER_TEMPLATES.filter(t=>!["Notas rápidas","Lista de tarefas"].includes(t.name)),
   {name:"Notas que salvam",desc:"Salva na pasta privada (nexa.fs)",kind:"notas"},
   {name:"Lista de tarefas",desc:"Persiste com nexa.storage",kind:"tarefas"},
   {name:"Contador persistente",desc:"Lembra o valor (nexa.storage)",kind:"contador"},
