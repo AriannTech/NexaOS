@@ -300,3 +300,40 @@ body.dark .sheet td{background:rgba(255,255,255,.04)}
 .video-stage{flex:1;min-height:260px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pdf-stage{flex:1;min-width:0;background:rgba(120,140,160,.15)}
 .pdf-stage iframe{width:100%;height:100%;border:0;display:block}
+
+/* Fase 4: Browser, Connect, Mail, Pods, Workspaces */
+.notice{margin:10px;padding:10px 14px;border-radius:12px;background:rgba(230,126,34,.16);border:1px solid rgba(230,126,34,.35);font-size:.9em}
+.browser-tabs{display:flex;gap:6px;padding:8px 10px 0;flex-wrap:wrap;align-items:center}
+.browser-tab{display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:10px 10px 0 0;background:rgba(120,140,160,.16);max-width:220px}
+.browser-tab span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.browser-tab.sel{background:rgba(14,124,134,.22);font-weight:600}
+.browser-stage{flex:1;min-height:0;display:flex;background:#fff}
+.browser-frame{flex:1;width:100%;height:100%;border:none;background:#fff}
+.browser-home{flex:1;overflow:auto;text-align:center;padding:34px;background:rgba(255,255,255,.55)}
+.browser-home .cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.browser-panel{margin:0 10px 10px;padding:12px;border-radius:12px;background:rgba(120,140,160,.13);display:flex;flex-direction:column;gap:8px;max-height:38%;overflow:auto}
+.browser-panel label{display:flex;gap:8px;align-items:center}
+.profile-box{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:8px}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0e7c86,#14b8a6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.avatar.sm{width:30px;height:30px;font-size:.85em}
+.post-card{background:rgba(255,255,255,.55);border:1px solid rgba(120,140,160,.25);border-radius:15px;padding:14px;margin:10px 0}
+.comment{margin:8px 0 8px 18px;padding:8px 11px;border-left:3px solid rgba(14,124,134,.45);background:rgba(120,140,160,.1);border-radius:0 10px 10px 0}
+.composer{background:rgba(255,255,255,.45);border:1px solid rgba(120,140,160,.25);border-radius:15px;padding:12px;margin:10px 0}
+.composer textarea{width:100%;border:none;background:none;outline:none;resize:vertical;font:inherit}
+.field{display:block;margin:10px 0;font-weight:600}.field input{display:block;width:100%;margin-top:4px;padding:9px 11px;border-radius:9px;border:1px solid rgba(120,140,160,.4);background:rgba(255,255,255,.65)}
+.mail-split{display:flex;gap:14px;align-items:flex-start}
+.mail-list{width:300px;flex:none;display:flex;flex-direction:column;gap:6px;max-height:100%;overflow:auto}
+.mail-item{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.45)}
+.mail-item.sel{background:rgba(14,124,134,.18)}.mail-item.unread{font-weight:600}
+.mail-read{flex:1;min-width:0;background:rgba(255,255,255,.45);border-radius:15px;padding:16px}
+.mail-body{white-space:normal;line-height:1.55}
+.mail-editor{min-height:220px;background:#fff;color:#222;border-radius:12px;padding:16px;outline:none;border:1px solid rgba(120,140,160,.3)}
+.pod-ep{display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:15px;background:rgba(255,255,255,.5);margin:9px 0}
+.progress{display:block;height:8px;border-radius:99px;background:rgba(120,140,160,.25);overflow:hidden}
+.progress>span{display:block;height:100%;border-radius:99px}
+.progress.big{height:13px;margin:8px 0 16px}
+.proj-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:14px}
+.proj-cols section{background:rgba(255,255,255,.4);border-radius:15px;padding:14px}
+body.dark .post-card,body.dark .mail-read,body.dark .pod-ep,body.dark .proj-cols section,body.dark .composer{background:rgba(255,255,255,.08)}
+body.dark .browser-home{background:rgba(20,28,38,.65)}
+@media(max-width:760px){.mail-split{flex-direction:column}.mail-list{width:100%}}

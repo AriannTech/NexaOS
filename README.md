@@ -1,4 +1,4 @@
-# Nexa OS — fase 3
+# Nexa OS — fase 4
 
 Sistema operacional web **original**, inspirado na exploração de um sistema
 web de referência. Sem marca, logo, papel de parede, textos ou código de
@@ -19,7 +19,7 @@ separado do 7OS/Tesaka.
 - Para regenerar o arquivo único depois de editar as fontes:
   `python3 build.py`.
 
-## O que funciona de verdade (fases 1, 2 e 3)
+## O que funciona de verdade (fases 1, 2, 3 e 4)
 
 - **Esqueleto:** splash, boas-vindas com convidado local, desktop com
   papel de parede original, barra superior com menu Nexa OS, relógio ao
@@ -31,9 +31,9 @@ separado do 7OS/Tesaka.
   restaurar (também com duplo clique na barra), fechar, foco com z-index,
   multitarefa. Fechar Write/Presentation com alterações não salvas pede
   confirmação.
-- **Lançador:** busca e grade de apps; apps futuros (Browser, Connect,
-  Mail, Pods, Workspaces) abrem janela informativa marcada "Fase 4"
-  (sem fingir que funcionam).
+- **Lançador:** busca e grade com os 25 apps nativos mapeados, todos
+  existentes (ver tabela completa abaixo), mais apps instalados pelo
+  App Builder e itens de catálogo.
 - **Files:** sistema de arquivos virtual persistido (Home, Desktop,
   Documents, Downloads, Music, Pictures, Videos, Trash), favoritos,
   breadcrumb, criar pasta/arquivo, renomear, duplicar, lixeira com
@@ -162,12 +162,94 @@ separado do 7OS/Tesaka.
   Documents. **Não há edição de PDF existente nem assistente de IA** —
   isso exigiria biblioteca/conta e não é fingido na interface.
 
+- **Browser (fase 4, local):** abas (nova, fechar, trocar), barra de
+  endereço com normalização de URL e busca (termo sem domínio vira busca
+  em DuckDuckGo, Bing ou Google configurável), voltar/avançar/recarregar
+  por aba, página inicial original com atalhos, favoritos, histórico
+  local com busca e limpeza, salvar atalho `.url` em Downloads
+  (registrado em Settings › Downloads), configurações de busca/página
+  inicial e limpar dados locais. Atalhos Ctrl+T/Ctrl+L/Ctrl+W com foco
+  na janela. Sites abrem em iframe sandbox; muitos sites bloqueiam
+  incorporação (X-Frame-Options/CSP) e podem ficar em branco — o botão
+  "Nova guia ↗" fica sempre visível e um aviso aparece se demorar.
+  Favoritos, histórico, abas e configurações persistem localmente.
+  Itens do App Center com site público (ex.: Wikipedia) têm botão
+  "Abrir site no Browser"; arquivos `.url` e `.html` abrem pelo Files.
+- **Connect (fase 4, comunidade LOCAL):** canais locais (criar, renomear,
+  excluir canal próprio), feed por canal, publicar como convidado (nome
+  dos Settings), editar/excluir post próprio, curtir, comentar, buscar
+  e fixar. Perfil local com bio e avatar por iniciais. Exportar/importar
+  tudo em JSON. Os posts iniciais são do próprio sistema, rotulados
+  "sistema · demonstração local" — nenhuma pessoa real é inventada e
+  não há servidor: conectar gente de verdade exige backend/conta.
+- **Mail (fase 4, correio LOCAL):** Entrada, Enviados, Rascunhos e
+  Lixeira, busca, lido/não lido, estrela, excluir/restaurar, ler,
+  responder, escrever com formatação simples e rascunho automático.
+  "Enviar" guarda em Enviados e entrega na Entrada quando o destino é
+  local (`@nexa.local`); para endereços externos nada sai do navegador.
+  Importa e exporta `.eml`, anexa arquivos do Files como referência
+  local (nome/tamanho/caminho). Configurações de nome, endereço local
+  exibido e assinatura. **Nunca pede senha nem OAuth**: e-mail real
+  exigiria servidor SMTP/IMAP ou provedor com consentimento.
+- **Pods (fase 4):** Biblioteca, Assinados, Em andamento e Categorias
+  (crime, história, notícias, comédia, negócios, tecnologia, ciência,
+  educação, saúde, esportes, sociedade, artes, ficção, música, TV e
+  cinema, crianças e família, lazer). Adicionar feed RSS buscando e
+  parseando o XML direto do navegador (título, episódios, enclosure,
+  data/duração); se CORS/rede bloquear, aviso honesto e alternativa de
+  episódio manual por URL de áudio. Player com play/pausa, seek, ±15/30s,
+  velocidade, retomar de onde parou (posição persistida), fila, marcar
+  ouvido, favoritar e baixar metadados em JSON. Dois episódios de
+  demonstração gerados com WebAudio, rotulados como demonstração.
+- **Workspaces (fase 4):** projetos com criar, renomear/editar, excluir,
+  cor/ícone, descrição e arquivar. A página do projeto reúne de verdade
+  tarefas do Tasks, notas do Notes e eventos do Calendar ligados por
+  `projectId` (criar já ligado, vincular existentes e desvincular sem
+  duplicar dados), pasta real em `Documents/Projetos/<nome>` listada e
+  aberta no Files, progresso calculado das tarefas, atividade recente
+  do barramento filtrada pelo nome do projeto e exportação de resumo em
+  JSON e Markdown. Excluir o projeto desvincula os itens, sem apagá-los.
+
+## Os 25 apps nativos mapeados
+
+Todos existem no Nexa OS. "Local" = funciona neste navegador, sem conta
+nem servidor; sincronização/comunidade/e-mail reais exigiriam backend.
+
+| App | Estado | Observação |
+|---|---|---|
+| Activity Monitor | Funcional | Processos/armazenamento reais; PID e gráfico ilustrativos |
+| App Builder | Funcional | Editor, preview, manifesto, instalar app próprio |
+| App Center | Catálogo | 39 itens de inspiração; sites públicos abrem no Browser |
+| Browser | Funcional local | Iframe; sites podem bloquear incorporação |
+| Calculator | Funcional | Básica e científica |
+| Calendar | Funcional local | Eventos ligáveis a projetos |
+| Code | Funcional | Editor + terminal integrado |
+| Connect | Local/demonstração | Comunidade só neste navegador |
+| Data | Funcional | Planilha com fórmulas |
+| Draw | Funcional | Canvas com camadas |
+| Files | Funcional local | FS virtual em localStorage |
+| Mail | Local | Sem envio externo, sem senha/OAuth |
+| Music | Funcional | Upload/URL + melodias geradas |
+| Notes | Funcional local | Notas ligáveis a projetos |
+| PDF | Funcional | Ver e criar; sem edição de existente |
+| Photos | Funcional | Upload/URL + fundos gerados |
+| Pods | Funcional | RSS pode bloquear por CORS; demos geradas |
+| Presentation | Funcional | Slides, temas, apresentação |
+| Settings | Funcional | Layout designer completo |
+| Tasks | Funcional local | Lista/quadro, ligável a projetos |
+| Terminal | Funcional | Comandos sobre o FS virtual |
+| Trash | Funcional | Lixeira do FS virtual |
+| Video | Funcional | Upload/URL + demonstração gerada |
+| Workspaces | Funcional local | Projetos sobre Tasks/Notes/Calendar/Files |
+| Write | Funcional | Documentos com ribbon |
+
 ## Fases seguintes (ainda não construído)
 
-- **Fase 4:** Browser, Connect, Mail, Pods, Workspaces e recursos
-  avançados de App Builder/Code (IA, Git, linguagens).
-- Fora do escopo sem conta: IA do sistema, navegador interno, e-mail,
-  comunidade e sincronização em nuvem.
+- **Fase 5 (opcional):** recursos avançados de App Builder/Code
+  (IA, Git, linguagens, acesso dos apps ao FS virtual).
+- Fora do escopo sem conta/backend: IA do sistema, comunidade real,
+  e-mail real e sincronização em nuvem. Connect e Mail são locais e
+  rotulados como tal; nada disso é fingido.
 
 ## Ressalvas honestas
 
@@ -194,3 +276,12 @@ separado do 7OS/Tesaka.
 - PDF: visualização é a nativa do navegador; não há edição de PDF
   existente. O PDF criado de texto usa fonte padrão e translitera
   acentos.
+- Browser: sites podem bloquear incorporação em iframe e ficar em
+  branco; a detecção é imperfeita (aviso por demora), por isso "Nova
+  guia ↗" fica sempre visível. Histórico/favoritos são só locais.
+- Pods: feeds RSS são buscados direto do navegador e muitos servidores
+  bloqueiam por CORS; nesse caso o app avisa e oferece episódio manual
+  por URL. Não há catálogo remoto de podcasts.
+- Connect/Mail/Workspaces: dados locais em `localStorage`, sem conta,
+  sem sincronização e sem outras pessoas. Exportar JSON (Connect e
+  projetos) e `.eml` (Mail) é o jeito de levar os dados.

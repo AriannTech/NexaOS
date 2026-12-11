@@ -1,5 +1,5 @@
 "use strict";
-/* Nexa OS — fase 3 (Draw, Photos, Music, Video, PDF) sobre as fases 1 e 2. Obra original inspirada em sistemas web; sem marca, textos ou código de terceiros. */
+/* Nexa OS — fase 4 (Browser, Connect, Mail, Pods, Workspaces) sobre as fases 1-3. Obra original inspirada em sistemas web; sem marca, textos ou código de terceiros. */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -36,7 +36,7 @@ function file(name,content=""){return{id:uid(),name,type:"file",content,created:
 function defaultFS(){
   const home=folder("Home",[
     file("Bem-vindo.txt","Bem-vindo ao Nexa OS!\n\nEste é o seu sistema de arquivos virtual, salvo no navegador.\nAbra este arquivo no Write ou no Code, crie pastas no Files e experimente o Terminal com o comando help.\n"),
-    file("README.md","# Nexa OS\n\nSistema web original, fase 3.\n\n- Files, Write, Presentation, Code e App Builder\n- Data, Activity Monitor e Settings avançado\n- Draw, Photos, Music, Video e PDF\n- Notes, Tasks, Calendar, Calculator, Terminal e App Center\n"),
+    file("README.md","# Nexa OS\n\nSistema web original, fase 4.\n\n- Files, Write, Presentation, Code e App Builder\n- Data, Activity Monitor e Settings avançado\n- Draw, Photos, Music, Video e PDF\n- Browser, Connect, Mail, Pods e Workspaces (locais, sem conta)\n- Notes, Tasks, Calendar, Calculator, Terminal e App Center\n"),
   ]);
   return folder("Raiz",[home,folder("Desktop"),folder("Documents",[file("Exemplo.csv","Produto;Quantidade;Preço\nItem A;2;10\nItem B;3;5\n"),file("Ideias.txt","Ideias para o Nexa OS:\n- mais temas\n- novos apps na fase 2\n")]),
     folder("Downloads"),folder("Music"),folder("Pictures"),folder("Videos"),folder("Trash")]);
@@ -49,7 +49,7 @@ function allFiles(node=FS,path=[],out=[]){(node.children||[]).forEach(c=>{const 
 function uniqueName(parent,name){if(!parent.children.some(c=>c.name===name))return name;const i=name.lastIndexOf(".");const base=i>0?name.slice(0,i):name,ext=i>0?name.slice(i):"";let n=2;while(parent.children.some(c=>c.name===`${base} (${n})${ext}`))n++;return `${base} (${n})${ext}`}
 function addRecent(path){recents=[path.join("/"),...recents.filter(r=>r!==path.join("/"))].slice(0,7);save("recents",recents);renderWidgets()}
 function glyphFor(n){if(n.type==="folder")return"▣";const e=n.name.split(".").pop().toLowerCase();
-  return({txt:"≣",md:"≣",html:"</>",js:"JS",css:"#",json:"{}",png:"▦",jpg:"▦",jpeg:"▦",gif:"▦",mp3:"♪",wav:"♪",ogg:"♪",mp4:"▶",webm:"▶",pdf:"▤",draw:"✿",nexa:"◆",pres:"▭",doc:"≣",data:"▦",csv:"▦"}[e]||"▢")}
+  return({txt:"≣",md:"≣",html:"</>",js:"JS",css:"#",json:"{}",png:"▦",jpg:"▦",jpeg:"▦",gif:"▦",mp3:"♪",wav:"♪",ogg:"♪",mp4:"▶",webm:"▶",pdf:"▤",eml:"✉",url:"◎",draw:"✿",nexa:"◆",pres:"▭",doc:"≣",data:"▦",csv:"▦"}[e]||"▢")}
 function fmtSize(n){if(n.type==="folder")return (n.children.length)+" itens";const b=new Blob([n.content||""]).size;return b<1024?b+" B":(b/1024).toFixed(1)+" KB"}
 
 /* ---------- Configurações ---------- */
@@ -57,7 +57,7 @@ const SETTINGS_DEFAULT={dark:false,themeMode:"claro",wall:"aurora",wallCustom:""
   guestName:"Convidado",device:"desktop",accent:"#0e7c86",iconSize:52,reduceBlur:false,
   widgets:{conta:true,relogio:true,clima:true,recentes:true,tocando:true},widgetOrder:["conta","relogio","clima","recentes","tocando"],
   clock24:true,clockSeconds:false,recentsCount:5,fontScale:100,highContrast:false,reduceMotion:false,
-  assoc:{txt:"write",md:"write",html:"write",csv:"data",data:"data",pres:"presentation",js:"code",css:"code",json:"code",png:"photos",jpg:"photos",jpeg:"photos",gif:"photos",webp:"photos",draw:"draw",mp3:"music",wav:"music",ogg:"music",mp4:"video",webm:"video",pdf:"pdf"},
+  assoc:{txt:"write",md:"write",html:"write",csv:"data",data:"data",pres:"presentation",js:"code",css:"code",json:"code",png:"photos",jpg:"photos",jpeg:"photos",gif:"photos",webp:"photos",draw:"draw",mp3:"music",wav:"music",ogg:"music",mp4:"video",webm:"video",pdf:"pdf",eml:"mail",url:"browser"},
   quick:["apps","files","write","data","presentation","appbuilder","tasks","notes","calendar","code","terminal","appcenter"]};
 let settings=(()=>{const raw=load("settings",{});const m=Object.assign(structuredClone(SETTINGS_DEFAULT),raw);
   m.widgets=Object.assign(structuredClone(SETTINGS_DEFAULT.widgets),raw.widgets||{});
@@ -115,12 +115,12 @@ const APPS=[
  {id:"photos",name:"Photos",icon:"❀",grad:"linear-gradient(135deg,#f59e0b,#facc15)",phase:1,desc:"Fotos e slides"},
  {id:"pdf",name:"PDF",icon:"▤",grad:"linear-gradient(135deg,#b91c1c,#f87171)",phase:1,desc:"Ver e criar PDF"},
  {id:"video",name:"Video",icon:"▶",grad:"linear-gradient(135deg,#1f2937,#6b7280)",phase:1,desc:"Vídeos"},
- {id:"browser",name:"Browser",icon:"◎",grad:"linear-gradient(135deg,#0369a1,#38bdf8)",phase:4,desc:"Navegador"},
+ {id:"browser",name:"Browser",icon:"◎",grad:"linear-gradient(135deg,#0369a1,#38bdf8)",phase:1,desc:"Navegador"},
  {id:"activity",name:"Activity Monitor",icon:"∿",grad:"linear-gradient(135deg,#0e7c86,#2dd4bf)",phase:1,desc:"Processos e armazenamento"},
- {id:"connect",name:"Connect",icon:"⬡",grad:"linear-gradient(135deg,#0d9488,#34d399)",phase:4,desc:"Comunidade"},
- {id:"mail",name:"Mail",icon:"✉",grad:"linear-gradient(135deg,#2563eb,#93c5fd)",phase:4,desc:"E-mail"},
- {id:"pods",name:"Pods",icon:"◉",grad:"linear-gradient(135deg,#7c2d12,#fb923c)",phase:4,desc:"Podcasts"},
- {id:"workspaces",name:"Workspaces",icon:"W",grad:"linear-gradient(135deg,#0f766e,#2dd4bf)",phase:4,desc:"Projetos"},
+ {id:"connect",name:"Connect",icon:"⬡",grad:"linear-gradient(135deg,#0d9488,#34d399)",phase:1,desc:"Comunidade"},
+ {id:"mail",name:"Mail",icon:"✉",grad:"linear-gradient(135deg,#2563eb,#93c5fd)",phase:1,desc:"E-mail"},
+ {id:"pods",name:"Pods",icon:"◉",grad:"linear-gradient(135deg,#7c2d12,#fb923c)",phase:1,desc:"Podcasts"},
+ {id:"workspaces",name:"Workspaces",icon:"W",grad:"linear-gradient(135deg,#0f766e,#2dd4bf)",phase:1,desc:"Projetos"},
  {id:"trash",name:"Trash",icon:"♺",grad:"linear-gradient(135deg,#6b7280,#d1d5db)",phase:1,desc:"Lixeira"},
 ];
 let installed=load("installed",[]);        // apps criados no App Builder
@@ -239,12 +239,15 @@ function openApp(id,arg){
   if(app.custom)return openWindow(id,app.name,win=>{
     const f=el("iframe","preview");f.setAttribute("sandbox","allow-scripts");f.srcdoc=app.html;win.body.append(f)},{w:app.width||760,h:app.height||540,multi:false});
   if(app.catalog)return openWindow(id,app.name,win=>{
+    const webUrl=(typeof CATALOG_WEB!=="undefined"&&CATALOG_WEB[app.name])||"";
     win.body.innerHTML=`<div class="start-screen">${iconHTML(app)}<h2>${esc(app.name)}</h2><p class="muted">${esc(app.desc||"")}</p>
-    <p class="muted small">Item de catálogo do App Center (inspiração). Não é o app de terceiros nem o executa.</p></div>`},{w:480,h:400});
+    <p class="muted small">Item de catálogo do App Center (inspiração). Não é o app de terceiros nem o executa.</p>
+    ${webUrl?'<button class="btn primary" data-web>Abrir site no Browser</button>':""}</div>`;
+    const wb=$("[data-web]",win.body);if(wb)wb.onclick=()=>openApp("browser",webUrl)},{w:480,h:400});
   const builders={files:buildFiles,write:buildWrite,presentation:buildPresentation,code:buildCode,appbuilder:buildAppBuilder,
     notes:buildNotes,tasks:buildTasks,calendar:buildCalendar,calculator:buildCalculator,terminal:buildTerminal,
-    appcenter:buildAppCenter,settings:buildSettings,data:buildData,activity:buildActivity,draw:buildDraw,photos:buildPhotos,music:buildMusic,video:buildVideo,pdf:buildPDF,trash:(win)=>buildFiles(win,["Trash"])};
-  const sizes={files:[920,600],write:[980,680],presentation:[1040,660],code:[1020,680],appbuilder:[1060,680],appcenter:[960,640],calendar:[920,620],tasks:[900,600],notes:[860,580],settings:[920,640],terminal:[820,540],calculator:[420,640],data:[1040,680],activity:[920,620],draw:[1080,700],photos:[980,660],music:[900,640],video:[980,700],pdf:[1020,680]};
+    appcenter:buildAppCenter,settings:buildSettings,data:buildData,activity:buildActivity,draw:buildDraw,photos:buildPhotos,music:buildMusic,video:buildVideo,pdf:buildPDF,browser:buildBrowser,connect:buildConnect,mail:buildMail,pods:buildPods,workspaces:buildWorkspaces,trash:(win)=>buildFiles(win,["Trash"])};
+  const sizes={files:[920,600],write:[980,680],presentation:[1040,660],code:[1020,680],appbuilder:[1060,680],appcenter:[960,640],calendar:[920,620],tasks:[900,600],notes:[860,580],settings:[920,640],terminal:[820,540],calculator:[420,640],data:[1040,680],activity:[920,620],draw:[1080,700],photos:[980,660],music:[900,640],video:[980,700],pdf:[1020,680],browser:[1080,700],connect:[980,660],mail:[1040,680],pods:[980,660],workspaces:[1040,680]};
   const [w,h]=sizes[id]||[820,560];
   return openWindow(id,app.name,win=>builders[id](win,arg),{w,h,multi:!!arg});
 }
@@ -254,7 +257,7 @@ function openFilePath(path){
   addRecent(path);
   const ext=(n.name.split(".").pop()||"").toLowerCase();
   const target=(settings.assoc||{})[ext];
-  if(target&&["write","code","data","presentation","draw","photos","music","video","pdf"].includes(target))return openApp(target,path);
+  if(target&&["write","code","data","presentation","draw","photos","music","video","pdf","mail","browser"].includes(target))return openApp(target,path);
   if(/\.pres$/i.test(n.name))return openApp("presentation",path);
   if(/\.(data|csv)$/i.test(n.name))return openApp("data",path);
   if(/\.draw$/i.test(n.name))return openApp("draw",path);
@@ -262,6 +265,8 @@ function openFilePath(path){
   if(/\.(mp3|wav|ogg)$/i.test(n.name))return openApp("music",path);
   if(/\.(mp4|webm)$/i.test(n.name))return openApp("video",path);
   if(/\.pdf$/i.test(n.name))return openApp("pdf",path);
+  if(/\.eml$/i.test(n.name))return openApp("mail",path);
+  if(/\.url$/i.test(n.name))return openApp("browser",path);
   if(/\.(js|css|json|md)$/i.test(n.name))return openApp("code",path);
   return openApp("write",path);
 }
@@ -314,7 +319,7 @@ function buildFiles(win,startPath){
         ...(it.node.type==="file"?[{label:"Abrir no Write",fn:()=>openApp("write",it.path)},{label:"Abrir no Code",fn:()=>openApp("code",it.path)},{label:"Abrir no Data",fn:()=>openApp("data",it.path)},
           {label:"Abrir no Draw",fn:()=>openApp("draw",it.path)},{label:"Abrir no Photos",fn:()=>openApp("photos",it.path)},
           {label:"Abrir no Music",fn:()=>openApp("music",it.path)},{label:"Abrir no Video",fn:()=>openApp("video",it.path)},
-          {label:"Abrir no PDF",fn:()=>openApp("pdf",it.path)},
+          {label:"Abrir no PDF",fn:()=>openApp("pdf",it.path)},{label:"Abrir no Mail",fn:()=>openApp("mail",it.path)},{label:"Abrir no Browser",fn:()=>openApp("browser",it.path)},
           {label:"Baixar",fn:()=>{const c=it.node.content||"";c.startsWith("data:")?downloadData(it.node.name,c):download(it.node.name,c)}}]:[]),
         {label:"Renomear",fn:()=>rename(it)},{label:"Duplicar",fn:()=>duplicate(it)},
         {label:"Informações",fn:()=>info(it)},"-",
@@ -362,7 +367,7 @@ function buildFiles(win,startPath){
     [...e.target.files].forEach(f=>{const done=content=>{dir.children.push(file(uniqueName(dir,f.name),content));saveFS();render();toast("Enviado: "+f.name)};
       const mediaLimit=/^image\//.test(f.type)?800000:/^(audio|application\/pdf)/.test(f.type)?1500000:0;
       if(mediaLimit&&f.size<=mediaLimit){const rd=new FileReader();rd.onload=()=>done(rd.result);rd.readAsDataURL(f)}
-      else if(f.size<400000&&/text|json|markdown|javascript|css|html/.test(f.type||"")||/\.(txt|md|js|css|html|json|csv|draw)$/i.test(f.name))f.text().then(done);
+      else if(f.size<400000&&/text|json|markdown|javascript|css|html/.test(f.type||"")||/\.(txt|md|js|css|html|json|csv|draw|eml|url)$/i.test(f.name))f.text().then(done);
       else done(`[arquivo binário enviado: ${f.name}, ${f.size} bytes — conteúdo não guardado: grande demais para o armazenamento local]`)});
   };
   main.addEventListener("contextmenu",e=>{if(e.target===main){e.preventDefault();
@@ -1608,7 +1613,7 @@ const WALLS=[["aurora","Aurora","linear-gradient(150deg,#0b2a4a,#126e82,#3aa17e,
 /* ---------- Activity Monitor — fase 2 ---------- */
 function storageBreakdown(){
   const cats={"Arquivos (FS virtual)":["fs"],"Notas":["notes"],"Tarefas":["tasks"],"Eventos":["events"],
-    "Apps instalados":["installed","catalog"],"Fotos/Música/Vídeo/PDF":["photos","photoFavs","photoHidden","music","musicFavs","radio","videos","videoFavs","pdfs"],"Configurações":["settings"],"Recentes":["recents"],
+    "Apps instalados":["installed","catalog"],"Fotos/Música/Vídeo/PDF":["photos","photoFavs","photoHidden","music","musicFavs","radio","videos","videoFavs","pdfs"],"Browser/Connect/Mail/Pods/Projetos":["browser","connect","mail","pods","projects"],"Configurações":["settings"],"Recentes":["recents"],
     "Registro de eventos":["eventlog"],"Downloads":["downloads"],"Outros":[]};
   const rows=Object.entries(cats).map(([label,keys])=>({label,bytes:0,keys}));
   let total=0;
@@ -1849,14 +1854,14 @@ function buildSettings(win){
     }
     else if(section==="associacoes"){
       const exts=[["txt","Texto (.txt)",["write","code"]],["md","Markdown (.md)",["write","code"]],
-        ["html","HTML (.html)",["write","code"]],["csv","Planilha CSV (.csv)",["data","code"]],
+        ["html","HTML (.html)",["write","code","browser"]],["csv","Planilha CSV (.csv)",["data","code"]],
         ["data","Planilha Data (.data)",["data"]],["pres","Apresentação (.pres)",["presentation"]],
         ["js","JavaScript (.js)",["code","write"]],["json","JSON (.json)",["code","write"]],
         ["png","Imagem (.png)",["photos","draw"]],["jpg","Imagem (.jpg)",["photos","draw"]],
         ["jpeg","Imagem (.jpeg)",["photos","draw"]],["gif","Imagem (.gif)",["photos","draw"]],
         ["webp","Imagem (.webp)",["photos","draw"]],["draw","Desenho (.draw)",["draw"]],
         ["mp3","Áudio (.mp3)",["music"]],["wav","Áudio (.wav)",["music"]],["ogg","Áudio (.ogg)",["music"]],
-        ["mp4","Vídeo (.mp4)",["video"]],["webm","Vídeo (.webm)",["video"]],["pdf","PDF (.pdf)",["pdf"]]];
+        ["mp4","Vídeo (.mp4)",["video"]],["webm","Vídeo (.webm)",["video"]],["pdf","PDF (.pdf)",["pdf"]],["eml","E-mail (.eml)",["mail"]],["url","Atalho web (.url)",["browser"]]];
       main.innerHTML=`<h3 style="margin-top:0">Associações de arquivo</h3>
         <p class="muted small">App que o Files usa ao abrir cada tipo de arquivo.</p>`+
         exts.map(([ext,label,opts])=>row(label,`<select data-ext="${ext}">
@@ -2685,6 +2690,937 @@ function buildPDF(win,arg){
       if(n&&/^(data:)/.test(n.content||"")){current={id:uid(),name:n.name,data:n.content,origin:"Files"};
         showBlob(dataURLtoBlob(n.content),n.name)}}}
   logEvent("app","Abriu o PDF");
+}
+
+/* ---------- Fase 4: Browser, Connect, Mail, Pods, Workspaces (tudo local, sem conta) ---------- */
+const CATALOG_WEB={Wikipedia:"https://pt.wikipedia.org","Wayback Machine":"https://web.archive.org",Excalidraw:"https://excalidraw.com",Penpot:"https://penpot.app",NPR:"https://www.npr.org","BBC News":"https://www.bbc.com/news","Bleacher Report":"https://bleacherreport.com"};
+function searchURL(engine,q){const e=encodeURIComponent(q);
+  return engine==="bing"?"https://www.bing.com/search?q="+e:engine==="google"?"https://www.google.com/search?q="+e:"https://html.duckduckgo.com/html/?q="+e}
+function normalizeBrowserInput(input,engine="duck"){
+  const s=String(input||"").trim();if(!s)return"nexa:home";
+  if(s==="nexa:home"||s==="about:home")return"nexa:home";
+  if(/^https?:\/\//i.test(s))return s;
+  if(/^localhost(:\d+)?(\/\S*)?$/i.test(s)||/^\d{1,3}(\.\d{1,3}){3}(:\d+)?(\/\S*)?$/.test(s))return"http://"+s;
+  if(!/\s/.test(s)&&/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?([/?#]\S*)?$/i.test(s))return"https://"+s;
+  return searchURL(engine,s);
+}
+function hostOf(url){try{return new URL(url).hostname}catch(e){return url}}
+function buildBrowser(win,arg){
+  let st=load("browser",null);
+  if(!st||!Array.isArray(st.tabs))st={favs:[],history:[],engine:"duck",home:"nexa:home",tabs:[],active:null};
+  st.favs=st.favs||[];st.history=st.history||[];st.engine=st.engine||"duck";st.home=st.home||"nexa:home";
+  const persist=()=>save("browser",{favs:st.favs,history:st.history.slice(0,200),engine:st.engine,home:st.home,
+    tabs:st.tabs.map(t=>({id:t.id,url:t.url,title:t.title,hist:t.hist,idx:t.idx})),active:st.active});
+  function newTab(url){const t={id:uid(),url:url||st.home,title:"Nova aba",hist:[url||st.home],idx:0};st.tabs.push(t);st.active=t.id;return t}
+  if(!st.tabs.length)newTab(st.home);
+  st.tabs.forEach(t=>{if(!Array.isArray(t.hist)||!t.hist.length){t.hist=[t.url||st.home];t.idx=0}});
+  if(!st.tabs.some(t=>t.id===st.active))st.active=st.tabs[0].id;
+  const tab=()=>st.tabs.find(t=>t.id===st.active)||st.tabs[0];
+  let panel="",loadTimer=null;
+  win.body.innerHTML=`<div class="app-col">
+    <div class="browser-tabs" data-tabs></div>
+    <div class="toolbar">
+      <button class="btn small" data-a="back" title="Voltar">←</button>
+      <button class="btn small" data-a="fwd" title="Avançar">→</button>
+      <button class="btn small" data-a="reload" title="Recarregar">↻</button>
+      <button class="btn small" data-a="home" title="Página inicial">⌂</button>
+      <input type="text" data-addr placeholder="Endereço ou busca…" style="flex:1" aria-label="Endereço">
+      <button class="btn small" data-a="fav" title="Favoritar">☆</button>
+      <button class="btn small" data-a="external" title="Abrir em nova guia do navegador real">Nova guia ↗</button>
+      <button class="btn small" data-a="shortcut" title="Salvar atalho em Downloads">Salvar atalho</button>
+    </div>
+    <div class="toolbar">
+      <button class="btn small" data-panel="favs">Favoritos</button>
+      <button class="btn small" data-panel="history">Histórico</button>
+      <button class="btn small" data-panel="config">Configurações</button>
+      <span class="muted small">Ctrl+T nova aba · Ctrl+L endereço · Ctrl+W fechar aba (com foco nesta janela)</span>
+    </div>
+    <div data-panelbox></div>
+    <div class="notice hidden" data-notice></div>
+    <div class="browser-stage" data-stage></div>
+    <div class="statusbar"><span data-status>Pronto</span><span class="muted">Sites podem bloquear a incorporação em iframe; use “Nova guia ↗”.</span></div></div>`;
+  const stage=$("[data-stage]",win.body),addr=$("[data-addr]",win.body),status=$("[data-status]",win.body);
+  function titleFor(url){return url==="nexa:home"?"Página inicial":hostOf(url)}
+  function renderTabs(){const box=$("[data-tabs]",win.body);box.innerHTML="";
+    st.tabs.forEach(t=>{const b=el("button","browser-tab"+(t.id===st.active?" sel":""),
+      `<span>${esc(t.title||titleFor(t.url))}</span><span data-close="${t.id}" title="Fechar aba">✕</span>`);
+      b.onclick=e=>{if(e.target.closest("[data-close]")){closeTab(t.id);return}st.active=t.id;persist();render()};
+      box.append(b)});
+    const add=el("button","btn small","+ Nova aba");add.onclick=()=>{newTab(st.home);persist();render()};box.append(add)}
+  function closeTab(id){st.tabs=st.tabs.filter(t=>t.id!==id);
+    if(!st.tabs.length)newTab(st.home);
+    if(!st.tabs.some(t=>t.id===st.active))st.active=st.tabs[st.tabs.length-1].id;
+    persist();render()}
+  function navigate(raw,push=true){
+    const t=tab();const url=normalizeBrowserInput(raw,st.engine);
+    t.url=url;t.title=titleFor(url);
+    if(push){t.hist=t.hist.slice(0,t.idx+1);t.hist.push(url);t.idx=t.hist.length-1}
+    if(url!=="nexa:home"){st.history=[{url,title:t.title,t:Date.now()},...st.history.filter(h=>h.url!==url)].slice(0,200)}
+    persist();render();logEvent("browser","Visitou "+(url==="nexa:home"?"página inicial":hostOf(url)))}
+  function renderPanel(){const box=$("[data-panelbox]",win.body);
+    if(!panel){box.innerHTML="";return}
+    if(panel==="favs"){box.innerHTML=`<div class="browser-panel"><strong>Favoritos</strong>
+      ${st.favs.length?st.favs.map((f,i)=>`<div class="row"><button class="side-item" data-fav="${i}" style="flex:1">★ ${esc(f.title)} <span class="muted small">${esc(f.url)}</span></button>
+        <button class="btn small danger" data-favdel="${i}">Excluir</button></div>`).join(""):'<p class="muted">Nenhum favorito. Use ☆ na barra de endereço.</p>'}</div>`;
+      $$("[data-fav]",box).forEach(b=>b.onclick=()=>navigate(st.favs[+b.dataset.fav].url));
+      $$("[data-favdel]",box).forEach(b=>b.onclick=()=>{st.favs.splice(+b.dataset.favdel,1);persist();render()})}
+    else if(panel==="history"){box.innerHTML=`<div class="browser-panel"><div class="row between"><strong>Histórico local</strong>
+      <button class="btn small danger" data-clearhist>Limpar histórico</button></div>
+      <input type="search" placeholder="Buscar no histórico…" data-hq style="width:100%;margin:8px 0">
+      <div data-hlist></div></div>`;
+      const draw=q=>{const list=st.history.filter(h=>(h.title+h.url).toLowerCase().includes(q.toLowerCase()));
+        $("[data-hlist]",box).innerHTML=list.length?list.map(h=>
+          `<button class="side-item" data-hurl="${esc(h.url)}">${esc(h.title)} <span class="muted small">${esc(h.url)} · ${new Date(h.t).toLocaleString("pt-BR")}</span></button>`).join("")
+          :'<p class="muted">Nada no histórico.</p>';
+        $$("[data-hurl]",box).forEach(b=>b.onclick=()=>navigate(b.dataset.hurl))};
+      draw("");$("[data-hq]",box).oninput=e=>draw(e.target.value);
+      $("[data-clearhist]",box).onclick=()=>{st.history=[];persist();render();toast("Histórico local limpo.")}}
+    else{box.innerHTML=`<div class="browser-panel"><strong>Configurações do Browser local</strong>
+      <label>Busca <select data-engine>
+        <option value="duck" ${st.engine==="duck"?"selected":""}>DuckDuckGo</option>
+        <option value="bing" ${st.engine==="bing"?"selected":""}>Bing</option>
+        <option value="google" ${st.engine==="google"?"selected":""}>Google</option></select></label>
+      <label>Página inicial <input type="text" data-home value="${esc(st.home)}" placeholder="nexa:home ou https://…"></label>
+      <div class="row"><button class="btn small" data-savecfg>Salvar</button>
+      <button class="btn small danger" data-cleardata>Limpar dados do navegador local</button></div>
+      <p class="muted small">Favoritos, histórico e abas ficam só neste navegador (localStorage), sem conta nem sincronização.</p></div>`;
+      $("[data-savecfg]",box).onclick=()=>{st.engine=$("[data-engine]",box).value;
+        st.home=normalizeBrowserInput($("[data-home]",box).value||"nexa:home",st.engine);persist();toast("Configurações salvas.")};
+      $("[data-cleardata]",box).onclick=()=>confirmBox("Limpar dados locais","Apagar favoritos, histórico e abas salvas do Browser?",
+        [{label:"Cancelar"},{label:"Limpar",cls:"danger",fn:()=>{st.favs=[];st.history=[];st.tabs=[];newTab(st.home);persist();render();toast("Dados locais do Browser limpos.")}}])}}
+  function render(){
+    renderTabs();renderPanel();const t=tab();
+    addr.value=t.url==="nexa:home"?"":t.url;
+    $("[data-a=fav]",win.body).textContent=st.favs.some(f=>f.url===t.url)?"★":"☆";
+    $("[data-a=back]",win.body).disabled=t.idx<=0;
+    $("[data-a=fwd]",win.body).disabled=t.idx>=t.hist.length-1;
+    const notice=$("[data-notice]",win.body);notice.classList.add("hidden");clearTimeout(loadTimer);
+    if(t.url==="nexa:home"){
+      status.textContent="Página inicial do Nexa OS";
+      stage.innerHTML=`<div class="browser-home"><div class="splash-logo small">◆</div><h2>Nexa OS</h2>
+        <p class="muted">Busque ou digite um endereço acima. Atalhos:</p>
+        <div class="cards">${[["Wikipedia","https://pt.wikipedia.org"],["DuckDuckGo","https://duckduckgo.com"],
+          ["OpenStreetMap","https://www.openstreetmap.org"],["Arquivo da web","https://web.archive.org"],
+          ["Excalidraw","https://excalidraw.com"],["Penpot","https://penpot.app"]]
+          .map(([n,u])=>`<button class="start-card" data-short="${u}"><span class="g">◎</span><strong>${n}</strong><span class="muted small">${hostOf(u)}</span></button>`).join("")}</div>
+        ${st.favs.length?`<h3>Favoritos</h3><div class="row" style="justify-content:center;flex-wrap:wrap">${st.favs.map(f=>
+          `<button class="chip" data-short="${esc(f.url)}">★ ${esc(f.title)}</button>`).join("")}</div>`:""}
+        <p class="muted small">Alguns sites bloqueiam abrir dentro de outro site (iframe). Se ficar em branco, use “Nova guia ↗”.</p></div>`;
+      $$("[data-short]",stage).forEach(b=>b.onclick=()=>navigate(b.dataset.short));
+      return;
+    }
+    status.textContent="Carregando "+hostOf(t.url)+"…";
+    stage.innerHTML="";
+    const frame=el("iframe","browser-frame");
+    frame.setAttribute("sandbox","allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals");
+    frame.setAttribute("referrerpolicy","no-referrer");
+    frame.title=t.title;frame.src=t.url;
+    let loaded=false;
+    frame.addEventListener("load",()=>{loaded=true;status.textContent=hostOf(t.url)});
+    loadTimer=setTimeout(()=>{if(!loaded){notice.innerHTML=
+      `Esta página está demorando ou pode ter bloqueado a incorporação em iframe.
+       <button class="btn small primary" data-open-ext>Abrir em nova guia ↗</button>`;
+      notice.classList.remove("hidden");
+      const b=$("[data-open-ext]",notice);if(b)b.onclick=()=>window.open(t.url,"_blank","noopener")}},6000);
+    stage.append(frame);
+  }
+  addr.addEventListener("keydown",e=>{if(e.key==="Enter")navigate(addr.value)});
+  win.body.addEventListener("keydown",e=>{
+    if(!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();
+    if(k==="t"){e.preventDefault();newTab(st.home);persist();render()}
+    if(k==="l"){e.preventDefault();addr.focus();addr.select()}
+    if(k==="w"){e.preventDefault();closeTab(st.active)}});
+  win.body.addEventListener("click",e=>{
+    const p=e.target.closest("[data-panel]")?.dataset.panel;
+    if(p){panel=panel===p?"":p;renderPanel();return}
+    const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;const t=tab();
+    if(a==="back"&&t.idx>0){t.idx--;t.url=t.hist[t.idx];t.title=titleFor(t.url);persist();render()}
+    if(a==="fwd"&&t.idx<t.hist.length-1){t.idx++;t.url=t.hist[t.idx];t.title=titleFor(t.url);persist();render()}
+    if(a==="reload")render();
+    if(a==="home")navigate(st.home);
+    if(a==="external"){if(t.url==="nexa:home")toast("Abra um site primeiro.");else window.open(t.url,"_blank","noopener")}
+    if(a==="fav"){const i=st.favs.findIndex(f=>f.url===t.url);
+      if(i>=0)st.favs.splice(i,1);else if(t.url!=="nexa:home")st.favs.unshift({url:t.url,title:t.title});
+      persist();render()}
+    if(a==="shortcut"){if(t.url==="nexa:home")return toast("Abra um site primeiro.");
+      const name=(t.title||"atalho").replace(/[^\wÀ-ÿ -]/g,"").trim()||"atalho";
+      const content="[InternetShortcut]\nURL="+t.url+"\n";
+      saveToFolder("Downloads",name+".url",content);download(name+".url",content);
+      toast("Atalho salvo em Downloads e registrado em Settings › Downloads.")}});
+  win.onCleanup=()=>clearTimeout(loadTimer);
+  render();
+  if(typeof arg==="string"&&arg)navigate(arg);
+  else if(Array.isArray(arg)){const n=nodeAt(arg);
+    if(n){const m=String(n.content||"").match(/^URL=(.+)$/m);
+      if(m)navigate(m[1].trim());else if(/\.html$/i.test(n.name)){const t=tab();t.url="nexa:home";render();
+        stage.innerHTML="";const f=el("iframe","browser-frame");f.setAttribute("sandbox","allow-scripts");
+        f.srcdoc=n.content||"";stage.append(f);addr.value=arg.join("/");status.textContent="Arquivo local: "+arg.join("/")}}}
+  else if(arg&&arg.url)navigate(arg.url);
+  logEvent("app","Abriu o Browser");
+}
+
+/* ---------- Connect (comunidade local) ---------- */
+function validateConnectData(o){
+  if(!o||typeof o!=="object")return{ok:false,error:"Arquivo não é um objeto JSON."};
+  if(!Array.isArray(o.channels)||!Array.isArray(o.posts))return{ok:false,error:"Faltam canais ou posts."};
+  for(const c of o.channels)if(!c.id||!c.name)return{ok:false,error:"Canal sem id ou nome."};
+  for(const p of o.posts)if(!p.id||!p.channel||typeof p.body!=="string")return{ok:false,error:"Post inválido."};
+  return{ok:true,channels:o.channels.length,posts:o.posts.length};
+}
+function buildConnect(win){
+  let st=load("connect",null);
+  if(!st||!Array.isArray(st.channels)){
+    st={channels:[{id:"geral",name:"geral",desc:"Conversa geral da comunidade local",own:false},
+                  {id:"avisos",name:"avisos",desc:"Avisos do sistema",own:false}],
+      posts:[
+        {id:uid(),channel:"avisos",author:"Nexa OS (sistema)",system:true,own:false,pinned:true,likes:0,liked:false,
+         body:"Bem-vindo ao Connect! Esta é uma comunidade LOCAL, de demonstração: canais, posts e comentários ficam só neste navegador, sem servidor e sem outras pessoas de verdade. Exporte em JSON para levar seus dados.",
+         t:Date.now()-3600000,comments:[]},
+        {id:uid(),channel:"geral",author:"Nexa OS (sistema)",system:true,own:false,pinned:false,likes:0,liked:false,
+         body:"Publique como "+(settings.guestName||"Convidado")+", crie canais, curta e comente. Posts de exemplo são do sistema e estão rotulados — nenhuma pessoa real foi inventada aqui.",
+         t:Date.now()-1800000,comments:[]}],
+      profile:{bio:""}};
+    save("connect",st);
+  }
+  st.profile=st.profile||{bio:""};
+  let channel=st.channels[0]?.id||"geral",q="",view="feed";
+  const persist=()=>save("connect",st);
+  const me=()=>settings.guestName||"Convidado";
+  win.body.innerHTML=`<div class="app-col">
+    <div class="notice">Comunidade <strong>local</strong> neste navegador — sem servidor, sem conta e sem outras pessoas.
+    Conectar gente de verdade exige backend (fase futura).</div>
+    <div class="split" style="flex:1">
+      <aside class="sidebar" data-side></aside>
+      <div class="main-pane" data-main></div>
+    </div></div>`;
+  const side=$("[data-side]",win.body),main=$("[data-main]",win.body);
+  function renderSide(){
+    const initials=me().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase()||"C";
+    side.innerHTML=`<div class="profile-box"><span class="avatar">${esc(initials)}</span>
+      <strong>${esc(me())}</strong><div class="muted small">${esc(st.profile.bio||"Perfil local")}</div>
+      <div class="muted small">${st.posts.filter(p=>p.own).length} posts · ${st.channels.length} canais</div>
+      <button class="btn small" data-a="profile">Editar perfil</button></div>
+      <h5>CANAIS</h5>
+      ${st.channels.map(c=>`<button class="side-item ${view==="feed"&&channel===c.id?"sel":""}" data-ch="${c.id}"># ${esc(c.name)}
+        <span class="muted small">${st.posts.filter(p=>p.channel===c.id).length}</span></button>`).join("")}
+      <button class="btn small" data-a="newchannel">+ Novo canal</button>
+      <h5>DADOS</h5>
+      <button class="side-item" data-a="export">Exportar JSON</button>
+      <label class="side-item" style="cursor:pointer">Importar JSON<input type="file" accept=".json,application/json" hidden data-import></label>`;
+    $$("[data-ch]",side).forEach(b=>b.onclick=()=>{channel=b.dataset.ch;view="feed";render()});
+    $("[data-a=profile]",side).onclick=()=>modal("Perfil local",
+      `<label>Nome (vale para todo o Nexa OS)</label><input type="text" value="${esc(me())}" data-name>
+       <label>Bio</label><textarea rows="3" data-bio>${esc(st.profile.bio||"")}</textarea>`,ov=>{
+      const name=$("[data-name]",ov).value.trim();if(name){settings.guestName=name;saveSettings();applySettings()}
+      st.profile.bio=$("[data-bio]",ov).value.trim();persist();render();toast("Perfil local salvo.")});
+    $("[data-a=newchannel]",side).onclick=()=>modal("Novo canal local",
+      '<label>Nome</label><input type="text" placeholder="meu-canal"><label>Descrição</label><input type="text">',ov=>{
+      const[name,desc]=$$("input",ov).map(i=>i.value.trim());
+      if(!name)return toast("Dê um nome ao canal."),false;
+      const c={id:uid(),name:name.replace(/^#/,""),desc,own:true};st.channels.push(c);channel=c.id;persist();
+      logEvent("connect","Criou canal #"+c.name);render()},"Criar");
+    $("[data-a=export]",side).onclick=()=>{
+      const data=JSON.stringify({app:"nexa-connect",exportedAt:new Date().toISOString(),channels:st.channels,posts:st.posts,profile:st.profile},null,2);
+      saveToFolder("Documents","connect-local.json",data);download("connect-local.json",data,"application/json");
+      toast("Connect exportado para Documents e baixado.")};
+    $("[data-import]",side).onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{
+      let obj;try{obj=JSON.parse(t)}catch(err){return toast("JSON inválido.")}
+      const v=validateConnectData(obj);if(!v.ok)return toast("Importação recusada: "+v.error);
+      confirmBox("Importar Connect",`Substituir a comunidade local por ${v.channels} canais e ${v.posts} posts do arquivo?`,
+        [{label:"Cancelar"},{label:"Importar",cls:"primary",fn:()=>{st={channels:obj.channels,posts:obj.posts,profile:obj.profile||{bio:""}};
+          channel=st.channels[0]?.id;persist();render();toast("Connect importado.")}}])})};
+  }
+  function postCard(p){
+    const card=el("div","post-card");
+    card.innerHTML=`<div class="row"><span class="avatar sm">${esc(p.author.slice(0,1).toUpperCase())}</span>
+      <strong>${esc(p.author)}</strong>${p.system?'<span class="phase-tag">sistema · demonstração local</span>':""}
+      ${p.pinned?'<span class="phase-tag">fixado</span>':""}
+      <span class="muted small">${new Date(p.t).toLocaleString("pt-BR")}</span><span class="spacer"></span>
+      <button class="btn small" data-pin>${p.pinned?"Desfixar":"Fixar"}</button>
+      ${p.own?'<button class="btn small" data-edit>Editar</button><button class="btn small danger" data-del>Excluir</button>':""}</div>
+      <p>${esc(p.body).replace(/\n/g,"<br>")}</p>
+      <div class="row"><button class="btn small ${p.liked?"primary":""}" data-like>♥ ${p.likes||0}</button>
+      <span class="muted small">${(p.comments||[]).length} comentário(s)</span></div>
+      <div data-comments>${(p.comments||[]).map(c=>`<div class="comment"><strong>${esc(c.author)}</strong>
+        <span class="muted small">${new Date(c.t).toLocaleString("pt-BR")}</span><div>${esc(c.body)}</div></div>`).join("")}</div>
+      <div class="row"><input type="text" placeholder="Comentar como ${esc(me())}…" data-comment style="flex:1">
+      <button class="btn small" data-send>Comentar</button></div>`;
+    $("[data-like]",card).onclick=()=>{p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);persist();render()};
+    $("[data-pin]",card).onclick=()=>{p.pinned=!p.pinned;persist();render()};
+    const ed=$("[data-edit]",card);if(ed)ed.onclick=()=>modal("Editar post",
+      `<label>Texto</label><textarea rows="5">${esc(p.body)}</textarea>`,ov=>{
+      const v=$("textarea",ov).value.trim();if(!v)return false;p.body=v;persist();render()});
+    const del=$("[data-del]",card);if(del)del.onclick=()=>confirmBox("Excluir post","Excluir este post local?",
+      [{label:"Cancelar"},{label:"Excluir",cls:"danger",fn:()=>{st.posts=st.posts.filter(x=>x!==p);persist();render()}}]);
+    const send=()=>{const inp=$("[data-comment]",card);const v=inp.value.trim();if(!v)return;
+      p.comments=p.comments||[];p.comments.push({id:uid(),author:me(),body:v,t:Date.now()});persist();render()};
+    $("[data-send]",card).onclick=send;
+    $("[data-comment]",card).addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+    return card;
+  }
+  function render(){
+    renderSide();const ch=st.channels.find(c=>c.id===channel)||st.channels[0];if(!ch){main.innerHTML='<p class="muted">Nenhum canal.</p>';return}
+    channel=ch.id;
+    main.innerHTML=`<div class="row between"><div><h3 style="margin:0"># ${esc(ch.name)}</h3>
+      <div class="muted small">${esc(ch.desc||"Canal local")}</div></div>
+      <div class="row">${ch.own?'<button class="btn small" data-a="rename">Renomear</button><button class="btn small danger" data-a="delchannel">Excluir canal</button>':""}</div></div>
+      <div class="toolbar" style="border:none;padding-left:0"><input type="search" placeholder="Buscar posts…" data-q value="${esc(q)}" style="flex:1"></div>
+      <div class="composer"><textarea rows="3" placeholder="Publicar em #${esc(ch.name)} como ${esc(me())}…" data-body></textarea>
+      <div class="row" style="justify-content:flex-end"><button class="btn primary small" data-a="post">Publicar</button></div></div>
+      <div data-feed></div>`;
+    const feed=$("[data-feed]",main);
+    const posts=st.posts.filter(p=>p.channel===ch.id&&(p.body+p.author).toLowerCase().includes(q.toLowerCase()))
+      .sort((a,b)=>(b.pinned-a.pinned)||b.t-a.t);
+    if(!posts.length)feed.innerHTML='<p class="muted">Nenhum post aqui ainda.</p>';
+    posts.forEach(p=>feed.append(postCard(p)));
+    $("[data-q]",main).oninput=e=>{q=e.target.value;const pos=e.target.selectionStart;render();
+      const inp=$("[data-q]",main);inp.focus();inp.setSelectionRange(pos,pos)};
+    $("[data-a=post]",main).onclick=()=>{const v=$("[data-body]",main).value.trim();if(!v)return toast("Escreva algo para publicar.");
+      st.posts.unshift({id:uid(),channel:ch.id,author:me(),own:true,system:false,pinned:false,likes:0,liked:false,body:v,t:Date.now(),comments:[]});
+      persist();logEvent("connect","Publicou em #"+ch.name);render()};
+    const rn=$("[data-a=rename]",main);if(rn)rn.onclick=()=>modal("Renomear canal",
+      `<label>Nome</label><input type="text" value="${esc(ch.name)}"><label>Descrição</label><input type="text" value="${esc(ch.desc||"")}">`,ov=>{
+      const[name,desc]=$$("input",ov).map(i=>i.value.trim());if(!name)return false;ch.name=name;ch.desc=desc;persist();render()});
+    const dc=$("[data-a=delchannel]",main);if(dc)dc.onclick=()=>confirmBox("Excluir canal",
+      `Excluir #${ch.name} e seus posts locais?`,[{label:"Cancelar"},{label:"Excluir",cls:"danger",fn:()=>{
+      st.channels=st.channels.filter(c=>c!==ch);st.posts=st.posts.filter(p=>p.channel!==ch.id);
+      channel=st.channels[0]?.id;persist();render()}}]);
+  }
+  render();logEvent("app","Abriu o Connect (local)");
+}
+
+/* ---------- Mail (correio local) ---------- */
+function decodeMimeWord(s){
+  return String(s||"").replace(/=\?([^?]+)\?([bqBQ])\?([^?]*)\?=/g,(m,cs,enc,data)=>{
+    try{if(enc.toLowerCase()==="b")return decodeURIComponent(escape(atob(data)));
+      return decodeURIComponent(data.replace(/_/g," ").replace(/=([0-9A-Fa-f]{2})/g,"%$1"))}catch(e){return data}});
+}
+function parseEML(text){
+  const raw=String(text||"").replace(/\r\n/g,"\n");
+  const split=raw.indexOf("\n\n");
+  const head=split>=0?raw.slice(0,split):raw, bodyRaw=split>=0?raw.slice(split+2):"";
+  const headers={};let last="";
+  head.split("\n").forEach(line=>{
+    if(/^\s/.test(line)&&last){headers[last]+=" "+line.trim();return}
+    const i=line.indexOf(":");if(i>0){last=line.slice(0,i).trim().toLowerCase();headers[last]=line.slice(i+1).trim()}});
+  let body=bodyRaw;
+  if(/text\/html/i.test(headers["content-type"]||"")||/<html[\s>]/i.test(body))
+    body=body.replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n\n").replace(/<[^>]+>/g,"")
+      .replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+  if(/quoted-printable/i.test(headers["content-transfer-encoding"]||""))
+    body=body.replace(/=\n/g,"").replace(/=([0-9A-Fa-f]{2})/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
+  const date=headers.date?Date.parse(headers.date):NaN;
+  return{from:decodeMimeWord(headers.from||""),to:decodeMimeWord(headers.to||""),
+    subject:decodeMimeWord(headers.subject||"(sem assunto)"),date:isNaN(date)?Date.now():date,
+    body:body.trim()};
+}
+function toEML(m){
+  return["From: "+(m.from||""),"To: "+(m.to||""),"Subject: "+(m.subject||""),
+    "Date: "+new Date(m.t||Date.now()).toUTCString(),"Content-Type: text/plain; charset=utf-8","",
+    m.body||""].join("\r\n");
+}
+function buildMail(win,arg){
+  let st=load("mail",null);
+  if(!st||!Array.isArray(st.messages)){
+    st={messages:[{id:uid(),box:"entrada",from:"Nexa OS (sistema)",to:"convidado@nexa.local",
+      subject:"Bem-vindo ao Mail local",read:false,starred:true,t:Date.now()-3600000,system:true,attachments:[],
+      body:"Este é o correio LOCAL do Nexa OS.\n\nMensagens ficam só neste navegador: escrever e “enviar” guarda em Enviados e entrega na sua Entrada quando o destino é local. Nada sai para a internet sem servidor SMTP e conta de verdade — e esta fase nunca pede sua senha nem OAuth.\n\nVocê pode importar e exportar arquivos .eml e anexar arquivos do Files como referência."}],
+      settings:{name:"",address:"convidado@nexa.local",signature:""}};
+    save("mail",st);
+  }
+  st.settings=Object.assign({name:"",address:"convidado@nexa.local",signature:""},st.settings||{});
+  let box="entrada",q="",selected=null,composing=null;
+  const persist=()=>save("mail",st);
+  const myName=()=>st.settings.name||settings.guestName||"Convidado";
+  const myAddr=()=>st.settings.address||"convidado@nexa.local";
+  const BOXES=[["entrada","Entrada"],["enviados","Enviados"],["rascunhos","Rascunhos"],["lixeira","Lixeira"]];
+  win.body.innerHTML=`<div class="app-col">
+    <div class="notice">Correio <strong>local</strong>: nada é enviado para a internet sem servidor SMTP/conta.
+    Nenhuma senha é pedida nesta fase.</div>
+    <div class="split" style="flex:1"><aside class="sidebar" data-side></aside>
+    <div class="main-pane" data-main></div></div></div>`;
+  const side=$("[data-side]",win.body),main=$("[data-main]",win.body);
+  function renderSide(){
+    side.innerHTML=`<button class="btn primary" data-a="compose" style="width:100%">Escrever</button><h5>CAIXAS</h5>
+      ${BOXES.map(([id,label])=>{const list=st.messages.filter(m=>m.box===id);
+        const unread=list.filter(m=>!m.read).length;
+        return`<button class="side-item ${box===id&&!composing?"sel":""}" data-box="${id}">${label}
+          <span class="muted small">${list.length}${unread?" · "+unread+" não lida(s)":""}</span></button>`}).join("")}
+      <h5>ARQUIVOS</h5>
+      <label class="side-item" style="cursor:pointer">Importar .eml<input type="file" accept=".eml,message/rfc822" hidden data-import></label>
+      <button class="side-item" data-a="config">Configurações</button>
+      <p class="muted small">Endereço local:<br>${esc(myAddr())}</p>`;
+    $$("[data-box]",side).forEach(b=>b.onclick=()=>{box=b.dataset.box;selected=null;composing=null;render()});
+    $("[data-a=compose]",side).onclick=()=>startCompose();
+    $("[data-a=config]",side).onclick=config;
+    $("[data-import]",side).onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>importEML(t,f.name))};
+  }
+  function importEML(text,name){
+    const p=parseEML(text);
+    const m={id:uid(),box:"entrada",from:p.from||"(remetente desconhecido)",to:p.to||myAddr(),
+      subject:p.subject,body:p.body,t:p.date,read:false,starred:false,attachments:[],imported:name||""};
+    st.messages.unshift(m);box="entrada";selected=m.id;composing=null;persist();
+    logEvent("mail","Importou .eml "+(name||""));render();toast("Mensagem importada para a Entrada.")}
+  function config(){
+    modal("Configurações do Mail local",
+      `<label>Nome exibido</label><input type="text" data-name value="${esc(st.settings.name)}" placeholder="${esc(settings.guestName||"Convidado")}">
+       <label>Endereço local exibido</label><input type="text" data-addr value="${esc(myAddr())}">
+       <label>Assinatura</label><textarea rows="3" data-sig>${esc(st.settings.signature||"")}</textarea>
+       <p class="muted small">Para e-mail de verdade faltaria um servidor (SMTP/IMAP) ou provedor com OAuth,
+       com conta e consentimento próprios. Esta fase não pede senha, não guarda credencial e não envia nada para fora.</p>`,ov=>{
+      st.settings.name=$("[data-name]",ov).value.trim();
+      st.settings.address=$("[data-addr]",ov).value.trim()||"convidado@nexa.local";
+      st.settings.signature=$("[data-sig]",ov).value;persist();render();toast("Configurações locais salvas.")});
+  }
+  function startCompose(draft){
+    composing=draft||{id:uid(),box:"rascunhos",from:myName()+" <"+myAddr()+">",to:"",subject:"",
+      body:st.settings.signature?"\n\n"+st.settings.signature:"",t:Date.now(),read:true,starred:false,attachments:[]};
+    if(!st.messages.some(m=>m.id===composing.id))st.messages.unshift(composing);
+    persist();render();
+  }
+  function renderCompose(){
+    const d=composing;
+    main.innerHTML=`<h3 style="margin-top:0">Escrever mensagem local</h3>
+      <label class="field">Para <input type="text" data-to value="${esc(d.to)}" placeholder="nome@exemplo.com ou ${esc(myAddr())}"></label>
+      <label class="field">Assunto <input type="text" data-subject value="${esc(d.subject)}"></label>
+      <div class="toolbar" style="border:none;padding-left:0">
+        <button class="btn small" data-fmt="bold"><b>B</b></button>
+        <button class="btn small" data-fmt="italic"><i>I</i></button>
+        <button class="btn small" data-fmt="underline"><u>U</u></button>
+        <button class="btn small" data-a="attach">Anexar do Files</button>
+        <span class="muted small" data-draft>Rascunho salvo automaticamente</span></div>
+      <div class="mail-editor" contenteditable="true" data-body>${esc(d.body).replace(/\n/g,"<br>")}</div>
+      <div data-atts>${(d.attachments||[]).map((a,i)=>`<span class="chip">▣ ${esc(a.name)} (${esc(a.size)})
+        <button data-attdel="${i}">✕</button></span>`).join("")}</div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" data-a="send">Enviar (local)</button>
+        <button class="btn" data-a="discard">Descartar rascunho</button>
+        <button class="btn" data-a="back">Voltar</button></div>
+      <p class="muted small">“Enviar” guarda em Enviados. Se o destino for ${esc(myAddr())} ou outro endereço
+      @nexa.local, uma cópia chega na Entrada. Para endereços externos, nada sai deste navegador.</p>`;
+    const sync=()=>{d.to=$("[data-to]",main).value;d.subject=$("[data-subject]",main).value;
+      d.body=$("[data-body]",main).innerText;d.t=Date.now();persist();
+      $("[data-draft]",main).textContent="Rascunho salvo às "+new Date().toLocaleTimeString("pt-BR")};
+    ["[data-to]","[data-subject]","[data-body]"].forEach(sel=>$(sel,main).addEventListener("input",sync));
+    $$("[data-fmt]",main).forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.fmt);sync()});
+    $$("[data-attdel]",main).forEach(b=>b.onclick=()=>{d.attachments.splice(+b.dataset.attdel,1);persist();render()});
+    $("[data-a=attach]",main).onclick=()=>{sync();
+      const files=allFiles();
+      modal("Anexar arquivo do Files",files.length?files.map((f,i)=>
+        `<button class="side-item" data-f="${i}">▢ ${esc(f.path.join("/"))} <span class="muted small">${fmtSize(f.node)}</span></button>`).join("")
+        :'<p class="muted">Nenhum arquivo no Files.</p>',null);
+      $$("[data-f]").forEach(b=>b.onclick=()=>{const f=files[+b.dataset.f];
+        d.attachments=d.attachments||[];d.attachments.push({name:f.node.name,size:fmtSize(f.node),path:f.path.join("/")});
+        persist();$("#modal-root").innerHTML="";render();
+        toast("Anexo registrado como referência local (não é enviado para fora).")})};
+    $("[data-a=discard]",main).onclick=()=>confirmBox("Descartar rascunho","Excluir este rascunho?",
+      [{label:"Cancelar"},{label:"Descartar",cls:"danger",fn:()=>{st.messages=st.messages.filter(m=>m.id!==d.id);
+        composing=null;box="rascunhos";persist();render()}}]);
+    $("[data-a=back]",main).onclick=()=>{sync();composing=null;box="rascunhos";render()};
+    $("[data-a=send]",main).onclick=()=>{sync();
+      if(!d.to.trim())return toast("Informe o destinatário.");
+      const sent={...d,id:uid(),box:"enviados",t:Date.now(),read:true};
+      st.messages=st.messages.filter(m=>m.id!==d.id);st.messages.unshift(sent);
+      const localDest=/@nexa\.local\b/i.test(d.to)||d.to.toLowerCase().includes(myAddr().toLowerCase());
+      if(localDest)st.messages.unshift({id:uid(),box:"entrada",from:sent.from,to:d.to,subject:d.subject,
+        body:d.body,t:Date.now(),read:false,starred:false,attachments:structuredClone(d.attachments||[])});
+      composing=null;box="enviados";selected=sent.id;persist();
+      logEvent("mail",localDest?"Mensagem local entregue na Entrada":"Mensagem guardada em Enviados (sem envio externo)");
+      render();toast(localDest?"Entregue na sua Entrada (local).":"Guardada em Enviados. Nada saiu para a internet.")};
+  }
+  function render(){
+    renderSide();
+    if(composing)return renderCompose();
+    const list=st.messages.filter(m=>m.box===box&&
+      (m.from+m.to+m.subject+m.body).toLowerCase().includes(q.toLowerCase()))
+      .sort((a,b)=>b.t-a.t);
+    const sel=st.messages.find(m=>m.id===selected&&m.box===box);
+    main.innerHTML=`<div class="toolbar" style="border:none;padding-left:0">
+      <input type="search" placeholder="Buscar mensagens…" data-q value="${esc(q)}" style="flex:1"></div>
+      <div class="mail-split">
+      <div class="mail-list">${list.length?list.map(m=>`<button class="mail-item ${sel&&sel.id===m.id?"sel":""} ${m.read?"":"unread"}" data-id="${m.id}">
+        <span>${m.starred?"★":"☆"} <strong>${esc(box==="enviados"||box==="rascunhos"?m.to||"(sem destino)":m.from)}</strong>
+        ${m.system?'<span class="phase-tag">sistema</span>':""}</span>
+        <span>${esc(m.subject||"(sem assunto)")}</span>
+        <span class="muted small">${new Date(m.t).toLocaleString("pt-BR")}</span></button>`).join("")
+        :'<p class="muted">Nenhuma mensagem nesta caixa.</p>'}</div>
+      <div class="mail-read" data-read></div></div>`;
+    const read=$("[data-read]",main);
+    if(!sel)read.innerHTML='<p class="muted">Selecione uma mensagem para ler.</p>';
+    else{
+      read.innerHTML=`<h3 style="margin-top:0">${esc(sel.subject||"(sem assunto)")}</h3>
+        <p class="muted small">De: ${esc(sel.from)}<br>Para: ${esc(sel.to)}<br>${new Date(sel.t).toLocaleString("pt-BR")}
+        ${sel.system?"<br>Mensagem do sistema, de demonstração local.":""}</p>
+        <div class="mail-body">${esc(sel.body).replace(/\n/g,"<br>")}</div>
+        ${(sel.attachments||[]).length?`<h4>Anexos (referências locais)</h4>${sel.attachments.map(a=>
+          `<div class="chip">▣ ${esc(a.name)} (${esc(a.size)})</div>`).join("")}`:""}
+        <div class="row" style="flex-wrap:wrap;margin-top:14px">
+          <button class="btn small" data-m="star">${sel.starred?"Desmarcar estrela":"Estrela"}</button>
+          <button class="btn small" data-m="unread">Marcar não lida</button>
+          ${box==="rascunhos"?'<button class="btn small primary" data-m="edit">Continuar escrevendo</button>':""}
+          <button class="btn small" data-m="reply">Responder</button>
+          <button class="btn small" data-m="export">Exportar .eml</button>
+          ${box==="lixeira"?'<button class="btn small" data-m="restore">Restaurar</button><button class="btn small danger" data-m="forever">Excluir de vez</button>'
+            :'<button class="btn small danger" data-m="trash">Mover para lixeira</button>'}
+        </div>`;
+      $$("[data-m]",read).forEach(b=>b.onclick=()=>{const a=b.dataset.m;
+        if(a==="star"){sel.starred=!sel.starred;persist();render()}
+        if(a==="unread"){sel.read=false;persist();render()}
+        if(a==="edit")startCompose(sel);
+        if(a==="reply")startCompose({id:uid(),box:"rascunhos",from:myName()+" <"+myAddr()+">",
+          to:sel.from,subject:/^re:/i.test(sel.subject)?sel.subject:"Re: "+sel.subject,
+          body:"\n\n— Em "+new Date(sel.t).toLocaleString("pt-BR")+", "+sel.from+" escreveu:\n> "+
+            sel.body.replace(/\n/g,"\n> "),t:Date.now(),read:true,starred:false,attachments:[]});
+        if(a==="export")download((sel.subject||"mensagem").replace(/[^\wÀ-ÿ -]/g,"").trim().replace(/\s+/g,"-")+".eml",toEML(sel),"message/rfc822");
+        if(a==="trash"){sel.box="lixeira";selected=null;persist();render()}
+        if(a==="restore"){sel.box="entrada";selected=null;persist();render()}
+        if(a==="forever")confirmBox("Excluir de vez","Excluir esta mensagem definitivamente?",
+          [{label:"Cancelar"},{label:"Excluir",cls:"danger",fn:()=>{st.messages=st.messages.filter(m=>m!==sel);selected=null;persist();render()}}])});
+    }
+    $$("[data-id]",main).forEach(b=>b.onclick=()=>{selected=b.dataset.id;
+      const m=st.messages.find(x=>x.id===selected);if(m&&m.box!=="rascunhos")m.read=true;persist();render()});
+    $("[data-q]",main).oninput=e=>{q=e.target.value;const pos=e.target.selectionStart;render();
+      const inp=$("[data-q]",main);inp.focus();inp.setSelectionRange(pos,pos)};
+  }
+  render();
+  if(Array.isArray(arg)){const n=nodeAt(arg);if(n)importEML(n.content||"",n.name)}
+  logEvent("app","Abriu o Mail (local)");
+}
+
+/* ---------- Pods (podcasts) ---------- */
+const POD_CATS=["Crime","História","Notícias","Comédia","Negócios","Tecnologia","Ciência","Educação",
+  "Saúde e bem-estar","Esportes","Sociedade e cultura","Artes","Ficção","Música","TV e cinema",
+  "Crianças e família","Lazer"];
+function xmlText(block,tag){
+  const m=block.match(new RegExp("<"+tag+"(?:\\s[^>]*)?>([\\s\\S]*?)</"+tag+">","i"));
+  if(!m)return"";
+  return m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/<[^>]+>/g,"")
+    .replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").trim();
+}
+function parseRSS(xml){
+  const s=String(xml||"");
+  const channel=(s.match(/<channel[\s>][\s\S]*?<\/channel>/i)||[s])[0];
+  const head=channel.split(/<item[\s>]/i)[0];
+  const title=xmlText(head,"title")||"Podcast sem título";
+  const desc=xmlText(head,"description");
+  const items=[...s.matchAll(/<item[\s>]([\s\S]*?)<\/item>/gi)].map(m=>{
+    const b=m[1];
+    const enc=b.match(/<enclosure[^>]*url="([^"]+)"/i)||b.match(/<enclosure[^>]*url='([^']+)'/i);
+    const guid=xmlText(b,"guid");
+    return{id:guid||enc?.[1]||xmlText(b,"title"),title:xmlText(b,"title")||"Episódio",
+      audioUrl:enc?enc[1]:"",date:xmlText(b,"pubDate"),duration:xmlText(b,"itunes:duration")||xmlText(b,"duration"),
+      desc:xmlText(b,"description").slice(0,500)};
+  }).filter(e=>e.title);
+  return{title,desc,episodes:items};
+}
+function buildPods(win){
+  let st=load("pods",null);
+  const demoEps=[
+    {id:"demo:1",title:"Episódio de demonstração 1 — sons gerados",demo:true,duration:"1:00",date:"",
+     desc:"Demonstração gerada por código (WebAudio) para testar o player sem rede. Não é um podcast real."},
+    {id:"demo:2",title:"Episódio de demonstração 2 — outra melodia gerada",demo:true,duration:"1:00",date:"",
+     desc:"Segunda demonstração gerada. Adicione um feed RSS ou episódio por URL para ouvir podcasts de verdade."}];
+  if(!st||!Array.isArray(st.subs)){
+    st={subs:[{id:"demo",title:"Demonstrações do Nexa OS",feedUrl:"",category:"Tecnologia",
+      desc:"Episódios gerados pelo sistema, rotulados como demonstração.",episodes:demoEps,own:false}],
+      positions:{},heard:{},favs:{},queue:[]};
+    save("pods",st);
+  }
+  st.positions=st.positions||{};st.heard=st.heard||{};st.favs=st.favs||{};st.queue=st.queue||[];
+  let tab="biblioteca",cat="Todas",q="",openSub=null,current=null,playing=false,speed=1;
+  let demoTimer=null,demoPos=0,audio=new Audio();
+  const persist=()=>save("pods",st);
+  const allEps=()=>st.subs.flatMap(s=>s.episodes.map(e=>({...e,subId:s.id,subTitle:s.title,category:s.category})));
+  win.body.innerHTML=`<div class="app-col">
+    <div class="toolbar"><strong>Pods</strong><span class="spacer"></span>
+      <button class="btn small" data-a="feed">Adicionar feed RSS</button>
+      <button class="btn small" data-a="manual">Episódio por URL</button></div>
+    <div class="ribbon-tabs">${[["biblioteca","Biblioteca"],["assinados","Assinados"],["andamento","Em andamento"],["categorias","Categorias"]]
+      .map(([v,l])=>`<button data-tab="${v}" class="${v==="biblioteca"?"sel":""}">${l}</button>`).join("")}</div>
+    <div class="toolbar"><input type="search" placeholder="Buscar podcasts e episódios…" data-q style="flex:1">
+      <span class="muted small">Feeds são buscados direto do navegador; alguns bloqueiam por CORS.</span></div>
+    <div class="main-pane" data-main></div>
+    <div class="player-bar">
+      <div class="player-info"><strong data-title>Nenhum episódio</strong>
+        <div class="row"><span data-cur>0:00</span><input type="range" min="0" max="1000" value="0" data-seek style="flex:1"><span data-dur>0:00</span></div></div>
+      <div class="player-controls">
+        <button class="btn small" data-p="back">−15s</button>
+        <button class="btn primary" data-p="play">▶</button>
+        <button class="btn small" data-p="fwd">+30s</button>
+        <select data-speed title="Velocidade">${[.75,1,1.25,1.5,2].map(s=>`<option value="${s}" ${s===1?"selected":""}>${s}×</option>`).join("")}</select>
+        <button class="btn small" data-p="queue-next">Próximo da fila</button>
+      </div></div></div>`;
+  const main=$("[data-main]",win.body);
+  function epRow(e){
+    const pos=st.positions[e.id]||0,heard=st.heard[e.id],fav=st.favs[e.id];
+    return`<div class="pod-ep" data-ep="${esc(e.id)}">
+      <button class="btn small primary" data-play>▶</button>
+      <div style="flex:1"><strong>${esc(e.title)}</strong>${e.demo?' <span class="phase-tag">demonstração gerada</span>':""}
+      ${heard?' <span class="phase-tag">ouvido</span>':pos>5?' <span class="phase-tag">continuar em '+fmtTime(pos)+"</span>":""}
+      <div class="muted small">${esc(e.subTitle||"")}${e.date?" · "+esc(e.date):""}${e.duration?" · "+esc(e.duration):""}</div>
+      ${e.desc?`<div class="small">${esc(e.desc)}</div>`:""}</div>
+      <button class="btn small" data-fav title="Favoritar">${fav?"★":"☆"}</button>
+      <button class="btn small" data-heard title="Marcar ouvido">${heard?"↩":"✓"}</button>
+      <button class="btn small" data-enqueue title="Adicionar à fila">+ Fila</button>
+      <button class="btn small" data-meta title="Baixar metadados">Metadados</button></div>`;
+  }
+  function wireEps(list){
+    $$("[data-ep]",main).forEach(row=>{const e=list.find(x=>x.id===row.dataset.ep);if(!e)return;
+      $("[data-play]",row).onclick=()=>play(e);
+      $("[data-fav]",row).onclick=()=>{st.favs[e.id]=!st.favs[e.id];persist();render()};
+      $("[data-heard]",row).onclick=()=>{st.heard[e.id]=!st.heard[e.id];if(st.heard[e.id])delete st.positions[e.id];persist();render()};
+      $("[data-enqueue]",row).onclick=()=>{st.queue.push(e.id);persist();toast("Adicionado à fila ("+st.queue.length+").")};
+      $("[data-meta]",row).onclick=()=>download(e.title.replace(/[^\wÀ-ÿ -]/g,"").trim().replace(/\s+/g,"-")+".json",
+        JSON.stringify(e,null,2),"application/json")});
+  }
+  function render(){
+    $$("[data-tab]",win.body).forEach(b=>b.classList.toggle("sel",b.dataset.tab===tab));
+    const query=q.toLowerCase();
+    if(tab==="categorias"&&!openSub){
+      main.innerHTML=`<div class="store-grid">${["Todas",...POD_CATS].map(c=>{
+        const n=c==="Todas"?st.subs.length:st.subs.filter(s=>s.category===c).length;
+        return`<button class="store-card" data-cat="${esc(c)}"><strong>${esc(c)}</strong>
+          <span class="muted small">${n} podcast(s) na biblioteca local</span></button>`}).join("")}</div>
+        <p class="muted small">Categorias organizam a sua biblioteca local; não há catálogo remoto sem um serviço de podcasts.</p>`;
+      $$("[data-cat]",main).forEach(b=>b.onclick=()=>{cat=b.dataset.cat;tab="biblioteca";render()});
+      return;
+    }
+    if(openSub){
+      const s=st.subs.find(x=>x.id===openSub);if(!s){openSub=null;return render()}
+      const eps=s.episodes.map(e=>({...e,subId:s.id,subTitle:s.title,category:s.category}))
+        .filter(e=>(e.title+e.desc).toLowerCase().includes(query));
+      main.innerHTML=`<button class="btn small" data-a="back">← Biblioteca</button>
+        <h3>${esc(s.title)}</h3><p class="muted">${esc(s.desc||"")}</p>
+        <p class="muted small">Categoria: ${esc(s.category||"—")}${s.feedUrl?" · Feed: "+esc(s.feedUrl):" · sem feed (manual/demonstração)"}</p>
+        <div class="row">${s.feedUrl?'<button class="btn small" data-a="refresh">Atualizar feed</button>':""}
+        ${s.id!=="demo"?'<button class="btn small danger" data-a="unsub">Cancelar assinatura</button>':""}</div>
+        <h4>Episódios (${eps.length})</h4>${eps.map(epRow).join("")||'<p class="muted">Nenhum episódio.</p>'}`;
+      $("[data-a=back]",main).onclick=()=>{openSub=null;render()};
+      const rf=$("[data-a=refresh]",main);if(rf)rf.onclick=()=>fetchFeed(s.feedUrl,s);
+      const un=$("[data-a=unsub]",main);if(un)un.onclick=()=>confirmBox("Cancelar assinatura",
+        `Remover “${s.title}” e seus episódios da biblioteca local?`,
+        [{label:"Cancelar"},{label:"Remover",cls:"danger",fn:()=>{st.subs=st.subs.filter(x=>x!==s);openSub=null;persist();render()}}]);
+      wireEps(eps);return;
+    }
+    if(tab==="andamento"){
+      const eps=allEps().filter(e=>(st.positions[e.id]>5&&!st.heard[e.id])||st.favs[e.id])
+        .filter(e=>(e.title+e.subTitle).toLowerCase().includes(query));
+      main.innerHTML=`<h3>Em andamento e favoritos</h3>${eps.map(epRow).join("")||
+        '<p class="muted">Nada em andamento. Comece um episódio e volte aqui para continuar de onde parou.</p>'}
+        ${st.queue.length?`<h4>Fila (${st.queue.length})</h4><p class="muted small">${st.queue.map(id=>{
+          const e=allEps().find(x=>x.id===id);return esc(e?e.title:id)}).join(" → ")}</p>
+          <button class="btn small" data-a="clearqueue">Limpar fila</button>`:""}`;
+      const cq=$("[data-a=clearqueue]",main);if(cq)cq.onclick=()=>{st.queue=[];persist();render()};
+      wireEps(eps);return;
+    }
+    const subs=st.subs.filter(s=>(cat==="Todas"||s.category===cat)&&
+      (s.title+s.desc+s.episodes.map(e=>e.title).join(" ")).toLowerCase().includes(query));
+    main.innerHTML=`${cat!=="Todas"?`<p>Filtrando: <strong>${esc(cat)}</strong> <button class="btn small" data-a="allcat">Ver todas</button></p>`:""}
+      <div class="store-grid">${subs.map(s=>`<button class="store-card" data-sub="${s.id}">
+        <span class="app-icon" style="background:linear-gradient(135deg,#7c2d12,#fb923c)">◉</span>
+        <strong>${esc(s.title)}</strong><span class="muted small">${esc(s.category||"")} · ${s.episodes.length} episódio(s)</span>
+        <span class="small">${esc((s.desc||"").slice(0,120))}</span></button>`).join("")}</div>
+      ${subs.length?"":'<p class="muted">Nenhum podcast aqui. Adicione um feed RSS ou episódio por URL.</p>'}`;
+    $$("[data-sub]",main).forEach(b=>b.onclick=()=>{openSub=b.dataset.sub;render()});
+    const ac=$("[data-a=allcat]",main);if(ac)ac.onclick=()=>{cat="Todas";render()};
+  }
+  async function fetchFeed(url,existing){
+    toast("Buscando feed…");
+    try{
+      const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);
+      const parsed=parseRSS(await r.text());
+      if(!parsed.episodes.length)throw new Error("feed sem episódios reconhecíveis");
+      if(existing){existing.title=parsed.title;existing.desc=parsed.desc;existing.episodes=parsed.episodes;openSub=existing.id}
+      else{const s={id:uid(),title:parsed.title,desc:parsed.desc,feedUrl:url,category:"Tecnologia",episodes:parsed.episodes,own:true};
+        st.subs.unshift(s);openSub=s.id}
+      persist();logEvent("pods","Feed atualizado: "+parsed.title);render();toast("Feed carregado: "+parsed.title);
+    }catch(err){
+      modal("Não foi possível buscar o feed",
+        `<p>O navegador não conseguiu ler <code>${esc(url)}</code> (${esc(err.message)}).
+         Isso costuma ser bloqueio de CORS do servidor do podcast ou rede.</p>
+         <p class="muted">Alternativa honesta: adicione o episódio manualmente pela URL direta do áudio,
+         ou tente outro feed que permita acesso do navegador.</p>`,null);
+    }
+  }
+  let actx=null,osc=null;
+  function stopDemo(){clearInterval(demoTimer);demoTimer=null;
+    if(osc){try{osc.stop()}catch(e){}osc=null}}
+  function setProgressUI(cur,dur){$("[data-cur]",win.body).textContent=fmtTime(cur);
+    $("[data-dur]",win.body).textContent=dur&&isFinite(dur)?fmtTime(dur):"—";
+    if(dur&&isFinite(dur))$("[data-seek]",win.body).value=Math.round(cur/dur*1000)}
+  function play(e){
+    current=e;playing=true;
+    $("[data-title]",win.body).textContent=e.title;
+    $("[data-p=play]",win.body).textContent="⏸";
+    logEvent("pods","Tocando "+e.title);
+    if(e.demo){
+      audio.pause();stopDemo();demoPos=st.positions[e.id]||0;
+      try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+        osc=actx.createOscillator();const g=actx.createGain();g.gain.value=.04;
+        osc.type="sine";osc.frequency.value=e.id==="demo:1"?262:330;osc.connect(g);g.connect(actx.destination);osc.start()}catch(err){}
+      demoTimer=setInterval(()=>{demoPos+=speed;st.positions[e.id]=demoPos;persist();setProgressUI(demoPos,60);
+        if(demoPos>=60)finish()},1000);
+      setProgressUI(demoPos,60);return;
+    }
+    if(!e.audioUrl)return toast("Este episódio não tem URL de áudio no feed.");
+    stopDemo();audio.src=e.audioUrl;audio.playbackRate=speed;
+    audio.addEventListener("loadedmetadata",()=>{const pos=st.positions[e.id]||0;
+      if(pos>5&&pos<audio.duration-5)audio.currentTime=pos},{once:true});
+    audio.play().catch(()=>toast("O navegador não conseguiu tocar este episódio (formato, URL ou rede)."));
+  }
+  function finish(){playing=false;$("[data-p=play]",win.body).textContent="▶";stopDemo();
+    if(current){st.heard[current.id]=true;delete st.positions[current.id];persist()}
+    const nextId=st.queue.shift();persist();
+    if(nextId){const e=allEps().find(x=>x.id===nextId);if(e)return play(e)}
+    render()}
+  audio.addEventListener("timeupdate",()=>{if(!current||current.demo)return;
+    st.positions[current.id]=audio.currentTime;persist();setProgressUI(audio.currentTime,audio.duration)});
+  audio.addEventListener("ended",finish);
+  audio.addEventListener("pause",()=>{if(current&&!current.demo){playing=false;$("[data-p=play]",win.body).textContent="▶"}});
+  audio.addEventListener("play",()=>{playing=true;$("[data-p=play]",win.body).textContent="⏸"});
+  win.body.addEventListener("click",e=>{
+    const t=e.target.closest("[data-tab]")?.dataset.tab;if(t){tab=t;openSub=null;render();return}
+    const a=e.target.closest("[data-a]")?.dataset.a;
+    if(a==="feed")modal("Adicionar podcast por feed RSS",
+      `<label>URL do feed</label><input type="text" placeholder="https://…/feed.xml">
+       <label>Categoria</label><select>${POD_CATS.map(c=>`<option>${c}</option>`).join("")}</select>
+       <p class="muted small">O feed é buscado direto pelo seu navegador. Se o servidor bloquear (CORS), você verá o aviso e poderá adicionar episódios por URL.</p>`,ov=>{
+      const url=$("input",ov).value.trim();const category=$("select",ov).value;
+      if(!/^https?:\/\//.test(url))return toast("Informe uma URL http(s) válida."),false;
+      fetchFeed(url).then(()=>{const s=st.subs.find(x=>x.feedUrl===url);if(s){s.category=category;persist();render()}})},"Adicionar");
+    if(a==="manual")modal("Episódio por URL de áudio",
+      `<label>URL do áudio (.mp3/.ogg/.wav)</label><input type="text" placeholder="https://…/episodio.mp3">
+       <label>Título do episódio</label><input type="text">
+       <label>Podcast</label><input type="text" placeholder="Meus episódios">
+       <label>Categoria</label><select>${POD_CATS.map(c=>`<option>${c}</option>`).join("")}</select>`,ov=>{
+      const[url,title,pod]=$$("input",ov).map(i=>i.value.trim());const category=$("select",ov).value;
+      if(!/^https?:\/\//.test(url))return toast("Informe uma URL http(s) válida."),false;
+      let s=st.subs.find(x=>x.title===(pod||"Meus episódios")&&!x.feedUrl);
+      if(!s){s={id:uid(),title:pod||"Meus episódios",feedUrl:"",category,desc:"Episódios adicionados manualmente por URL.",episodes:[],own:true};st.subs.unshift(s)}
+      s.episodes.unshift({id:uid(),title:title||url.split("/").pop()||"Episódio",audioUrl:url,date:new Date().toLocaleDateString("pt-BR"),duration:"",desc:""});
+      openSub=s.id;persist();render();toast("Episódio adicionado.")},"Adicionar");
+    const p=e.target.closest("[data-p]")?.dataset.p;if(!p)return;
+    if(p==="play"){if(!current){const e=allEps()[0];if(e)play(e);return}
+      if(current.demo){if(playing){playing=false;stopDemo();$("[data-p=play]",win.body).textContent="▶"}else play(current)}
+      else audio.paused?audio.play():audio.pause()}
+    if(p==="back"||p==="fwd"){const d=p==="back"?-15:30;
+      if(current&&current.demo){demoPos=Math.max(0,Math.min(60,demoPos+d));st.positions[current.id]=demoPos;persist();setProgressUI(demoPos,60)}
+      else if(isFinite(audio.duration))audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+d))}
+    if(p==="queue-next"){const nextId=st.queue.shift();persist();
+      const e=allEps().find(x=>x.id===nextId);if(e)play(e);else toast("Fila vazia.")}});
+  $("[data-speed]",win.body).onchange=e=>{speed=+e.target.value;audio.playbackRate=speed};
+  $("[data-seek]",win.body).oninput=e=>{const r=e.target.value/1000;
+    if(current&&current.demo){demoPos=r*60;st.positions[current.id]=demoPos;persist();setProgressUI(demoPos,60)}
+    else if(isFinite(audio.duration))audio.currentTime=r*audio.duration};
+  $("[data-q]",win.body).oninput=e=>{q=e.target.value;render()};
+  win.onCleanup=()=>{audio.pause();stopDemo()};
+  render();logEvent("app","Abriu o Pods");
+}
+
+/* ---------- Workspaces (projetos) ---------- */
+function projectProgress(tasks){
+  const total=tasks.length,done=tasks.filter(t=>t.done||t.col==="feito").length;
+  return{total,done,pct:total?Math.round(done/total*100):0};
+}
+function ensureProjectFolder(name){
+  const docs=nodeAt(["Documents"]);if(!docs)return null;
+  let root=docs.children.find(c=>c.name==="Projetos"&&c.type==="folder");
+  if(!root){root=folder("Projetos");docs.children.push(root)}
+  const safe=String(name).replace(/[\\/:*?"<>|]/g,"-").trim()||"Projeto";
+  let dir=root.children.find(c=>c.name===safe&&c.type==="folder");
+  if(!dir){dir=folder(safe);root.children.push(dir);
+    dir.children.push(file("Sobre.txt","Projeto: "+name+"\nPasta criada pelo Workspaces do Nexa OS.\n"))}
+  saveFS();return["Documents","Projetos",safe];
+}
+function buildWorkspaces(win){
+  let projects=load("projects",[]);
+  let openId=null,showArchived=false;
+  const persist=()=>save("projects",projects);
+  const getTasks=()=>load("tasks",[]),getNotes=()=>load("notes",[]),getEvents=()=>load("events",[]);
+  win.body.innerHTML=`<div class="app-col">
+    <div class="toolbar"><strong>Workspaces</strong><span class="muted small">Projetos locais que reúnem Tasks, Notes, Calendar e Files — sem duplicar dados.</span>
+    <span class="spacer"></span>
+    <label class="row small"><input type="checkbox" data-arch> Mostrar arquivados</label>
+    <button class="btn primary small" data-a="new">Novo projeto</button></div>
+    <div class="main-pane" data-main></div></div>`;
+  const main=$("[data-main]",win.body);
+  function linked(p){return{tasks:getTasks().filter(t=>t.projectId===p.id),
+    notes:getNotes().filter(n=>n.projectId===p.id),
+    events:getEvents().filter(e=>e.projectId===p.id)}}
+  function projectForm(p,onSave){
+    modal(p?"Editar projeto":"Novo projeto",
+      `<label>Nome</label><input type="text" data-name value="${esc(p?.name||"")}" placeholder="Meu projeto">
+       <label>Descrição</label><textarea rows="3" data-desc>${esc(p?.desc||"")}</textarea>
+       <div class="row"><label>Ícone <input type="text" data-icon maxlength="2" value="${esc(p?.icon||"◆")}" style="width:64px"></label>
+       <label>Cor <input type="color" data-color value="${esc(p?.color||"#0e7c86")}"></label></div>`,ov=>{
+      const name=$("[data-name]",ov).value.trim();if(!name)return toast("Dê um nome ao projeto."),false;
+      onSave({name,desc:$("[data-desc]",ov).value.trim(),icon:$("[data-icon]",ov).value.trim()||"◆",
+        color:$("[data-color]",ov).value})},p?"Salvar":"Criar");
+  }
+  function render(){
+    if(openId)return renderProject();
+    const tasks=getTasks(),events=getEvents();
+    const visible=projects.filter(p=>showArchived||!p.archived);
+    if(!projects.length){
+      main.innerHTML=`<div class="start-screen"><h2>Seu primeiro projeto começa aqui</h2>
+        <p class="muted">Um projeto reúne tarefas, notas, eventos e uma pasta de arquivos, tudo local.</p>
+        <button class="btn primary big" data-a="first" style="max-width:320px;margin:14px auto">Criar primeiro projeto</button>
+        <div class="cards">
+          <div class="start-card"><span class="g">✓</span><strong>Planejar o trabalho</strong><span class="muted small">Tarefas do Tasks ligadas ao projeto</span></div>
+          <div class="start-card"><span class="g">✦</span><strong>Guardar ideias</strong><span class="muted small">Notas do Notes sem duplicar</span></div>
+          <div class="start-card"><span class="g">▤</span><strong>Marcar o tempo</strong><span class="muted small">Eventos do Calendar do projeto</span></div>
+          <div class="start-card"><span class="g">▣</span><strong>Manter junto</strong><span class="muted small">Pasta em Documents/Projetos</span></div>
+        </div></div>`;
+      $("[data-a=first]",main).onclick=newProject;return;
+    }
+    main.innerHTML=`<div class="store-grid">${visible.map(p=>{
+      const mine=tasks.filter(t=>t.projectId===p.id),prog=projectProgress(mine);
+      const nextEv=events.filter(e=>e.projectId===p.id&&e.date>=new Date().toISOString().slice(0,10))
+        .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+      return`<div class="store-card" data-proj="${p.id}" style="cursor:pointer">
+        <span class="app-icon" style="background:${esc(p.color||"#0e7c86")}">${esc(p.icon||"◆")}</span>
+        <strong>${esc(p.name)}${p.archived?' <span class="phase-tag">arquivado</span>':""}</strong>
+        <span class="small">${esc(p.desc||"")}</span>
+        <span class="muted small">${prog.done}/${prog.total} tarefas · ${prog.pct}%</span>
+        <span class="progress"><span style="width:${prog.pct}%;background:${esc(p.color||"#0e7c86")}"></span></span>
+        ${nextEv?`<span class="muted small">Próximo evento: ${esc(nextEv.title)} · ${new Date(nextEv.date+"T12:00").toLocaleDateString("pt-BR")} ${esc(nextEv.time||"")}</span>`:""}
+        <span class="row"><button class="btn small primary" data-open>Abrir</button></span></div>`}).join("")}</div>
+      ${visible.length?"":'<p class="muted">Nenhum projeto ativo. Marque “Mostrar arquivados” ou crie um novo.</p>'}`;
+    $$("[data-proj]",main).forEach(card=>{card.onclick=()=>{openId=card.dataset.proj;render()}});
+  }
+  function newProject(){
+    projectForm(null,data=>{
+      const p={id:uid(),...data,archived:false,created:Date.now()};
+      projects.unshift(p);persist();ensureProjectFolder(p.name);
+      logEvent("projeto","Criou projeto "+p.name);openId=p.id;render();toast("Projeto criado com pasta em Documents/Projetos.")});
+  }
+  function linkPicker(kind,p){
+    const stores={tasks:[getTasks,"tasks",t=>t.title],notes:[getNotes,"notes",n=>n.title],
+      events:[getEvents,"events",e=>e.title+" · "+e.date]};
+    const[get,key,label]=stores[kind];const items=get().filter(x=>x.projectId!==p.id);
+    modal("Vincular ao projeto",items.length?items.map((x,i)=>
+      `<div class="row"><span style="flex:1">${esc(label(x))}${x.projectId?' <span class="muted small">(já em outro projeto)</span>':""}</span>
+       <button class="btn small" data-link="${i}">Vincular</button></div>`).join("")
+      :'<p class="muted">Nada disponível para vincular.</p>',null);
+    $$("[data-link]").forEach(b=>b.onclick=()=>{const all=get();const target=items[+b.dataset.link];
+      const real=all.find(x=>x.id===target.id);if(real)real.projectId=p.id;
+      save(key,all);$("#modal-root").innerHTML="";render();toast("Vinculado ao projeto, sem duplicar.")});
+  }
+  function unlink(kind,id){
+    const key=kind;const all=load(key,[]);const item=all.find(x=>x.id===id);
+    if(item)delete item.projectId;save(key,all);render();toast("Desvinculado (o item continua existindo).");
+  }
+  function renderProject(){
+    const p=projects.find(x=>x.id===openId);if(!p){openId=null;return render()}
+    const{tasks,notes,events}=linked(p);const prog=projectProgress(tasks);
+    const folderPath=ensureProjectFolder(p.name);const dir=nodeAt(folderPath);
+    const activity=eventLog.filter(e=>e.msg.toLowerCase().includes(p.name.toLowerCase())).slice(0,8);
+    const upcoming=[...events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+    main.innerHTML=`
+      <button class="btn small" data-a="back">← Projetos</button>
+      <div class="row" style="margin-top:10px"><span class="app-icon" style="background:${esc(p.color||"#0e7c86")}">${esc(p.icon||"◆")}</span>
+      <div style="flex:1"><h2 style="margin:0">${esc(p.name)}${p.archived?' <span class="phase-tag">arquivado</span>':""}</h2>
+      <div class="muted">${esc(p.desc||"Sem descrição.")}</div>
+      <div class="muted small">${tasks.length} tarefas · ${notes.length} notas · ${events.length} eventos · pasta ${esc(folderPath.join("/"))}</div></div>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn small" data-a="edit">Editar</button>
+        <button class="btn small" data-a="archive">${p.archived?"Desarquivar":"Arquivar"}</button>
+        <button class="btn small" data-a="export-json">Exportar JSON</button>
+        <button class="btn small" data-a="export-md">Exportar Markdown</button>
+        <button class="btn small danger" data-a="delete">Excluir</button></div></div>
+      <h4>Progresso: ${prog.done}/${prog.total} tarefas (${prog.pct}%)</h4>
+      <span class="progress big"><span style="width:${prog.pct}%;background:${esc(p.color||"#0e7c86")}"></span></span>
+      <div class="proj-cols">
+        <section><div class="row between"><h4>Tarefas</h4><span class="row">
+          <button class="btn small" data-add="task">+ Nova</button>
+          <button class="btn small" data-linkkind="tasks">Vincular</button></span></div>
+          ${tasks.length?tasks.map(t=>`<div class="row"><input type="checkbox" data-taskdone="${t.id}" ${t.done||t.col==="feito"?"checked":""}>
+            <span style="flex:1;${t.done||t.col==="feito"?"text-decoration:line-through;opacity:.6":""}">${esc(t.title)}</span>
+            <span class="muted small">${esc(t.col||"")}</span>
+            <button class="btn small" data-unlink="tasks:${t.id}" title="Desvincular">✕</button></div>`).join("")
+            :'<p class="muted small">Nenhuma tarefa ligada.</p>'}
+          <button class="btn small" data-openapp="tasks">Abrir Tasks</button></section>
+        <section><div class="row between"><h4>Notas</h4><span class="row">
+          <button class="btn small" data-add="note">+ Nova</button>
+          <button class="btn small" data-linkkind="notes">Vincular</button></span></div>
+          ${notes.length?notes.map(n=>`<div class="note-card"><strong>${esc(n.title)}</strong>
+            <div class="small">${esc((n.body||"").slice(0,180))}</div>
+            <button class="btn small" data-unlink="notes:${n.id}">Desvincular</button></div>`).join("")
+            :'<p class="muted small">Nenhuma nota ligada.</p>'}
+          <button class="btn small" data-openapp="notes">Abrir Notes</button></section>
+        <section><div class="row between"><h4>Eventos</h4><span class="row">
+          <button class="btn small" data-add="event">+ Novo</button>
+          <button class="btn small" data-linkkind="events">Vincular</button></span></div>
+          ${upcoming.length?upcoming.map(e=>`<div class="row"><span style="flex:1">${esc(e.title)}
+            <span class="muted small">${new Date(e.date+"T12:00").toLocaleDateString("pt-BR")} ${esc(e.time||"")}</span></span>
+            <button class="btn small" data-unlink="events:${e.id}">✕</button></div>`).join("")
+            :'<p class="muted small">Nenhum evento ligado.</p>'}
+          <button class="btn small" data-openapp="calendar">Abrir Calendar</button></section>
+        <section><div class="row between"><h4>Arquivos</h4>
+          <button class="btn small" data-a="openfolder">Abrir pasta</button></div>
+          ${dir&&dir.children.length?dir.children.map(c=>`<button class="side-item" data-file="${esc(c.name)}">
+            ${glyphFor(c)} ${esc(c.name)} <span class="muted small">${fmtSize(c)}</span></button>`).join("")
+            :'<p class="muted small">Pasta do projeto vazia.</p>'}
+          <h4>Atividade recente</h4>
+          ${activity.length?activity.map(e=>`<div class="small">${new Date(e.t).toLocaleString("pt-BR")} — ${esc(e.msg)}</div>`).join("")
+            :'<p class="muted small">Sem atividade registrada com o nome do projeto no barramento.</p>'}
+        </section>
+      </div>`;
+    $("[data-a=back]",main).onclick=()=>{openId=null;render()};
+    $("[data-a=edit]",main).onclick=()=>projectForm(p,data=>{Object.assign(p,data);persist();
+      ensureProjectFolder(p.name);logEvent("projeto","Editou projeto "+p.name);render()});
+    $("[data-a=archive]",main).onclick=()=>{p.archived=!p.archived;persist();render()};
+    $("[data-a=delete]",main).onclick=()=>confirmBox("Excluir projeto",
+      `Excluir “${p.name}”? Tarefas, notas, eventos e arquivos NÃO são apagados, só desvinculados.`,
+      [{label:"Cancelar"},{label:"Excluir projeto",cls:"danger",fn:()=>{
+        ["tasks","notes","events"].forEach(key=>{const all=load(key,[]);
+          all.forEach(x=>{if(x.projectId===p.id)delete x.projectId});save(key,all)});
+        projects=projects.filter(x=>x!==p);openId=null;persist();render();toast("Projeto excluído; itens mantidos.")}}]);
+    const summary=()=>({projeto:{nome:p.name,descricao:p.desc,criado:new Date(p.created).toISOString(),arquivado:!!p.archived},
+      progresso:prog,tarefas:tasks,notas:notes,eventos:events,
+      arquivos:dir?dir.children.map(c=>c.name):[],pasta:folderPath.join("/")});
+    $("[data-a=export-json]",main).onclick=()=>{
+      const data=JSON.stringify(summary(),null,2);
+      saveToFolder("Documents",p.name.replace(/[^\wÀ-ÿ -]/g,"").trim().replace(/\s+/g,"-")+"-resumo.json",data);
+      download(p.name.replace(/\s+/g,"-")+"-resumo.json",data,"application/json");toast("Resumo JSON exportado.")};
+    $("[data-a=export-md]",main).onclick=()=>{
+      const md=`# ${p.name}\n\n${p.desc||""}\n\nProgresso: ${prog.done}/${prog.total} tarefas (${prog.pct}%)\n\n`+
+        `## Tarefas\n${tasks.map(t=>`- [${t.done||t.col==="feito"?"x":" "}] ${t.title}`).join("\n")||"- Nenhuma"}\n\n`+
+        `## Notas\n${notes.map(n=>`### ${n.title}\n${n.body||""}`).join("\n\n")||"Nenhuma."}\n\n`+
+        `## Eventos\n${events.map(e=>`- ${e.date} ${e.time||""} ${e.title}`).join("\n")||"- Nenhum"}\n\n`+
+        `## Arquivos (${folderPath.join("/")})\n${dir?dir.children.map(c=>"- "+c.name).join("\n"):""}\n`;
+      saveToFolder("Documents",p.name.replace(/[^\wÀ-ÿ -]/g,"").trim().replace(/\s+/g,"-")+"-resumo.md",md);
+      download(p.name.replace(/\s+/g,"-")+"-resumo.md",md);toast("Resumo Markdown exportado.")};
+    $("[data-a=openfolder]",main).onclick=()=>openApp("files",folderPath);
+    $$("[data-file]",main).forEach(b=>b.onclick=()=>openFilePath([...folderPath,b.dataset.file]));
+    $$("[data-openapp]",main).forEach(b=>b.onclick=()=>openApp(b.dataset.openapp));
+    $$("[data-linkkind]",main).forEach(b=>b.onclick=()=>linkPicker(b.dataset.linkkind,p));
+    $$("[data-unlink]",main).forEach(b=>b.onclick=()=>{const[kind,id]=b.dataset.unlink.split(":");unlink(kind,id)});
+    $$("[data-taskdone]",main).forEach(inp=>inp.onchange=()=>{const all=getTasks();
+      const t=all.find(x=>x.id===inp.dataset.taskdone);
+      if(t){t.done=inp.checked;t.col=t.done?"feito":"fazer";save("tasks",all);
+        logEvent("projeto",(t.done?"Concluiu tarefa em ":"Reabriu tarefa em ")+p.name+": "+t.title)}
+      render()});
+    $$("[data-add]",main).forEach(b=>b.onclick=()=>{const kind=b.dataset.add;
+      if(kind==="task")modal("Nova tarefa do projeto",'<label>Título</label><input type="text">',ov=>{
+        const v=$("input",ov).value.trim();if(!v)return false;const all=getTasks();
+        all.push({id:uid(),title:v,col:"fazer",done:false,projectId:p.id});save("tasks",all);render()},"Criar");
+      if(kind==="note")modal("Nova nota do projeto",
+        '<label>Título</label><input type="text"><label>Texto</label><textarea rows="5"></textarea>',ov=>{
+        const title=$("input",ov).value.trim();if(!title)return false;const all=getNotes();
+        all.unshift({id:uid(),title,body:$("textarea",ov).value,pinned:false,updated:Date.now(),projectId:p.id});
+        save("notes",all);render()},"Criar");
+      if(kind==="event")modal("Novo evento do projeto",
+        `<label>Título</label><input type="text"><label>Data</label>
+         <input type="date" value="${new Date().toISOString().slice(0,10)}"><label>Hora</label><input type="time" value="09:00">`,ov=>{
+        const title=$("input",ov).value.trim();if(!title)return false;const all=getEvents();
+        all.push({id:uid(),title,date:$("input[type=date]",ov).value,time:$("input[type=time]",ov).value,projectId:p.id});
+        save("events",all);render()},"Criar")});
+  }
+  win.body.addEventListener("click",e=>{
+    if(e.target.closest("[data-a=new]"))newProject()});
+  $("[data-arch]",win.body).onchange=e=>{showArchived=e.target.checked;openId=null;render()};
+  render();logEvent("app","Abriu o Workspaces");
 }
 
 /* ---------- Inicialização ---------- */
